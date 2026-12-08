@@ -2,19 +2,6 @@
   {
     "published": true,
     "selected": true,
-    "title": "oper am rhein",
-    "year": "2024",
-    "category": "Architecture ",
-    "cover": "/images/Captura de pantalla 2026-11-26 215803.png",
-    "gallery": [
-      {
-        "layout": "auto"
-      }
-    ]
-  },
-  {
-    "published": true,
-    "selected": true,
     "title": "Waiting ",
     "year": "2026",
     "category": "Installation ",
@@ -64,6 +51,56 @@
     "year": "2022",
     "category": "Architecture ",
     "cover": "/images/1000233716.png"
+  },
+  {
+    "published": true,
+    "selected": true,
+    "title": "Oper am Hofgarten",
+    "year": "2024",
+    "status": "academic project",
+    "exhibition_name": "Rundgang",
+    "location": "Kunstakademie Düsseldorf",
+    "category": "Architecture ",
+    "description": "Built in 1956 on the site of Düsseldorf’s former municipal theatre, the Deutsche Oper am Rhein was set to be replaced by a new building following a decision made in 2023. \n(2026 update: plans for a new opera house have been cancelled.)\n\nToday, the opera house stands isolated from its urban surroundings, turning its back on the Hofgarten. Its complex interior, shaped by decades of modifications, forms a labyrinth of corridors and staircases through which artists, visitors and staff move as if in a dance.\n\nThe proposal seeks to open the existing building to the city. A library and café create accessible entrances, while publicly accessible workshops invite people to engage with the creative process. Outdoor balconies, open-air rehearsal spaces and a small rooftop stage establish new connections with the Hofgarten and make the activities of the opera visible to passers-by.\n\nThe project explores openness and connection – between interior and exterior, artists and audiences, architecture and city – demonstrating how these qualities can be achieved through the transformation, rather than the demolition, of the existing building.",
+    "cover": "/images/2024_OperAmHofgarten/24_OperAmHofgarten_1.jpg",
+    "gallery": [
+      {
+        "image": "/images/2024_OperAmHofgarten/24_OperAmHofgarten_2.jpg",
+        "layout": "auto"
+      },
+      {
+        "image": "/images/2024_OperAmHofgarten/24_OperAmHofgarten_3.jpg",
+        "layout": "auto"
+      },
+      {
+        "image": "/images/2024_OperAmHofgarten/24_OperAmHofgarten_4.jpg",
+        "layout": "auto"
+      },
+      {
+        "image": "/images/2024_OperAmHofgarten/24_OperAmHofgarten_5.jpg",
+        "layout": "auto"
+      },
+      {
+        "image": "/images/2024_OperAmHofgarten/24_OperAmHofgarten_6.jpg",
+        "layout": "auto"
+      },
+      {
+        "image": "/images/2024_OperAmHofgarten/24_OperAmHofgarten_7.jpg",
+        "layout": "auto"
+      },
+      {
+        "image": "/images/2024_OperAmHofgarten/24_OperAmHofgarten_8.jpg",
+        "layout": "auto"
+      },
+      {
+        "image": "/images/2024_OperAmHofgarten/24_OperAmHofgarten_9.jpg",
+        "layout": "auto"
+      },
+      {
+        "image": "/images/2024_OperAmHofgarten/24_OperAmHofgarten_10.jpg",
+        "layout": "auto"
+      }
+    ]
   },
   {
     "published": true,
