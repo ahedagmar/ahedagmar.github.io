@@ -65,10 +65,6 @@
     "cover": "/images/2024_OperAmHofgarten/24_OperAmHofgarten_1.jpg",
     "gallery": [
       {
-        "image": "/images/2024_OperAmHofgarten/24_OperAmHofgarten_2.jpg",
-        "layout": "auto"
-      },
-      {
         "image": "/images/2024_OperAmHofgarten/24_OperAmHofgarten_3.jpg",
         "layout": "auto"
       },
@@ -98,6 +94,10 @@
       },
       {
         "image": "/images/2024_OperAmHofgarten/24_OperAmHofgarten_10.jpg",
+        "layout": "auto"
+      },
+      {
+        "image": "/images/2024_OperAmHofgarten/24_OperAmHofgarten_2.jpg",
         "layout": "auto"
       }
     ]
