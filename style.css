@@ -369,3 +369,17 @@ header nav a,.wall-bio,.wall-card,.wall-card .hover-title,.bio-works h2,.categor
 .wall-bio.no-portrait{grid-template-columns:minmax(0,1fr)}
 /* v30: floating ¿? same size as the menu */
 .wandering{font-size:13px!important}
+
+/* v30: videos — fill their frame without black bars, vertical Shorts keep 9:16 everywhere */
+.youtube{background:#000}
+.youtube-play{background:#000}
+.youtube-play img,.project-stage .youtube-play img{object-fit:cover}
+.youtube.youtube-vertical{aspect-ratio:9/16;width:min(100%,360px)}
+.project-stage .youtube.youtube-vertical{width:min(100cqw,56.25cqh)}
+.project-stage .youtube{max-height:100%}
+.youtube iframe{background:#000}
+.video-thumb.has-image{position:relative;display:block;width:100%;height:100%;overflow:hidden}
+.video-thumb.has-image img{width:100%;height:100%;object-fit:cover;display:block}
+.video-thumb.has-image i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:#fff;text-shadow:0 1px 4px #000;font-size:14px}
+.media-thumb .video-thumb.has-image{width:72px}
+.media-thumb .video-thumb.has-image.is-vertical{width:30px}
