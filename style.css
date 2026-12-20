@@ -362,3 +362,7 @@ header nav a,.wall-bio,.wall-card,.wall-card .hover-title,.bio-works h2,.categor
 .wall:not(.home-grid) .wall-photo{position:relative}
 .wall:not(.home-grid) .wall-photo .random-hover{inset:0 auto auto 0;height:auto;object-fit:initial;background:transparent}
 .wall:not(.home-grid) .wall-photo:has(.random-hover)>img:not(.random-hover){visibility:hidden}
+/* v30: hovering a title in the home list makes its photo tremble, like hovering the photo */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ body.home-page:not(.modal-open) .wall-card.is-linked .wall-photo{animation:home-hover-tremor .65s steps(1,end) infinite!important}
+}
