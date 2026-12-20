@@ -358,9 +358,9 @@ header nav a,.wall-bio,.wall-card,.wall-card .hover-title,.bio-works h2,.categor
 /* v30: image hover marks the title in the home list in blue; no caption under home images */
 .bio-works a.is-linked,.bio-works li a:hover{color:#4930FF;text-decoration:none}
 .home-images .wall-card .hover-title{display:none}
-/* v30: on the free home wall, the hover photo keeps its own proportions (same width as the cover) */
+/* v30: on the free home wall, the hover photo keeps its own proportions at the cover's height */
 .wall:not(.home-grid) .wall-photo{position:relative}
-.wall:not(.home-grid) .wall-photo .random-hover{inset:0 auto auto 0;height:auto;object-fit:initial;background:transparent}
+.wall:not(.home-grid) .wall-photo .random-hover{inset:0 auto auto 0;height:100%;width:auto;max-width:none;object-fit:initial;background:transparent}
 .wall:not(.home-grid) .wall-photo:has(.random-hover)>img:not(.random-hover){visibility:hidden}
 /* v30: hovering a title in the home list makes its photo tremble, like hovering the photo */
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
