@@ -42,17 +42,17 @@ function layout(){
  cards.forEach((el,i)=>{
   const img=el.querySelector('img');el.style.visibility='hidden';if(!img.naturalWidth||!img.naturalHeight)return;
   const ratio=img.naturalWidth/img.naturalHeight,large=i<Math.max(1,Math.round(cards.length*.2)),medium=!large&&i<Math.round(cards.length*.5);
-  const target=Math.min(W*(mobile?(large?.36:medium?.26:.13+Math.random()*.07):(large?.245:medium?.16:.075+Math.random()*.045)),H*(large?.35:medium?.24:.17)*ratio);
+  const target=Math.min(W*(mobile?(large?.36:medium?.26:.13+Math.random()*.07):(large?.27:medium?.20:.12+Math.random()*.05)),H*(large?.55:medium?.40:.28)*ratio);
   let chosen=null;
   for(let scale=1;scale>=.45&&!chosen;scale-=.1){
-   const w=target*scale,h=w/ratio;if(w<24||h<20||used+w*h>W*H*.36)continue;
+   const w=target*scale,h=w/ratio;if(w<24||h<20||used+w*h>W*H*(mobile?.36:.5))continue;
    let best=-Infinity;
    const allowOverlap=i%3===2&&placed.length;
    for(let t=0;t<200;t++){
     const r={x:4+Math.random()*Math.max(0,W-w-8),y:4+Math.random()*Math.max(0,H-h-22),w,h};
-    if(!blocks.every((b,j)=>overlap(r,b)<=((j===0||j>=3)?0:.20)*Math.min(w*h,b.w*b.h)+.01))continue;
+    if(!blocks.every((b,j)=>overlap(r,b)<=0.01))continue;
     const overlaps=placed.map(b=>overlap(r,b)/Math.min(w*h,b.w*b.h));
-    if(overlaps.some(v=>v>(allowOverlap?.40:.06))||overlaps.reduce((a,b)=>a+b,0)>.45)continue;
+    if(overlaps.some(v=>v>(allowOverlap?.22:.04))||overlaps.reduce((a,b)=>a+b,0)>.3)continue;
     const distance=placed.length?Math.min(...placed.map(b=>Math.hypot(r.x+w/2-b.x-b.w/2,r.y+h/2-b.y-b.h/2))):W/3;
     const score=(allowOverlap?Math.max(0,...overlaps)*W*1.3:distance)+Math.random()*W*.18;
     if(score>best){best=score;chosen=r}
