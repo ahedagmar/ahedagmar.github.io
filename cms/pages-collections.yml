@@ -321,6 +321,9 @@ content:
   path: content/about.json
   format: json
   fields:
+  - name: portrait
+    label: Portrait
+    type: image
   - name: full_bio
     type: text
     label: Description
@@ -408,6 +411,23 @@ content:
       type: string
     - name: institution
       type: string
+    - name: description
+      type: text
+  - name: publications
+    label: Publications
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.title} — {fields.year}'
+    fields:
+    - name: year
+      type: string
+    - name: title
+      type: string
+    - name: institution
+      type: string
+      label: Publisher / journal
     - name: description
       type: text
   - name: workshops
