@@ -367,3 +367,5 @@ header nav a,.wall-bio,.wall-card,.wall-card .hover-title,.bio-works h2,.categor
  body.home-page:not(.modal-open) .wall-card.is-linked .wall-photo{animation:home-hover-tremor .65s steps(1,end) infinite!important}
 }
 .wall-bio.no-portrait{grid-template-columns:minmax(0,1fr)}
+/* v30: floating ¿? same size as the menu */
+.wandering{font-size:13px!important}
