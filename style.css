@@ -354,3 +354,7 @@ header nav a,.wall-bio,.wall-card,.wall-card .hover-title,.bio-works h2,.categor
  .project-stage figure.with-photo-credit{padding-bottom:19px}
  .project-stage .photo-credit{display:block}
 }
+
+/* v30: image hover marks the title in the home list in blue; no caption under home images */
+.bio-works a.is-linked,.bio-works li a:hover{color:#4930FF;text-decoration:none}
+.home-images .wall-card .hover-title{display:none}

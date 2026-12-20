@@ -208,3 +208,7 @@ dialog.addEventListener('touchstart',e=>{projectSwipe=null;if(e.touches.length!=
 dialog.addEventListener('touchmove',e=>{if(e.touches.length!==1)projectSwipe=null},{passive:true});
 dialog.addEventListener('touchcancel',()=>projectSwipe=null,{passive:true});
 dialog.addEventListener('touchend',e=>{if(!projectSwipe)return;const start=projectSwipe;projectSwipe=null;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.5)return;const a=panel.querySelectorAll('.project-edge-nav a')[dx<0?1:0];if(a){if(e.cancelable)e.preventDefault();location.hash=a.hash}},{passive:false});
+
+// v30: on the home page, hovering an image marks its title in the list (blue), with no caption under the image.
+app.addEventListener('pointerover',e=>{const a=e.target.closest('.home-images .wall-card');if(!a||a.contains(e.relatedTarget))return;app.querySelectorAll('.bio-works a[data-project]').forEach(l=>l.classList.toggle('is-linked',l.dataset.project===a.dataset.project))});
+app.addEventListener('pointerout',e=>{const a=e.target.closest('.home-images .wall-card');if(a&&!a.contains(e.relatedTarget))app.querySelectorAll('.bio-works a.is-linked').forEach(l=>l.classList.remove('is-linked'))});
