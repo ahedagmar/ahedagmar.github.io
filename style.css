@@ -523,3 +523,18 @@ a,a *,button,button *{text-decoration:none!important}
 #project-dialog .media-thumb .video-thumb{width:20px!important;background:#111}
 #project-dialog .stage-count{display:none!important}
 @media(max-width:700px){#project-dialog .project-strip{justify-content:flex-start!important;overflow-x:auto}}
+/* v31: thumbnails scattered like the home wall: different sizes, offsets, a bit of overlap */
+#project-dialog .project-strip{align-items:center!important;gap:0!important;padding:10px 0!important;overflow:visible!important}
+#project-dialog .media-thumb{position:relative;margin:0 4px}
+#project-dialog .media-thumb:nth-child(3n+1) img{height:30px!important}
+#project-dialog .media-thumb:nth-child(3n+2) img{height:46px!important}
+#project-dialog .media-thumb:nth-child(3n) img{height:38px!important}
+#project-dialog .media-thumb:nth-child(4n+1){transform:translateY(-7px)}
+#project-dialog .media-thumb:nth-child(4n+2){transform:translateY(5px)}
+#project-dialog .media-thumb:nth-child(4n+3){transform:translateY(-2px);margin-left:-9px;z-index:1}
+#project-dialog .media-thumb:nth-child(5n){transform:translateY(9px);margin-left:-6px}
+#project-dialog .media-thumb:nth-child(7n){margin-left:12px}
+#project-dialog .media-thumb .video-thumb{height:40px!important;width:23px!important}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#project-dialog .media-thumb:hover img,#project-dialog .media-thumb:hover .video-thumb{animation:home-hover-tremor .65s steps(1,end) infinite}}
+#project-dialog .media-thumb{opacity:.5}
+#project-dialog .media-thumb[aria-pressed=true],#project-dialog .media-thumb:hover{opacity:1}
