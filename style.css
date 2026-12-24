@@ -583,21 +583,3 @@ html.nav-a #project-dialog .more-works,html.nav-a #project-dialog .project-edge-
 @media(hover:hover) and (prefers-reduced-motion:no-preference){#project-dialog .all-works a:hover img{animation:home-hover-tremor .65s steps(1,end) infinite}}
 @media(hover:none){#project-dialog .all-works img{display:none}}
 #project-dialog .more-works{overflow:visible!important}
-/* v31: all works with their photos always visible, scattered like the home */
-#project-dialog .all-works{align-items:flex-end;gap:14px 22px}
-#project-dialog .all-works a{display:flex;flex-direction:column;align-items:flex-start;gap:5px;white-space:normal;max-width:150px}
-#project-dialog .all-works img{position:static!important;opacity:.6!important;display:block!important;height:44px;width:auto;max-width:120px;transform:none;animation:none}
-#project-dialog .all-works a:nth-child(3n+1) img{height:34px}
-#project-dialog .all-works a:nth-child(3n+2) img{height:52px}
-#project-dialog .all-works a:nth-child(4n+1){transform:translateY(-6px)}
-#project-dialog .all-works a:nth-child(4n+3){transform:translateY(4px)}
-#project-dialog .all-works a:nth-child(5n) img{transform:rotate(-2deg)}
-#project-dialog .all-works a:nth-child(7n+2) img{transform:rotate(1.5deg)}
-#project-dialog .all-works a[aria-current=page] img,#project-dialog .all-works a:hover img{opacity:1!important}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){#project-dialog .all-works a:hover img{animation:home-hover-tremor .65s steps(1,end) infinite!important}}
-#project-dialog .all-works span,#project-dialog .all-works small{font-size:12px}
-#project-dialog .all-works a{display:grid!important;grid-template-columns:auto auto;column-gap:5px;row-gap:5px;align-items:baseline;justify-content:start}
-#project-dialog .all-works img{grid-column:1/-1;align-self:end}
-@media(max-width:700px){#project-dialog .all-works{justify-content:flex-start!important}}
-#project-dialog .all-works a{max-width:none!important}
-#project-dialog .all-works span{white-space:nowrap}
