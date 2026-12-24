@@ -536,4 +536,4 @@ a,a *,button,button *{text-decoration:none!important}
 /* v36: gallery thumbnails centred under the photo (desktop) */
 @media(min-width:701px){#project-dialog .project-strip>.media-thumb:first-child{margin-left:auto}#project-dialog .project-strip>.media-thumb:last-child{margin-right:auto}}
 /* v37: gallery arrows like the close X (blue, bigger) on desktop */
-@media(min-width:701px){#project-dialog .stage-prev,#project-dialog .stage-next{color:#4930FF!important;font-size:38px!important;line-height:1!important;width:auto!important;padding:0 6px!important;text-shadow:none!important;-webkit-text-stroke:1.6px currentColor;font-size:34px!important}}
+@media(min-width:701px){#project-dialog .stage-prev,#project-dialog .stage-next{color:#111!important;font-size:38px!important;line-height:1!important;width:auto!important;padding:0 6px!important;text-shadow:none!important;-webkit-text-stroke:.7px currentColor;font-size:34px!important}}
