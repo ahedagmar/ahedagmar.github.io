@@ -386,3 +386,4 @@ header nav a,.wall-bio,.wall-card,.wall-card .hover-title,.bio-works h2,.categor
 /* v30: simpler project sheet — one meta line, small details at the bottom */
 .project-small{margin-top:18px}
 .project-small .project-credits{margin:0;font-size:11px;line-height:1.5;color:#888}
+.project-info .project-collab{margin:0;font-size:13px;line-height:1.5;color:#111}
