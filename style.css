@@ -540,4 +540,4 @@ a,a *,button,button *{text-decoration:none!important}
 /* clip holds the event announcement on the home page */
 .floating-clip.pinned{position:fixed!important;left:var(--pl)!important;top:var(--pt)!important;width:30px;animation:none!important;transform:rotate(-3deg)!important;z-index:7}
 /* the event announcement sits on a small sheet of paper (desktop) */
-@media(min-width:701px){.wall .home-announcement{background:#f8f8f8;padding:20px 24px 20px!important;width:auto!important;max-width:min(30%,340px);box-shadow:0 1px 1px rgba(0,0,0,.07),0 2px 5px rgba(0,0,0,.09);transform:rotate(-1.2deg)}.wall .home-announcement strong{margin-top:2px}}
+@media(min-width:701px){.wall .home-announcement{background:#fbfbfb;padding:20px 24px 20px!important;width:auto!important;max-width:min(30%,340px);box-shadow:0 1px 1px rgba(0,0,0,.07),0 2px 5px rgba(0,0,0,.09);transform:rotate(-1.2deg)}.wall .home-announcement strong{margin-top:2px}}
