@@ -94,7 +94,7 @@ function setupInfoScroll(){
  sc.addEventListener('scroll',update,{passive:true});b.onclick=()=>sc.scrollBy({top:Math.max(60,sc.clientHeight*.8),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  infoScrollObserver=new ResizeObserver(update);infoScrollObserver.observe(sc);infoScrollObserver.observe(sc.firstElementChild);update();
 }
-function alignStrip(){const st=dialog.querySelector('.project-strip'),rg=dialog.querySelector('.related-grid'),md=dialog.querySelector('.project-media');if(!st||!md)return;st.style.cssText='';md.style.position='';if(innerWidth<=700||!rg)return;requestAnimationFrame(()=>{const m=md.getBoundingClientRect(),r=rg.getBoundingClientRect(),h=st.offsetHeight;md.style.position='relative';st.style.cssText=`position:absolute;left:0;right:0;top:${r.bottom-m.top-h}px;margin:0`;})}
+function alignStrip(){const st=dialog.querySelector('.project-strip'),rg=dialog.querySelector('.related-grid'),md=dialog.querySelector('.project-media');if(!st||!md)return;st.style.cssText='';md.style.position='';if(innerWidth<=700||!rg)return;requestAnimationFrame(()=>{const m=md.getBoundingClientRect(),r=rg.getBoundingClientRect(),h=st.offsetHeight;md.style.position='relative';st.style.cssText=`position:absolute;left:0;right:0;top:${r.bottom-m.top-h}px;margin:0`;requestAnimationFrame(placeArrows);})}
 addEventListener('resize',()=>{if(dialog.open)alignStrip()});
 function openProject(p){
   photoCreditObserver?.disconnect();
@@ -222,3 +222,6 @@ function markNav(){const h=location.hash.slice(1).split('/')[0]||'home';document
 addEventListener('hashchange',markNav);markNav();
 
 {const c=document.createElement('img');c.src='images/sitio/clip.svg';c.alt='';c.className='floating-clip';c.setAttribute('aria-hidden','true');document.body.append(c);c.style.left=(55+Math.random()*35)+'vw';c.style.top=(18+Math.random()*55)+'vh';c.style.setProperty('--r',(Math.random()*70-35)+'deg')}
+
+function placeArrows(){const d=document.getElementById('project-dialog');if(!d)return;const pv=d.querySelector('.stage-prev'),nx=d.querySelector('.stage-next');if(!pv||!nx)return;pv.style.left=pv.style.right=nx.style.left=nx.style.right='';if(innerWidth<=700)return;const im=d.querySelector('.stage-photo img'),w=pv.offsetParent;if(!im||!w||!im.naturalWidth)return;const b=im.getBoundingClientRect(),W=w.getBoundingClientRect(),k=Math.min(b.width/im.naturalWidth,b.height/im.naturalHeight),iw=im.naturalWidth*k,ih=im.naturalHeight*k,l=b.left+(b.width-iw)/2,bt=b.top+(b.height+ih)/2,st=d.querySelector('.project-strip');let g=st&&st.offsetParent?st.getBoundingClientRect().top-bt:24;if(!(g>4&&g<80))g=24;pv.style.left=(l-g-pv.offsetWidth-W.left)+'px';pv.style.right='auto';nx.style.left=(l+iw+g-W.left)+'px';nx.style.right='auto'}
+document.addEventListener('load',e=>{if(e.target.closest&&e.target.closest('#project-dialog .stage-photo'))requestAnimationFrame(()=>requestAnimationFrame(placeArrows))},true);addEventListener('resize',()=>requestAnimationFrame(()=>requestAnimationFrame(placeArrows)));
