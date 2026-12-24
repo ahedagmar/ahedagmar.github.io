@@ -430,3 +430,47 @@ a,a *,button,button *{text-decoration:none!important}
 /* v30: About photo aligned with the top of the text */
 .about-portrait-area{top:0!important}
 .about-portrait-area img{top:0!important;pointer-events:auto}
+/* v30: mobile project page, full screen and scrolling like a normal page */
+@media(max-width:700px){
+ #project-dialog{position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;margin:0!important;padding:0 5vw 40px!important;border-radius:0!important;box-shadow:none!important;overflow-y:auto!important;overflow-x:hidden!important;background:#fff}
+ #project-dialog[open]{display:block!important}
+ #project-dialog::backdrop{background:#fff}
+ #project-dialog .dialog-bar{position:sticky;top:0;height:auto!important;padding:14px 0 10px!important;margin:0;background:#fff;justify-content:flex-end;z-index:3}
+ #close-project{border:0!important;background:none!important;width:auto!important;height:auto!important;padding:0 2px!important;font-size:26px!important;line-height:1!important}
+ #project-dialog .project-split{display:block!important;height:auto!important}
+ #project-dialog .project-info,#project-dialog .project-info-scroll{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:0!important}
+ #project-dialog .project-scroll-more{display:none!important}
+ #project-dialog .modal-heading h1{font-size:24px!important;margin:0 0 12px!important}
+ #project-dialog .description{font-size:14px;line-height:1.5}
+ #project-dialog .project-media{display:block!important;height:auto!important;margin-top:26px}
+ #project-dialog .stage-wrap{display:block!important;height:auto!important;position:relative}
+ #project-dialog .project-stage,#project-dialog .project-stage figure,#project-dialog .stage-photo{display:block!important;height:auto!important;min-height:0!important;width:100%!important;overflow:visible}
+ #project-dialog .stage-photo{touch-action:pan-y pinch-zoom!important}
+ #project-dialog .stage-photo img,#project-dialog .project-stage img{display:block;width:100%!important;height:auto!important;max-width:100%!important;max-height:75dvh!important;object-fit:contain;margin:0 auto}
+ #project-dialog .project-stage .youtube,#project-dialog .project-stage video{width:100%!important;max-height:75dvh!important}
+ #project-dialog .photo-credit{position:static!important;width:auto!important;text-align:right;margin-top:4px;font-size:11px}
+ #project-dialog .stage-prev,#project-dialog .stage-next{position:absolute;top:0;bottom:0;width:30%;opacity:0;z-index:2}
+ #project-dialog .stage-prev{left:0}#project-dialog .stage-next{right:0}
+ #project-dialog .project-strip{margin:10px 0 0!important;height:auto!important;min-height:0!important}
+ #project-dialog .media-thumb img{height:44px;width:auto}
+ #project-dialog .more-works{margin-top:44px}
+ #project-dialog .related-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 12px!important}
+ #project-dialog .related-grid a{max-width:none!important}
+}
+@media(max-width:700px){
+ #project-dialog .project-stage figure{container-type:normal!important}
+ #project-dialog .photo-credit{transform:none!important;left:auto!important;max-width:none!important;white-space:normal!important}
+ #close-project{outline:0!important}
+}
+@media(max-width:700px){
+ #project-dialog .photo-credit{width:100%!important;text-align:right!important}
+ #project-dialog .project-strip:has(.media-thumb:only-child){display:none!important}
+ #project-dialog .related-grid .square-cover{aspect-ratio:4/3!important;background:none!important}
+ #project-dialog .related-grid .square-cover img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain;object-position:left bottom}
+ #project-dialog .related-grid span{display:block;margin-top:5px;font-size:13px}
+ #project-dialog .related-grid small{display:none}
+}
+@media(max-width:700px){
+ #project-dialog .related-grid .square-cover{width:100%!important;height:auto!important}
+ #project-dialog .related-grid span{display:block!important}
+}
