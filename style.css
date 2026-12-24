@@ -406,3 +406,6 @@ header .brand:hover{color:#111!important}
 .category-filters .year-toggle[aria-pressed=true]{color:#4930FF!important;text-decoration:none}
 /* v30: no underlines on links anywhere */
 a,a *,button,button *{text-decoration:none!important}
+/* v30: content starts at the same distance below the name on every page */
+.archive-bar{margin-top:0}
+.about-page>h1{display:none}
