@@ -396,7 +396,7 @@ header nav a[aria-current]{color:#4930FF}
 /* v30: every text hover is blue (instead of underline) */
 a:hover,button:hover,.project-row:hover,.works-table a:hover,.bio-works li a:hover,.news-row a:hover,.wandering:hover,.view-more:hover,.project-edge-nav a:hover,.category-filters button:hover,header nav a:hover,.grid-project:hover span,.related-grid a:hover span,.wall-card:hover>span,.home-announcement:hover strong{color:#4930FF!important;text-decoration-color:currentColor}
 .works-table a:hover,.bio-works li a:hover,.news-row a:hover,.wandering:hover,.grid-project:hover span,.related-grid a:hover span,.wall-card:hover>span,.home-announcement:hover strong,.category-filters button:hover,.project-row:hover .name{text-decoration:none!important}
-header .brand:hover .surname{color:#4930FF!important;font-style:normal}
+header .brand:hover{color:#111!important}
 /* v30: "by year" in the same row as the filters */
 .archive-bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:16px;margin:16px 0 24px}
 .archive-bar .category-filters{margin:0}
