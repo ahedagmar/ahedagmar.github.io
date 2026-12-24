@@ -393,3 +393,7 @@ header nav a,.wall-bio,.wall-card,.wall-card .hover-title,.bio-works h2,.categor
 header nav a[aria-current]{color:#4930FF}
 .category-filters button[aria-pressed=true]{color:#4930FF;text-decoration:none}
 .ordered-archive>h1{display:none}
+/* v30: every text hover is blue (instead of underline) */
+a:hover,button:hover,.project-row:hover,.works-table a:hover,.bio-works li a:hover,.news-row a:hover,.wandering:hover,.view-more:hover,.project-edge-nav a:hover,.category-filters button:hover,header nav a:hover,.grid-project:hover span,.related-grid a:hover span,.wall-card:hover>span,.home-announcement:hover strong{color:#4930FF!important;text-decoration-color:currentColor}
+.works-table a:hover,.bio-works li a:hover,.news-row a:hover,.wandering:hover,.grid-project:hover span,.related-grid a:hover span,.wall-card:hover>span,.home-announcement:hover strong,.category-filters button:hover,.project-row:hover .name{text-decoration:none!important}
+header .brand:hover .surname{color:#4930FF!important;font-style:normal}
