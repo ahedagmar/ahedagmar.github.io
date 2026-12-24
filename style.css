@@ -514,3 +514,12 @@ a,a *,button,button *{text-decoration:none!important}
 #project-dialog .more-works{display:block!important}
 #project-dialog .stage-count{text-align:center}
 @media(max-width:700px){#project-dialog .stage-count{text-align:left}}
+/* v31: thumbnails back, but small and quiet: others faded, the current one full */
+#project-dialog .project-strip{display:flex!important;justify-content:center!important;gap:6px!important;height:auto!important;min-height:0!important;margin:10px 0 0!important;padding:0!important}
+#project-dialog .project-strip:has(.media-thumb:only-child){display:none!important}
+#project-dialog .media-thumb{border:0!important;outline:0!important;padding:0!important;background:none!important;opacity:.35;transition:opacity .2s;flex:none}
+#project-dialog .media-thumb[aria-pressed=true],#project-dialog .media-thumb:hover{opacity:1}
+#project-dialog .media-thumb img,#project-dialog .media-thumb .video-thumb{height:34px!important;width:auto!important;max-width:none!important;display:block;object-fit:contain}
+#project-dialog .media-thumb .video-thumb{width:20px!important;background:#111}
+#project-dialog .stage-count{display:none!important}
+@media(max-width:700px){#project-dialog .project-strip{justify-content:flex-start!important;overflow-x:auto}}
