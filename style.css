@@ -583,3 +583,21 @@ html.nav-a #project-dialog .more-works,html.nav-a #project-dialog .project-edge-
 @media(hover:hover) and (prefers-reduced-motion:no-preference){#project-dialog .all-works a:hover img{animation:home-hover-tremor .65s steps(1,end) infinite}}
 @media(hover:none){#project-dialog .all-works img{display:none}}
 #project-dialog .more-works{overflow:visible!important}
+/* v31: desktop, thumbnails in a column beside the photo */
+@media(min-width:701px){
+ #project-dialog .project-media{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;min-height:0}
+ #project-dialog .project-media .stage-wrap{grid-column:1;grid-row:1;min-height:0}
+ #project-dialog .project-strip{grid-column:2;grid-row:1;flex-direction:column!important;justify-content:flex-start!important;align-items:flex-start!important;overflow-y:auto!important;overflow-x:visible!important;margin:0!important;padding:0 6px!important;max-height:100%;scrollbar-width:none}
+ #project-dialog .media-thumb{margin:3px 0!important}
+ #project-dialog .media-thumb:nth-child(4n+1){transform:translateX(-5px)}
+ #project-dialog .media-thumb:nth-child(4n+2){transform:translateX(6px)}
+ #project-dialog .media-thumb:nth-child(4n+3){transform:translateX(0);margin-top:-8px!important}
+ #project-dialog .media-thumb:nth-child(5n){transform:translateX(9px);margin-top:-5px!important}
+ #project-dialog .media-thumb img{height:auto!important;width:46px!important}
+ #project-dialog .media-thumb:nth-child(3n+1) img{width:38px!important}
+ #project-dialog .media-thumb:nth-child(3n+2) img{width:54px!important}
+ #project-dialog .media-thumb .video-thumb{width:30px!important;height:46px!important}
+}
+@media(min-width:701px){#project-dialog .media-thumb{height:auto!important;min-height:0!important}#project-dialog .project-strip{gap:4px!important}}
+@media(min-width:701px){#project-dialog .media-thumb:nth-child(n) img{height:auto!important;max-height:70px}#project-dialog .stage-photo{justify-content:flex-end!important}#project-dialog .stage-photo img{object-position:right center!important}}
+@media(min-width:701px){#project-dialog .stage-prev,#project-dialog .stage-next{display:none!important}}
