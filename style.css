@@ -411,3 +411,5 @@ a,a *,button,button *{text-decoration:none!important}
 .about-page>h1{display:none}
 /* v30: About section titles same size as text, bold */
 .about-page .cv-section h2{font-size:13px!important;font-weight:700;color:#111;margin-bottom:8px}
+/* v30: bigger name on mobile */
+@media(max-width:650px){header .brand{font-size:18px!important}}
