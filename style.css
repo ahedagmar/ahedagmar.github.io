@@ -474,3 +474,14 @@ a,a *,button,button *{text-decoration:none!important}
  #project-dialog .related-grid .square-cover{width:100%!important;height:auto!important}
  #project-dialog .related-grid span{display:block!important}
 }
+/* v30: mobile project page, pictures right after the title, text below */
+@media(max-width:700px){
+ #project-dialog .project-split{display:flex!important;flex-direction:column}
+ #project-dialog .project-info,#project-dialog .project-info-scroll,#project-dialog .modal-heading{display:contents!important}
+ #project-dialog .modal-heading h1{order:0}
+ #project-dialog .compact-meta{order:1;margin:0!important}
+ #project-dialog .project-collab{order:2;margin:0!important}
+ #project-dialog .project-media{order:3;margin:18px 0 26px!important}
+ #project-dialog .description{order:4}
+ #project-dialog .project-small{order:5}
+}
