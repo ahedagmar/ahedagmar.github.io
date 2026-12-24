@@ -494,3 +494,12 @@ a,a *,button,button *{text-decoration:none!important}
 .bio-works .view-more .n::after{content:"0000";grid-area:1/1;visibility:hidden;height:0;overflow:hidden}
 /* v30: bigger text on home */
 @media(min-width:651px){.wall-bio .bio-text,.wall-bio .bio-text *,.wall-bio .bio-works,.wall-bio .bio-works *{font-size:15px!important;line-height:1.4!important}}
+/* v31: desktop project card, stays over the page, with bigger margins */
+@media(min-width:701px){
+ #project-dialog{width:min(1180px,82vw)!important;height:80dvh!important;max-height:80dvh!important;padding:0 clamp(28px,3.2vw,52px) 30px!important}
+ #project-dialog .dialog-bar{height:auto!important;padding:18px 0 10px!important}
+ #close-project{border:0!important;outline:0!important;background:none!important;font-size:24px!important;line-height:1!important}
+ #project-dialog .project-split{gap:clamp(30px,4vw,64px)!important}
+ #project-dialog .project-strip{margin-top:8px!important}
+}
+#project-dialog .project-strip:has(.media-thumb:only-child){display:none!important}

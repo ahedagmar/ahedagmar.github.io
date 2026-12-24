@@ -117,7 +117,7 @@ function openProject(p){
   stage?.addEventListener('touchstart',e=>{if(e.touches.length===1&&!e.target.closest('.youtube,video,.stage-photo'))start={x:e.touches[0].clientX,y:e.touches[0].clientY};else start=null},{passive:true});
   stage?.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;start=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){if(e.cancelable)e.preventDefault();display(active+(dx<0?1:-1));}},{passive:false});
   stage?.addEventListener('touchcancel',()=>start=null);
-  if(!dialog.open)dialog.showModal();display(0);setupInfoScroll();fitStageToText();dialog.scrollTop=0;
+  if(!dialog.open)dialog.showModal();display(0);setupInfoScroll();dialog.scrollTop=0;
 document.getElementById('close-project').focus({preventScroll:true});document.body.classList.add('modal-open');
 }
 function closeProject(){if(light.open)light.close();location.hash=currentPage}
