@@ -487,3 +487,8 @@ a,a *,button,button *{text-decoration:none!important}
 }
 /* v30: mobile, more space between contact and the project list */
 @media(max-width:650px){.wall-bio .bio-works{margin-top:28px!important}}
+/* v30: "more works" as a list row, the +N sits in the year column */
+.bio-works .view-more{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:baseline;margin-top:4px}
+.bio-works .view-more .n{display:inline-grid;white-space:nowrap}
+.bio-works .view-more .n b{grid-area:1/1;font-weight:inherit}
+.bio-works .view-more .n::after{content:"0000";grid-area:1/1;visibility:hidden;height:0;overflow:hidden}
