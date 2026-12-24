@@ -417,3 +417,13 @@ a,a *,button,button *{text-decoration:none!important}
 .about-page .cv-section h2{font-weight:400;color:#999;margin-bottom:10px}
 /* v30: year turns blue together with the title */
 .bio-works li:hover a,.bio-works li:hover span,.bio-works li:has(a.is-linked) span{color:#4930FF!important}
+/* v30: the trembling hover on every clickable picture across the site */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .grid-project:hover .square-cover,
+ .related-grid a:hover img,
+ #project-content .more-works a:hover img,
+ .media-thumb:hover,
+ .note img:hover,.note figure:hover img,
+ .about-portrait-area img:hover,
+ .home-announcement:hover img{animation:home-hover-tremor .65s steps(1,end) infinite!important}
+}
