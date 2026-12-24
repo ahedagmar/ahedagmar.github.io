@@ -494,3 +494,10 @@ a,a *,button,button *{text-decoration:none!important}
 .bio-works .view-more .n::after{content:"0000";grid-area:1/1;visibility:hidden;height:0;overflow:hidden}
 /* v30: bigger text on home */
 @media(min-width:651px){.wall-bio .bio-text,.wall-bio .bio-text *,.wall-bio .bio-works,.wall-bio .bio-works *{font-size:15px!important;line-height:1.4!important}}
+/* v31: gallery thumbnails and more works thumbnails, same height */
+@media(min-width:701px){
+ #project-dialog .related-grid .square-cover,#project-dialog .media-thumb{height:auto!important;min-height:0!important;aspect-ratio:auto!important}
+ #project-dialog .related-grid .square-cover img,#project-dialog .media-thumb img,#project-dialog .media-thumb .video-thumb{height:32px!important;width:auto!important;max-height:none!important;max-width:none!important;display:block}
+ #project-dialog .media-thumb .video-thumb{width:20px!important}
+ #project-dialog .project-strip{height:auto!important;min-height:0!important}
+}
