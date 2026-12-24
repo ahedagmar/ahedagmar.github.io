@@ -555,3 +555,7 @@ a,a *,button,button *{text-decoration:none!important}
 .brand-news:hover{text-decoration:underline}
 .brand-news[hidden]{display:none}
 @media(max-width:700px){.brand-news{display:none!important}}
+/* v39: announcement back to plain straight text with a small "upcoming" label (no paper, no clip) */
+@media(min-width:701px){.wall .home-announcement{transform:none!important;filter:none!important;background:none!important;box-shadow:none!important;padding:3px!important}.wall .home-announcement::before{display:none!important}}
+.wall .home-announcement div::before{content:'upcoming';display:block;font-size:12px;color:#888;margin-bottom:4px}
+.wall .home-announcement strong{font-size:18px!important;margin:0 0 3px!important}
