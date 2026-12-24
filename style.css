@@ -510,3 +510,5 @@ a,a *,button,button *{text-decoration:none!important}
 @media(min-width:701px){#project-dialog .more-works{padding-bottom:24px!important}}
 #project-dialog .related-grid,#project-dialog .related-grid a,#project-dialog .more-works{overflow:visible!important}
 #project-dialog .related-grid span{z-index:5;color:#111}
+#project-dialog .related-grid span{top:calc(100% + 1px)!important;line-height:1.2}
+#project-dialog .related-grid .square-cover{margin:0!important}
