@@ -215,3 +215,6 @@ app.addEventListener('pointerover',e=>{const a=e.target.closest('.home-images .w
 app.addEventListener('pointerout',e=>{const a=e.target.closest('.home-images .wall-card');if(a&&!a.contains(e.relatedTarget))app.querySelectorAll('.bio-works a.is-linked').forEach(l=>l.classList.remove('is-linked'))});
 app.addEventListener('pointerover',e=>{const l=e.target.closest('.bio-works a[data-project]');if(!l||l.contains(e.relatedTarget))return;app.querySelectorAll('.home-images .wall-card').forEach(c=>c.classList.toggle('is-linked',c.dataset.project===l.dataset.project))});
 app.addEventListener('pointerout',e=>{const l=e.target.closest('.bio-works a[data-project]');if(l&&!l.contains(e.relatedTarget))app.querySelectorAll('.home-images .wall-card.is-linked').forEach(c=>c.classList.remove('is-linked'))});
+// v30: mark the current page in the menu
+function markNav(){const h=location.hash.slice(1).split('/')[0]||'home';document.querySelectorAll('header nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash.slice(1)===h))}
+addEventListener('hashchange',markNav);markNav();
