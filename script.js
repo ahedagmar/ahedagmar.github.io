@@ -32,7 +32,7 @@ function filters(){const cats=['All',...new Set(projects().flatMap(categories))]
 function overlap(a,b){return Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y))}
 function pick(){const W=innerWidth,H=innerHeight,n=W<650?(H<700?6:8):W<1050?8:W>=1650&&H>=900?12:10;const a=shuffle(selected().filter(p=>p.cover||p.home_cover)),b=shuffle(projects().filter(p=>p.selected===false&&(p.cover||p.home_cover)));const k=Math.round(n*.7);const out=[...a.slice(0,k),...b.slice(0,n-k)];return [...out,...shuffle([...a,...b].filter(p=>!out.includes(p))).slice(0,n-out.length)];}
 let homeSample=[];
-function fitList(){const wall=app.querySelector('.wall');if(!wall)return;const list=wall.querySelector('.bio-works'),rows=[...list.querySelectorAll('li')],more=list.querySelector('.view-more');rows.forEach(r=>r.hidden=false);const update=()=>{const visible=rows.filter(r=>!r.hidden).length;const remaining=projects().length-visible;more.hidden=remaining<=0;more.textContent=`More works (+${remaining})`;};update();const max=wall.getBoundingClientRect().top+wall.clientHeight*(innerWidth<=650?.53:.95)-18;while(list.getBoundingClientRect().bottom>max&&rows.some(r=>!r.hidden)){rows.filter(r=>!r.hidden).at(-1).hidden=true;update();}more.onclick=()=>{onlySelected=false;categoryFilter.clear();archiveCategory='All'};}
+function fitList(){const wall=app.querySelector('.wall');if(!wall)return;const list=wall.querySelector('.bio-works'),rows=[...list.querySelectorAll('li')],more=list.querySelector('.view-more');rows.forEach(r=>r.hidden=false);const update=()=>{const visible=rows.filter(r=>!r.hidden).length;const remaining=projects().length-visible;more.hidden=remaining<=0;more.textContent=`More works (+${remaining})`;};update();const max=wall.getBoundingClientRect().top+wall.clientHeight*(innerWidth<=650?.53:.95)-18;while(innerWidth>650&&list.getBoundingClientRect().bottom>max&&rows.some(r=>!r.hidden)){rows.filter(r=>!r.hidden).at(-1).hidden=true;update();}more.onclick=()=>{onlySelected=false;categoryFilter.clear();archiveCategory='All'};}
 function layout(){
  const wall=app.querySelector('.wall');if(!wall)return;fitList();placeAnnouncement(wall);if(ordered){compactGrid(wall);validateQuestion();return;}
  const W=wall.clientWidth,H=wall.clientHeight;if(!W||!H)return;
@@ -50,7 +50,7 @@ function layout(){
    const allowOverlap=i%3===2&&placed.length;
    for(let t=0;t<200;t++){
     const r={x:4+Math.random()*Math.max(0,W-w-8),y:4+Math.random()*Math.max(0,H-h-22),w,h};
-    if(!blocks.every((b,j)=>overlap(r,b)<=(b.list?.10:0)*Math.min(w*h,b.w*b.h)+.01))continue;
+    if(!blocks.every((b,j)=>overlap(r,b)<=(b.list&&innerWidth>650?.10:0)*Math.min(w*h,b.w*b.h)+.01))continue;
     const overlaps=placed.map(b=>overlap(r,b)/Math.min(w*h,b.w*b.h));
     if(overlaps.some(v=>v>(allowOverlap?.22:.04))||overlaps.reduce((a,b)=>a+b,0)>.3)continue;
     const distance=placed.length?Math.min(...placed.map(b=>Math.hypot(r.x+w/2-b.x-b.w/2,r.y+h/2-b.y-b.h/2))):W/3;
