@@ -404,3 +404,5 @@ header .brand:hover{color:#111!important}
 .archive-bar .year-toggle[aria-pressed=true]{color:#4930FF!important;text-decoration:none}
 .category-filters .year-toggle{margin:0;color:#777!important;text-decoration:underline;font-size:13px}
 .category-filters .year-toggle[aria-pressed=true]{color:#4930FF!important;text-decoration:none}
+/* v30: no underlines on links anywhere */
+a,a *,button,button *{text-decoration:none!important}
