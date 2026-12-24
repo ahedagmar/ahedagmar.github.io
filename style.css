@@ -538,3 +538,12 @@ a,a *,button,button *{text-decoration:none!important}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){#project-dialog .media-thumb:hover img,#project-dialog .media-thumb:hover .video-thumb{animation:home-hover-tremor .65s steps(1,end) infinite}}
 #project-dialog .media-thumb{opacity:.5}
 #project-dialog .media-thumb[aria-pressed=true],#project-dialog .media-thumb:hover{opacity:1}
+/* v31: previous/next project with a small peeking cover, experimental */
+#project-dialog .project-edge-nav{align-items:flex-end}
+#project-dialog .project-edge-nav a{display:flex!important;align-items:flex-end;gap:10px}
+#project-dialog .project-edge-nav img{height:44px;width:auto;max-width:90px;object-fit:contain;opacity:.55;transition:opacity .2s}
+#project-dialog .project-edge-prev img{transform:translateY(-6px) rotate(-2deg)}
+#project-dialog .project-edge-next img{transform:translateY(4px) rotate(2.5deg);height:52px}
+#project-dialog .project-edge-nav a:hover img{opacity:1}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#project-dialog .project-edge-nav a:hover img{animation:home-hover-tremor .65s steps(1,end) infinite}}
+@media(max-width:700px){#project-dialog .project-edge-nav img{height:36px}#project-dialog .project-edge-next img{height:42px}}
