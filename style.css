@@ -409,3 +409,5 @@ a,a *,button,button *{text-decoration:none!important}
 /* v30: content starts at the same distance below the name on every page */
 .archive-bar{margin-top:0}
 .about-page>h1{display:none}
+/* v30: About section titles same size as text, bold */
+.about-page .cv-section h2{font-size:13px!important;font-weight:700;color:#111;margin-bottom:8px}
