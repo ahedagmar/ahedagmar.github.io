@@ -94,6 +94,8 @@ function setupInfoScroll(){
  sc.addEventListener('scroll',update,{passive:true});b.onclick=()=>sc.scrollBy({top:Math.max(60,sc.clientHeight*.8),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  infoScrollObserver=new ResizeObserver(update);infoScrollObserver.observe(sc);infoScrollObserver.observe(sc.firstElementChild);update();
 }
+function fitStageToText(){const sw=dialog.querySelector('.stage-wrap'),info=dialog.querySelector('.modal-heading'),media=dialog.querySelector('.project-media');if(!sw||!info||!media)return;if(innerWidth<=700){sw.style.flex='';sw.style.height='';return}const max=media.clientHeight-70;sw.style.flex='none';sw.style.height=Math.max(320,Math.min(info.scrollHeight,max))+'px'}
+addEventListener('resize',()=>{if(dialog.open)fitStageToText()});
 function openProject(p){
   photoCreditObserver?.disconnect();
   const media=photos(p===data.announcement?{...p,gallery:[...(p.hover_cover?[{image:p.hover_cover}]:[]),...gallery(p)]}:p);if(media.some(g=>youtubeId(g.youtube_url)))warmYouTube();lightPhotos=media.filter(g=>g.image&&!youtubeId(g.youtube_url)&&!g.video);
@@ -115,7 +117,7 @@ function openProject(p){
   stage?.addEventListener('touchstart',e=>{if(e.touches.length===1&&!e.target.closest('.youtube,video,.stage-photo'))start={x:e.touches[0].clientX,y:e.touches[0].clientY};else start=null},{passive:true});
   stage?.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;start=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){if(e.cancelable)e.preventDefault();display(active+(dx<0?1:-1));}},{passive:false});
   stage?.addEventListener('touchcancel',()=>start=null);
-  if(!dialog.open)dialog.showModal();display(0);setupInfoScroll();dialog.scrollTop=0;
+  if(!dialog.open)dialog.showModal();display(0);setupInfoScroll();fitStageToText();dialog.scrollTop=0;
 document.getElementById('close-project').focus({preventScroll:true});document.body.classList.add('modal-open');
 }
 function closeProject(){if(light.open)light.close();location.hash=currentPage}
