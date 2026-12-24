@@ -383,3 +383,6 @@ header nav a,.wall-bio,.wall-card,.wall-card .hover-title,.bio-works h2,.categor
 .video-thumb.has-image i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:#fff;text-shadow:0 1px 4px #000;font-size:14px}
 .media-thumb .video-thumb.has-image{width:72px}
 .media-thumb .video-thumb.has-image.is-vertical{width:30px}
+/* v30: simpler project sheet — one meta line, small details at the bottom */
+.project-small{margin-top:18px}
+.project-small .project-credits{margin:0;font-size:11px;line-height:1.5;color:#888}
