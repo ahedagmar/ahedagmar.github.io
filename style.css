@@ -502,5 +502,8 @@ a,a *,button,button *{text-decoration:none!important}
  #project-dialog .project-strip{height:auto!important;min-height:0!important}
 }
 @media(min-width:701px){#project-dialog .related-grid .square-cover img,#project-dialog .media-thumb img,#project-dialog .media-thumb .video-thumb{height:60px!important}#project-dialog .media-thumb .video-thumb{width:34px!important}}
-/* v31: no title under more works photos on hover */
-#project-dialog .related-grid span,#project-dialog .related-grid small{display:none!important}
+/* v31: title under more works photos only on hover */
+#project-dialog .related-grid a{position:relative}
+#project-dialog .related-grid small{display:none!important}
+#project-dialog .related-grid span{display:block!important;position:absolute;left:0;top:calc(100% + 4px);white-space:nowrap;font-size:12px;opacity:0;pointer-events:none;transition:opacity .15s}
+#project-dialog .related-grid a:hover span{opacity:1}
