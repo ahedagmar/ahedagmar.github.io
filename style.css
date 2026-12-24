@@ -427,3 +427,6 @@ a,a *,button,button *{text-decoration:none!important}
  .about-portrait-area img:hover,
  .home-announcement:hover img{animation:home-hover-tremor .65s steps(1,end) infinite!important}
 }
+/* v30: About photo aligned with the top of the text */
+.about-portrait-area{top:0!important}
+.about-portrait-area img{top:0!important;pointer-events:auto}
