@@ -507,3 +507,6 @@ a,a *,button,button *{text-decoration:none!important}
 #project-dialog .related-grid small{display:none!important}
 #project-dialog .related-grid span{display:block!important;position:absolute;left:0;top:calc(100% + 4px);white-space:nowrap;font-size:12px;opacity:0;pointer-events:none;transition:opacity .15s}
 #project-dialog .related-grid a:hover span{opacity:1}
+@media(min-width:701px){#project-dialog .more-works{padding-bottom:24px!important}}
+#project-dialog .related-grid,#project-dialog .related-grid a,#project-dialog .more-works{overflow:visible!important}
+#project-dialog .related-grid span{z-index:5;color:#111}
