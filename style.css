@@ -533,3 +533,5 @@ a,a *,button,button *{text-decoration:none!important}
 @keyframes clip-float{0%{transform:translate(0,0) rotate(var(--r,12deg))}100%{transform:translate(3px,-4px) rotate(calc(var(--r,12deg) + 1.5deg))}}
 @media(max-width:700px){.floating-clip{display:none}}
 @media(prefers-reduced-motion:reduce){.floating-clip{animation:none}}
+/* v36: gallery thumbnails centred under the photo (desktop) */
+@media(min-width:701px){#project-dialog .project-strip>.media-thumb:first-child{margin-left:auto}#project-dialog .project-strip>.media-thumb:last-child{margin-right:auto}}
