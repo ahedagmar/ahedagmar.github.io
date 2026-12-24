@@ -568,3 +568,7 @@ a,a *,button,button *{text-decoration:none!important}
 #project-dialog .dialog-bar{background:transparent!important;box-shadow:none!important;border:0!important}
 /* gallery arrows drawn as chevrons with the same line weight as the X */
 @media(min-width:701px){#project-dialog .stage-prev,#project-dialog .stage-next{font-size:0!important;-webkit-text-stroke:0!important;width:30px!important;height:40px!important;padding:0!important;display:flex;align-items:center;justify-content:center}#project-dialog .stage-prev::before,#project-dialog .stage-next::before{content:'';width:15px;height:15px;border-left:2.5px solid #111;border-bottom:2.5px solid #111;box-sizing:border-box}#project-dialog .stage-prev::before{transform:translateX(3px) rotate(45deg)}#project-dialog .stage-next::before{transform:translateX(-3px) rotate(-135deg)}#project-dialog .stage-prev:hover::before,#project-dialog .stage-next:hover::before{border-color:#4930FF}}
+/* mobile: name + menu always visible; X always visible inside a project */
+@media(max-width:700px){body>header{position:sticky!important;top:0;background:#fff;z-index:20}#project-dialog .dialog-bar{background:#fff!important;position:sticky!important;top:0;z-index:5}#close-project{position:fixed!important;top:8px;right:10px;z-index:30;background:#fff!important;border-radius:50%}}
+/* mobile: clip shows on home only */
+@media(max-width:700px){.floating-clip{display:block!important;width:24px}.floating-clip.clip-off{display:none!important}}
