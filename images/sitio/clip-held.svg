@@ -9,8 +9,6 @@
 <filter id="s" x="-30%" y="-15%" width="160%" height="130%"><feDropShadow dx="1.4" dy="2.2" stdDeviation="1.2" flood-color="#000" flood-opacity=".2"/></filter>
 </defs>
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<!-- back loop: visible above the paper edge, only a faint trace through the paper below it -->
-<g clip-path="url(#below)" opacity=".22"><path d="M62 30 A18 18 0 0 0 26 30 V160 A24 24 0 0 0 74 160 V56" stroke="#6e737a" stroke-width="3.6"/></g>
 <g clip-path="url(#above)">
 <path d="M62 30 A18 18 0 0 0 26 30 V160 A24 24 0 0 0 74 160 V56" stroke="#43474c" stroke-width="4.4"/>
 <path d="M62 30 A18 18 0 0 0 26 30 V160 A24 24 0 0 0 74 160 V56" stroke="url(#m)" stroke-width="3.4"/>
