@@ -94,6 +94,8 @@ function setupInfoScroll(){
  sc.addEventListener('scroll',update,{passive:true});b.onclick=()=>sc.scrollBy({top:Math.max(60,sc.clientHeight*.8),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  infoScrollObserver=new ResizeObserver(update);infoScrollObserver.observe(sc);infoScrollObserver.observe(sc.firstElementChild);update();
 }
+function alignStrip(){const st=dialog.querySelector('.project-strip'),rg=dialog.querySelector('.related-grid');if(!st)return;st.style.transform='';if(innerWidth<=700||!rg)return;requestAnimationFrame(()=>{const d=rg.getBoundingClientRect().bottom-st.getBoundingClientRect().bottom;if(d>0)st.style.transform=`translateY(${d}px)`})}
+addEventListener('resize',()=>{if(dialog.open)alignStrip()});
 function openProject(p){
   photoCreditObserver?.disconnect();
   const media=photos(p===data.announcement?{...p,gallery:[...(p.hover_cover?[{image:p.hover_cover}]:[]),...gallery(p)]}:p);if(media.some(g=>youtubeId(g.youtube_url)))warmYouTube();lightPhotos=media.filter(g=>g.image&&!youtubeId(g.youtube_url)&&!g.video);
@@ -115,7 +117,7 @@ function openProject(p){
   stage?.addEventListener('touchstart',e=>{if(e.touches.length===1&&!e.target.closest('.youtube,video,.stage-photo'))start={x:e.touches[0].clientX,y:e.touches[0].clientY};else start=null},{passive:true});
   stage?.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;start=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){if(e.cancelable)e.preventDefault();display(active+(dx<0?1:-1));}},{passive:false});
   stage?.addEventListener('touchcancel',()=>start=null);
-  if(!dialog.open)dialog.showModal();display(0);setupInfoScroll();dialog.scrollTop=0;
+  if(!dialog.open)dialog.showModal();display(0);setupInfoScroll();alignStrip();dialog.scrollTop=0;
 document.getElementById('close-project').focus({preventScroll:true});document.body.classList.add('modal-open');
 }
 function closeProject(){if(light.open)light.close();location.hash=currentPage}
