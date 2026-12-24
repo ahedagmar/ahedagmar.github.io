@@ -1,3 +1,4 @@
+document.documentElement.classList.add('nav-a');
 'use strict';
 const app=document.querySelector('#app');let data,mode='index';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
