@@ -503,3 +503,14 @@ a,a *,button,button *{text-decoration:none!important}
  #project-dialog .project-strip{margin-top:8px!important}
 }
 #project-dialog .project-strip:has(.media-thumb:only-child){display:none!important}
+/* v31: minimal gallery counter instead of thumbnails, prev/next project as text */
+#project-dialog .project-strip{display:none!important}
+#project-dialog .stage-count{font-size:12px;color:#999;margin-top:8px;text-align:left;min-height:1em}
+#project-dialog .more-works{margin-top:18px!important}
+#project-dialog .more-works h2,#project-dialog .related-grid{display:none!important}
+#project-dialog .project-edge-nav{display:flex!important;justify-content:space-between;gap:20px;position:static!important;width:100%;font-size:13px}
+#project-dialog .project-edge-nav a{position:static!important;color:#999;text-decoration:none;font-size:13px!important;transform:none!important;width:auto!important;height:auto!important}
+#project-dialog .project-edge-nav a:hover{color:#4930FF!important}
+#project-dialog .more-works{display:block!important}
+#project-dialog .stage-count{text-align:center}
+@media(max-width:700px){#project-dialog .stage-count{text-align:left}}
