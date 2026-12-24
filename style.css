@@ -485,3 +485,5 @@ a,a *,button,button *{text-decoration:none!important}
  #project-dialog .description{order:4}
  #project-dialog .project-small{order:5}
 }
+/* v30: mobile, more space between contact and the project list */
+@media(max-width:650px){.wall-bio .bio-works{margin-top:28px!important}}
