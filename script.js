@@ -94,7 +94,7 @@ function setupInfoScroll(){
  sc.addEventListener('scroll',update,{passive:true});b.onclick=()=>sc.scrollBy({top:Math.max(60,sc.clientHeight*.8),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  infoScrollObserver=new ResizeObserver(update);infoScrollObserver.observe(sc);infoScrollObserver.observe(sc.firstElementChild);update();
 }
-function alignStrip(){const st=dialog.querySelector('.project-strip'),rg=dialog.querySelector('.related-grid');if(!st)return;st.style.transform='';if(innerWidth<=700||!rg)return;requestAnimationFrame(()=>{const d=rg.getBoundingClientRect().bottom-st.getBoundingClientRect().bottom;if(d>0)st.style.transform=`translateY(${d}px)`})}
+function alignStrip(){const st=dialog.querySelector('.project-strip'),rg=dialog.querySelector('.related-grid'),md=dialog.querySelector('.project-media');if(!st||!md)return;st.style.cssText='';md.style.position='';if(innerWidth<=700||!rg)return;requestAnimationFrame(()=>{const m=md.getBoundingClientRect(),r=rg.getBoundingClientRect(),h=st.offsetHeight;md.style.position='relative';st.style.cssText=`position:absolute;left:0;right:0;top:${r.bottom-m.top-h}px;margin:0`;})}
 addEventListener('resize',()=>{if(dialog.open)alignStrip()});
 function openProject(p){
   photoCreditObserver?.disconnect();
