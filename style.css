@@ -601,3 +601,27 @@ html.nav-a #project-dialog .more-works,html.nav-a #project-dialog .project-edge-
 @media(min-width:701px){#project-dialog .media-thumb{height:auto!important;min-height:0!important}#project-dialog .project-strip{gap:4px!important}}
 @media(min-width:701px){#project-dialog .media-thumb:nth-child(n) img{height:auto!important;max-height:70px}#project-dialog .stage-photo{justify-content:flex-end!important}#project-dialog .stage-photo img{object-position:right center!important}}
 @media(min-width:701px){#project-dialog .stage-prev,#project-dialog .stage-next{display:none!important}}
+/* v31 ideas for "other works" (html class aw-wall / aw-peek); default = text list */
+html.aw-wall #project-dialog .all-works{gap:0;align-items:flex-end;padding-top:8px}
+html.aw-wall #project-dialog .all-works a{margin:0 -4px 0 0}
+html.aw-wall #project-dialog .all-works span,html.aw-wall #project-dialog .all-works small{position:absolute;left:0;top:100%;opacity:0;white-space:nowrap;font-size:12px;pointer-events:none}
+html.aw-wall #project-dialog .all-works small{left:auto;right:0}
+html.aw-wall #project-dialog .all-works a:hover span{opacity:1}
+html.aw-wall #project-dialog .all-works img{position:static!important;display:block!important;opacity:.85!important;height:54px;width:auto;max-width:110px}
+html.aw-wall #project-dialog .all-works a:nth-child(3n+1) img{height:40px}
+html.aw-wall #project-dialog .all-works a:nth-child(3n+2) img{height:66px}
+html.aw-wall #project-dialog .all-works a:nth-child(4n+1){transform:translateY(-10px)}
+html.aw-wall #project-dialog .all-works a:nth-child(4n+3){transform:translateY(6px);z-index:2}
+html.aw-wall #project-dialog .all-works a:nth-child(5n){margin-left:14px}
+html.aw-wall #project-dialog .all-works a[aria-current=page]{display:none}
+html.aw-wall #project-dialog .all-works a:hover img{opacity:1!important}
+html.aw-peek #project-dialog .all-works a{display:none}
+html.aw-peek #project-dialog .all-works a[aria-current=page]+a,html.aw-peek #project-dialog .all-works:has(a:last-child[aria-current]) a:first-child{display:block;position:fixed!important;right:calc((100vw - min(1180px,82vw))/2 - 70px);bottom:14vh;z-index:10}
+html.aw-peek #project-dialog .all-works a img{position:static!important;display:block!important;opacity:1!important;height:170px;width:auto;max-width:240px;transform:rotate(4deg)!important;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+html.aw-peek #project-dialog .all-works a span{display:block;margin-top:8px;font-size:12px}
+html.aw-peek #project-dialog .all-works a span::before{content:"next · "}
+html.aw-peek #project-dialog .all-works a small{display:none}
+/* v31: "more" heading above the list, no years */
+#project-dialog .all-works::before{content:"more";flex-basis:100%;color:#999;font-size:13px;margin-bottom:2px}
+#project-dialog .all-works small{display:none!important}
+#project-dialog .all-works{row-gap:4px!important}
