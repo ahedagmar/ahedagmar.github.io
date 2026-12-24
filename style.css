@@ -501,4 +501,4 @@ a,a *,button,button *{text-decoration:none!important}
  #project-dialog .media-thumb .video-thumb{width:20px!important}
  #project-dialog .project-strip{height:auto!important;min-height:0!important}
 }
-@media(min-width:701px){#project-dialog .related-grid .square-cover img,#project-dialog .media-thumb img,#project-dialog .media-thumb .video-thumb{height:48px!important}#project-dialog .media-thumb .video-thumb{width:28px!important}}
+@media(min-width:701px){#project-dialog .related-grid .square-cover img,#project-dialog .media-thumb img,#project-dialog .media-thumb .video-thumb{height:60px!important}#project-dialog .media-thumb .video-thumb{width:34px!important}}
