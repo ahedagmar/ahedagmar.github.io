@@ -415,3 +415,5 @@ a,a *,button,button *{text-decoration:none!important}
 @media(max-width:650px){header .brand{font-size:18px!important}}
 /* v30: About section titles regular grey instead of bold */
 .about-page .cv-section h2{font-weight:400;color:#999;margin-bottom:10px}
+/* v30: year turns blue together with the title */
+.bio-works li:hover a,.bio-works li:hover span,.bio-works li:has(a.is-linked) span{color:#4930FF!important}
