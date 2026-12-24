@@ -389,3 +389,13 @@ header nav a,.wall-bio,.wall-card,.wall-card .hover-title,.bio-works h2,.categor
 .project-info .project-collab{margin:0;font-size:13px;line-height:1.5;color:#111}
 .project-info .compact-meta:has(+ .project-collab){margin-bottom:0}
 .project-info .project-collab{margin-bottom:18px}
+
+/* v30 — more minimal */
+#project-content .more-works,.project-edge-nav{display:none!important}
+body:not(.home-page) .wandering{display:none!important}
+.ordered-archive>h1,.about-page>h1{display:none}
+.ordered-archive .category-filters,.ordered-archive .year-toggle{display:none!important}
+.bio-works{width:max-content;max-width:100%}
+.bio-works li{display:flex;gap:10px;align-items:baseline}
+.bio-works li span{color:#999}
+.about-page .cv-section h2{font-size:13px;color:#999;font-weight:400}
