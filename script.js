@@ -50,7 +50,7 @@ function layout(){
    const allowOverlap=i%3===2&&placed.length;
    for(let t=0;t<200;t++){
     const r={x:4+Math.random()*Math.max(0,W-w-8),y:4+Math.random()*Math.max(0,H-h-22),w,h};
-    if(!blocks.every((b,j)=>overlap(r,b)<=(b.list&&innerWidth>650?.10:0)*Math.min(w*h,b.w*b.h)+.01))continue;
+    if(!blocks.every((b,j)=>overlap(r,b)<=(b.list?(innerWidth>650?.10:.20):0)*Math.min(w*h,b.w*b.h)+.01))continue;
     const overlaps=placed.map(b=>overlap(r,b)/Math.min(w*h,b.w*b.h));
     if(overlaps.some(v=>v>(allowOverlap?.22:.04))||overlaps.reduce((a,b)=>a+b,0)>.3)continue;
     const distance=placed.length?Math.min(...placed.map(b=>Math.hypot(r.x+w/2-b.x-b.w/2,r.y+h/2-b.y-b.h/2))):W/3;
