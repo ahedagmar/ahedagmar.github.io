@@ -528,3 +528,8 @@ a,a *,button,button *{text-decoration:none!important}
 }
 /* v33: close X blue and bigger */
 #close-project{color:#4930FF!important;font-size:38px!important;line-height:1!important;border:0!important;outline:0!important;background:none!important;width:auto!important;height:auto!important;padding:0 4px!important}
+/* v34: a realistic paper clip floating on desktop */
+.floating-clip{position:fixed;width:46px;height:auto;z-index:6;pointer-events:none;transform:rotate(var(--r,12deg));animation:clip-float 9s ease-in-out infinite alternate}
+@keyframes clip-float{0%{transform:translate(0,0) rotate(var(--r,12deg))}50%{transform:translate(14px,-18px) rotate(calc(var(--r,12deg) + 6deg))}100%{transform:translate(-10px,10px) rotate(calc(var(--r,12deg) - 4deg))}}
+@media(max-width:700px){.floating-clip{display:none}}
+@media(prefers-reduced-motion:reduce){.floating-clip{animation:none}}

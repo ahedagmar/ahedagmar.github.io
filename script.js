@@ -220,3 +220,5 @@ app.addEventListener('pointerout',e=>{const l=e.target.closest('.bio-works a[dat
 // v30: mark the current page in the menu
 function markNav(){const h=location.hash.slice(1).split('/')[0]||'home';document.querySelectorAll('header nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash.slice(1)===h))}
 addEventListener('hashchange',markNav);markNav();
+
+{const c=document.createElement('img');c.src='images/sitio/clip.svg';c.alt='';c.className='floating-clip';c.setAttribute('aria-hidden','true');document.body.append(c);c.style.left=(55+Math.random()*35)+'vw';c.style.top=(18+Math.random()*55)+'vh';c.style.setProperty('--r',(Math.random()*70-35)+'deg')}
