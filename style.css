@@ -570,3 +570,16 @@ html.nav-d #project-dialog .project-edge-nav img{filter:grayscale(1);opacity:.8!
 html.nav-d #project-dialog .project-edge-nav a:hover img{filter:none;opacity:1!important}
 html.nav-a #project-dialog .project-edge-nav a{left:auto!important;right:auto!important;top:auto!important}
 html.nav-a #project-dialog .more-works,html.nav-a #project-dialog .project-edge-nav{overflow:visible!important}
+/* v31: all works at the bottom of a project, as a flowing list; cover floats on hover */
+#project-dialog .project-edge-nav{display:none!important}
+#project-dialog .all-works{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;line-height:1.5;position:relative}
+#project-dialog .all-works a{position:relative;color:#111;text-decoration:none;white-space:nowrap}
+#project-dialog .all-works small{color:#999;font-size:inherit}
+#project-dialog .all-works a[aria-current=page],#project-dialog .all-works a[aria-current=page] small{color:#4930FF}
+#project-dialog .all-works a:hover,#project-dialog .all-works a:hover small{color:#4930FF!important}
+#project-dialog .all-works img{position:absolute;left:0;bottom:calc(100% + 6px);height:90px;width:auto;max-width:150px;object-fit:contain;opacity:0;pointer-events:none;transform:rotate(-2deg);transition:opacity .15s;z-index:5}
+#project-dialog .all-works a:nth-child(even) img{transform:rotate(2deg)}
+#project-dialog .all-works a:hover img{opacity:1}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#project-dialog .all-works a:hover img{animation:home-hover-tremor .65s steps(1,end) infinite}}
+@media(hover:none){#project-dialog .all-works img{display:none}}
+#project-dialog .more-works{overflow:visible!important}
