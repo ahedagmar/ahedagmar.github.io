@@ -493,5 +493,4 @@ a,a *,button,button *{text-decoration:none!important}
 .bio-works .view-more .n b{grid-area:1/1;font-weight:inherit}
 .bio-works .view-more .n::after{content:"0000";grid-area:1/1;visibility:hidden;height:0;overflow:hidden}
 /* v30: bigger text on home */
-.wall-bio .bio-text,.wall-bio .bio-text *,.wall-bio .bio-works,.wall-bio .bio-works *{font-size:15px!important;line-height:1.4!important}
-@media(max-width:650px){.wall-bio.no-portrait{width:72%!important}}
+@media(min-width:651px){.wall-bio .bio-text,.wall-bio .bio-text *,.wall-bio .bio-works,.wall-bio .bio-works *{font-size:15px!important;line-height:1.4!important}}
