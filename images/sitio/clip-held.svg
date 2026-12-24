@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 200" width="90" height="200">
+<defs>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2=".25">
+<stop offset="0" stop-color="#5f646a"/><stop offset=".12" stop-color="#b9bec3"/><stop offset=".26" stop-color="#7a8087"/>
+<stop offset=".42" stop-color="#d2d6da"/><stop offset=".58" stop-color="#6e737a"/><stop offset=".74" stop-color="#aeb3b8"/><stop offset=".9" stop-color="#62676d"/><stop offset="1" stop-color="#9da2a7"/>
+</linearGradient>
+<clipPath id="above"><rect x="0" y="0" width="90" height="78"/></clipPath>
+<clipPath id="below"><rect x="0" y="78" width="90" height="122"/></clipPath>
+<filter id="s" x="-30%" y="-15%" width="160%" height="130%"><feDropShadow dx="1.4" dy="2.2" stdDeviation="1.2" flood-color="#000" flood-opacity=".2"/></filter>
+</defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- back loop: visible above the paper edge, only a faint trace through the paper below it -->
+<g clip-path="url(#below)" opacity=".22"><path d="M62 30 A18 18 0 0 0 26 30 V160 A24 24 0 0 0 74 160 V56" stroke="#6e737a" stroke-width="3.6"/></g>
+<g clip-path="url(#above)">
+<path d="M62 30 A18 18 0 0 0 26 30 V160 A24 24 0 0 0 74 160 V56" stroke="#43474c" stroke-width="4.4"/>
+<path d="M62 30 A18 18 0 0 0 26 30 V160 A24 24 0 0 0 74 160 V56" stroke="url(#m)" stroke-width="3.4"/>
+<path d="M62 30 A18 18 0 0 0 26 30 V160 A24 24 0 0 0 74 160 V56" stroke="#fff" stroke-opacity=".5" stroke-width=".7" transform="translate(-.7 -.5)"/>
+</g>
+<!-- front tongue lies on the paper, with a small contact shadow -->
+<g filter="url(#s)">
+<path d="M38 42 V150 A12 12 0 0 0 62 150 V30" stroke="#43474c" stroke-width="4.4"/>
+<path d="M38 42 V150 A12 12 0 0 0 62 150 V30" stroke="url(#m)" stroke-width="3.4"/>
+<path d="M38 42 V150 A12 12 0 0 0 62 150 V30" stroke="#fff" stroke-opacity=".5" stroke-width=".7" transform="translate(-.7 -.5)"/>
+</g>
+</g>
+</svg>
