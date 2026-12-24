@@ -1,272 +1,53 @@
+# Pages CMS: simplified forms (v30).
+# Only the fields that are used are shown. Fields marked "hidden" keep their
+# old data in the JSON, they are just not in the form.
 media:
   input: images
   output: /images
 content:
-- name: home
-  label: Home
-  type: file
-  path: content/home.json
-  format: json
-  fields:
-  - name: portrait
-    type: image
-    label: Photograph
-  - name: portrait_size
-    label: Photograph size
-    type: select
-    default: L
-    options:
-      values:
-      - XS
-      - S
-      - M
-      - L
-      - XL
-  - name: short_bio
-    type: text
-    label: Description
-  - name: additional_info
-    label: Additional information
-    type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: '{fields.name}'
-    fields:
-    - name: name
-      type: string
-      label: Text
-    - name: url
-      type: string
-      label: Link (optional)
-- name: announcement
-  label: Announcements
-  type: file
-  path: content/announcement.json
-  format: json
-  fields:
-  - name: published
-    type: boolean
-    label: Show on website
-    default: false
-  - name: heading
-    type: string
-    label: Heading (optional)
-  - name: title
-    type: string
-    label: Title
-  - name: date
-    type: string
-    label: Date (free text)
-  - name: location
-    type: string
-    label: Location
-  - name: description
-    type: text
-    label: Description
-  - name: cover
-    type: image
-    label: Image
-  - name: hover_cover
-    type: image
-    label: Hover image (optional)
-  - name: size
-    type: select
-    label: Size
-    default: M
-    options:
-      values:
-      - XS
-      - S
-      - M
-      - L
-      - XL
 - name: projects
-  label: Projects
+  label: Proyectos
   type: file
   path: content/projects.json
   format: json
+  list: true
   fields:
   - name: published
     type: boolean
-    label: Published
+    label: Mostrar en la web
     default: true
   - name: selected
-    label: Selected
     type: boolean
-    default: true
+    label: En la portada
+    description: Marca 7 proyectos.
+    default: false
   - name: title
     type: string
+    label: Título
     required: true
   - name: year
     type: string
-  - name: status
-    type: select
-    options:
-      values:
-      - ''
-      - realized
-      - unrealized
-      - ongoing
-      - built
-      - research
-      - proposal
-      - academic project
-    description: Optional project status.
-  - name: exhibition_name
-    type: string
-    label: Exhibition name (optional)
+    label: Año
   - name: location
     type: string
+    label: Lugar
+    description: Ej. Die Walachei, Düsseldorf
   - name: category
     type: string
-    label: Categories (comma separated)
-  - name: institution
-    type: string
+    label: Categorías
+    description: Separadas por coma. Ej. Installation, Sculpture
   - name: collaborators
-    label: Co-authors
     type: string
-    description: Shown under the year, after your name. Leave empty if you made it alone.
-  - name: material
-    label: Medium
-    type: string
-  - name: dimensions
-    type: string
-  - name: photography
-    type: string
-  - name: credits
-    type: text
+    label: Co-autores
+    description: Solo si lo hiciste con alguien. Sale debajo del año, después de tu nombre.
   - name: description
     type: text
-  - name: links
-    label: Links
-    type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: '{fields.name}'
-    fields:
-    - name: name
-      label: Link name
-      type: string
-    - name: url
-      label: URL
-      type: string
-  - name: pdf
-    type: file
+    label: Texto
   - name: cover
     type: image
-    label: Cover photograph
+    label: Foto de portada
   - name: gallery
-    type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: '{image} {youtube_url}'
-    fields:
-    - name: image
-      type: image
-    - name: youtube_url
-      type: string
-      label: YouTube video (optional link)
-    - name: caption
-      type: string
-      hidden: true
-    - name: video
-      type: file
-      label: Video (optional)
-      hidden: true
-    - name: alt
-      type: string
-      label: Alternative text
-      hidden: true
-    - name: layout
-      type: select
-      options:
-        values:
-        - auto
-        - full
-        - half
-      default: auto
-      hidden: true
-  - name: slug
-    type: string
-    label: Legacy URL (preserved)
-    hidden: true
-  - name: cover_caption
-    type: string
-    hidden: true
-  - name: hover_cover
-    type: image
-    label: Alternative cover on hover
-    hidden: true
-  - name: home_cover
-    type: image
-    label: Homepage cover
-    hidden: true
-  - name: related
-    type: string
-    label: Related project slugs (comma separated)
-    hidden: true
-  - name: youtube_url
-    type: string
-    label: YouTube URL (legacy)
-    hidden: true
-  list: true
-- name: notebook
-  label: ¿?
-  type: file
-  path: content/notebook.json
-  format: json
-  fields:
-  - name: published
-    type: boolean
-    default: true
-  - name: title
-    type: string
-  - name: date
-    type: date
-  - name: show_date
-    type: boolean
-    label: Show date
-  - name: text
-    type: text
-  - name: size
-    type: select
-    options:
-      values:
-      - extra-small
-      - small
-      - medium
-      - large
-      - extra-large
-    label: Image size
-    default: medium
-  - name: alignment
-    type: select
-    options:
-      values:
-      - auto
-      - left
-      - centre
-      - right
-    label: Position
-    default: auto
-  - name: links
-    label: Links
-    type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: '{fields.name}'
-    fields:
-    - name: name
-      type: string
-      label: Link name
-    - name: url
-      type: string
-      label: URL
-  - name: gallery
+    label: Fotos y videos
     type: object
     list:
       collapsible:
@@ -275,11 +56,88 @@ content:
     fields:
     - name: image
       type: image
-      label: Image
+      label: Foto
     - name: youtube_url
       type: string
-      label: YouTube link
+      label: O un video de YouTube (link)
+    - name: caption
+      type: string
+      hidden: true
+    - name: video
+      type: file
+      hidden: true
+    - name: alt
+      type: string
+      hidden: true
+    - name: layout
+      type: string
+      hidden: true
+  - name: exhibition_name
+    type: string
+    label: Créditos · exposición (opcional)
+  - name: material
+    type: string
+    label: Créditos · medio (opcional)
+    description: Ej. Metal ventilation ducts, sound
+  - name: dimensions
+    type: string
+    label: Créditos · medidas (opcional)
+  - name: photography
+    type: string
+    label: Créditos · fotos (opcional)
+  - name: credits
+    type: text
+    label: Créditos · otros (opcional)
+  - {name: status, type: string, hidden: true}
+  - {name: institution, type: string, hidden: true}
+  - {name: links, type: object, list: true, hidden: true, fields: [{name: name, type: string}, {name: url, type: string}]}
+  - {name: pdf, type: file, hidden: true}
+  - {name: slug, type: string, hidden: true}
+  - {name: cover_caption, type: string, hidden: true}
+  - {name: hover_cover, type: image, hidden: true}
+  - {name: home_cover, type: image, hidden: true}
+  - {name: related, type: string, hidden: true}
+  - {name: youtube_url, type: string, hidden: true}
+- name: notebook
+  label: ¿?
+  type: file
+  path: content/notebook.json
+  format: json
   list: true
+  fields:
+  - name: published
+    type: boolean
+    label: Mostrar en la web
+    default: true
+  - name: title
+    type: string
+    label: Título
+  - name: date
+    type: date
+    label: Fecha
+  - name: show_date
+    type: boolean
+    label: Mostrar la fecha
+  - name: text
+    type: text
+    label: Texto
+  - name: gallery
+    label: Fotos y videos
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.image} {fields.youtube_url}'
+    fields:
+    - name: image
+      type: image
+      label: Foto
+    - name: youtube_url
+      type: string
+      label: O un video de YouTube (link)
+  - {name: links, type: object, list: true, hidden: true, fields: [{name: name, type: string}, {name: url, type: string}]}
+  - {name: size, type: string, hidden: true}
+  - {name: alignment, type: string, hidden: true}
 - name: about
   label: About
   type: file
@@ -287,13 +145,13 @@ content:
   format: json
   fields:
   - name: portrait
-    label: Portrait
     type: image
+    label: Tu foto
   - name: full_bio
     type: text
-    label: Description
+    label: Texto
   - name: additional_info
-    label: Additional information
+    label: Contacto
     type: object
     list:
       collapsible:
@@ -302,114 +160,110 @@ content:
     fields:
     - name: name
       type: string
-      label: Text
+      label: Texto
+      description: Ej. tu correo o @instagram
     - name: url
       type: string
-      label: Link (optional)
+      label: Link (opcional)
   - name: exhibitions
-    label: Exhibitions
+    label: Exposiciones
     type: object
     list:
       collapsible:
         collapsed: true
-        summary: '{fields.title}'
+        summary: '{fields.date} {fields.title}'
     fields:
-    - name: title
-      type: string
-      label: Title
     - name: date
       type: string
-      label: Date (free text)
+      label: Fecha
+      description: Ej. 08/2024
+    - name: title
+      type: string
+      label: Título
     - name: location
       type: string
-      label: Location
-    - name: institution
-      type: string
-      label: Institution (optional)
-    - name: associated_project
-      type: string
-      label: Related project (optional)
-      description: Exact project title or existing slug.
+      label: Lugar
     - name: external_link
       type: string
-      label: External link (optional)
-  - name: education
-    type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: '{fields.title} — {fields.year}'
-    fields:
-    - name: year
-      type: string
-    - name: title
-      type: string
-    - name: institution
-      type: string
-    - name: description
-      type: text
-  - name: experience
-    type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: '{fields.title} — {fields.year}'
-    fields:
-    - name: year
-      type: string
-    - name: title
-      type: string
-    - name: institution
-      type: string
-    - name: description
-      type: text
-  - name: awards
-    type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: '{fields.title} — {fields.year}'
-    fields:
-    - name: year
-      type: string
-    - name: title
-      type: string
-    - name: institution
-      type: string
-    - name: description
-      type: text
+      label: Link (opcional)
+    - {name: institution, type: string, hidden: true}
+    - {name: associated_project, type: string, hidden: true}
   - name: publications
-    label: Publications
+    label: Publicaciones
     type: object
     list:
       collapsible:
         collapsed: true
-        summary: '{fields.title} — {fields.year}'
+        summary: '{fields.year} {fields.title}'
     fields:
     - name: year
       type: string
+      label: Año
     - name: title
       type: string
+      label: Título
     - name: institution
       type: string
-      label: Publisher / journal
-    - name: description
-      type: text
-  - name: workshops
+      label: Editorial / revista
+    - {name: description, type: text, hidden: true}
+  - {name: education, type: object, list: true, hidden: true, fields: [{name: year, type: string}, {name: title, type: string}, {name: institution, type: string}, {name: description, type: text}]}
+  - {name: experience, type: object, list: true, hidden: true, fields: [{name: year, type: string}, {name: title, type: string}, {name: institution, type: string}, {name: description, type: text}]}
+  - {name: awards, type: object, list: true, hidden: true, fields: [{name: year, type: string}, {name: title, type: string}, {name: institution, type: string}, {name: description, type: text}]}
+  - {name: workshops, type: object, list: true, hidden: true, fields: [{name: year, type: string}, {name: title, type: string}, {name: institution, type: string}, {name: description, type: text}]}
+- name: home
+  label: Portada
+  type: file
+  path: content/home.json
+  format: json
+  fields:
+  - name: short_bio
+    type: text
+    label: Texto corto
+    description: Ej. Chilean artist based in Düsseldorf
+  - name: additional_info
+    label: Contacto
     type: object
     list:
       collapsible:
         collapsed: true
-        summary: '{fields.title} — {fields.year}'
+        summary: '{fields.name}'
     fields:
-    - name: year
+    - name: name
       type: string
-    - name: title
+      label: Texto
+    - name: url
       type: string
-    - name: institution
-      type: string
-    - name: description
-      type: text
+      label: Link (opcional)
+  - {name: portrait, type: image, hidden: true}
+  - {name: portrait_size, type: string, hidden: true}
+- name: announcement
+  label: Aviso en la portada
+  type: file
+  path: content/announcement.json
+  format: json
+  fields:
+  - name: published
+    type: boolean
+    label: Mostrar el aviso
+    default: false
+  - name: title
+    type: string
+    label: Título
+  - name: date
+    type: string
+    label: Fecha
+  - name: location
+    type: string
+    label: Lugar
+  - name: description
+    type: text
+    label: Texto
+  - name: cover
+    type: image
+    label: Foto
+  - {name: heading, type: string, hidden: true}
+  - {name: hover_cover, type: image, hidden: true}
+  - {name: size, type: string, hidden: true}
 settings:
   content:
     merge: true
