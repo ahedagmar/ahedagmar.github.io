@@ -1,8 +1,8 @@
 [
   {
     "estado": "............",
-    "published": true,
-    "selected": true,
+    "published": false,
+    "selected": false,
     "title": "Waiting ",
     "year": "2026",
     "category": "Installation ",
@@ -10,8 +10,8 @@
   },
   {
     "estado": "............",
-    "published": true,
-    "selected": true,
+    "published": false,
+    "selected": false,
     "title": "Ups alle Wände weg",
     "year": "2026",
     "category": "Architecture ",
@@ -19,8 +19,8 @@
   },
   {
     "estado": "............",
-    "published": true,
-    "selected": true,
+    "published": false,
+    "selected": false,
     "title": "Moyland",
     "year": "2025",
     "category": "Architecture ",
@@ -33,8 +33,8 @@
   },
   {
     "estado": "............",
-    "published": true,
-    "selected": true,
+    "published": false,
+    "selected": false,
     "title": "Casa Pellchuquin ",
     "year": "2023",
     "category": "Architecture ",
@@ -42,8 +42,8 @@
   },
   {
     "estado": "............",
-    "published": true,
-    "selected": true,
+    "published": false,
+    "selected": false,
     "title": "Humedales ",
     "year": "2024",
     "category": "Urbanism",
@@ -51,23 +51,22 @@
   },
   {
     "estado": "............",
-    "published": true,
-    "selected": true,
+    "published": false,
+    "selected": false,
     "title": "El emerger de los vestigios ",
     "year": "2022",
     "category": "Architecture ",
     "cover": "/images/2022_ElEmergerDeLosVestigios/1000233716.png"
   },
   {
-    "estado": "............",
+    "estado": ">",
     "published": true,
     "selected": true,
     "title": "Röhrenwurm",
     "year": "2024",
     "location": "Die Walachei, Düsseldorf.",
     "category": "Installation",
-    "collaborators": "Kyrill Ninov",
-    "description": "A raw, hollow echo. More than liquid flows through it; sounds become distorted. Communication — distorted, contradictory, enigmatic. Mouth to mouth, echo to echo. Is every sound a messenger?\n\nReceiver, sender. One receives, the other transmits silently. Yet the transmission continues. Messages travel. Eventually, the connection falls silent.\n\nLink, apparatus, conductor.",
+    "description": "A raw, hollow echo. More than liquid flows through it; sounds become distorted. Communication: garbled, contradictory, enigmatic. Mouth to mouth, echo to echo. Is every noise a messenger?\n\nReceiver, sender. One listens, the other whispers. Yet the signal continues. Words travel. Eventually, the connection fades.\n\nLink, apparatus, conductor.",
     "cover": "/images/2024_Rohrenwurm/24_Roehrewurm_1.jpg",
     "gallery": [
       {
@@ -102,11 +101,11 @@
     "material": "Metal ventilation ducts, sound",
     "photography": "Suna Ozankan",
     "exhibition_name": "Mr. Watson, come here. I want to see you.",
-    "credits": "Exhibition with the Baukunst Students: Suna Ozankan, Benita Thisbe Tauer, Jan Ribbers and Dagmar von der Ahe.",
+    "credits": "Exhibition with the Baukunst Students: Suna Ozankan, Benita Thisbe Tauer, Jan Ribbers and Dagmar von der Ahe.\nAudio design: Kyrill Ninov",
     "status": "realized"
   },
   {
-    "estado": "............",
+    "estado": ">",
     "published": true,
     "selected": true,
     "title": "Oper am Hofgarten",
