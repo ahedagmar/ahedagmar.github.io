@@ -171,7 +171,7 @@ function notebook(){
 function startPlane(box){
  const world=box.firstElementChild,first=world.firstElementChild,pins=[...first.children],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const MAX=3,clampZoom=z=>Math.min(MAX,Math.max(least,z));
- let least=.45,tw=0,th=0,cx=0,cy=0,z=1,goal=1,ax=0,ay=0,vx=0,vy=0,touched=false,moved=false,last=0;
+ let shown=0,least=.45,tw=0,th=0,cx=0,cy=0,z=1,goal=1,ax=0,ay=0,vx=0,vy=0,touched=false,moved=false,last=0;
  const arrange=()=>{
   // the surface starts right under the page header
   box.style.top=Math.max(0,document.querySelector('body>header').getBoundingClientRect().bottom)+'px';
@@ -195,7 +195,9 @@ function startPlane(box){
  const draw=()=>{
   // the middle of the screen stays over the notes, so nobody gets lost in the white
   cx=Math.max(0,Math.min(tw,cx));cy=Math.max(0,Math.min(th,cy));
-  world.style.transform=`translate(${box.clientWidth/2-cx*z}px,${box.clientHeight/2-cy*z}px) scale(${z})`};
+  world.style.transform=`translate(${box.clientWidth/2-cx*z}px,${box.clientHeight/2-cy*z}px) scale(${z})`;
+  // the clips grow and shrink with the notes, in their place on the screen
+  if(z!==shown){shown=z;document.querySelector('.clip-layer')?.style.setProperty('--zoom',z)}};
  const zoomTo=(next,x,y)=>{const r=box.getBoundingClientRect(),dx=x-r.left-r.width/2,dy=y-r.top-r.height/2;next=clampZoom(next);cx+=dx/z-dx/next;cy+=dy/z-dy/next;z=next};
  const aim=(factor,x,y)=>{touched=true;vx=vy=0;goal=clampZoom(goal*factor);ax=x;ay=y;if(calm)zoomTo(goal,x,y)};
  const middle=()=>{const r=box.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
