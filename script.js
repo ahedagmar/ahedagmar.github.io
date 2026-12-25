@@ -168,10 +168,22 @@ function notebook(){
  app.innerHTML=`<section class="notebook plane" tabindex="0" aria-label="Notebook"><div class="plane-world"><div class="plane-tile">${ns.map(n=>`<article class="pin" data-size="${esc(n.size||'')}">${n.title?`<h2>${esc(n.title)}</h2>`:''}${n.text?`<p>${esc(n.text)}</p>`:''}${youtube(n.youtube_url)}${gallery(n).map(g=>`<figure>${youtubeId(g.youtube_url)?youtube(g.youtube_url):g.video?video(g.video):`<div class="pin-photo">${image(g.image,n.title||'Drawing')}</div>`}</figure>`).join('')}${n.show_date&&n.date?`<small>${esc(n.date)}</small>`:''}${projectLinks(n)}</article>`).join('')}</div></div></section>`.replaceAll('loading="lazy"','');
  if(ns.length)startPlane(app.querySelector('.plane'));
 }
+// where the notebook's three clips sit: which side of the photo, how far along it, and their turn (kept for the visit)
+const planeClips=[0,1,2].map(i=>({side:(i+Math.floor(Math.random()*3))%3,along:.15+Math.random()*.7,turn:Math.random()*360}));
 function startPlane(box){
  const world=box.firstElementChild,first=world.firstElementChild,pins=[...first.children],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const MAX=3,clampZoom=z=>Math.min(MAX,Math.max(least,z));
- let shown=0,least=.45,tw=0,th=0,cx=0,cy=0,z=1,goal=1,ax=0,ay=0,vx=0,vy=0,touched=false,moved=false,last=0;
+ let least=.45,tw=0,th=0,cx=0,cy=0,z=1,goal=1,ax=0,ay=0,vx=0,vy=0,touched=false,moved=false,last=0;
+ // the clips are part of the surface, held to the notes, so they move and zoom with the photos
+ const clips=planeClips.map(c=>{const e=document.createElement('img');e.src='images/sitio/clip.svg';e.alt='';e.className='plane-clip';e.style.transform=`translate(-50%,-50%) rotate(${c.turn}deg)`;world.append(e);return e});
+ const holdNotes=()=>{
+  const pictured=pins.filter(p=>p.querySelector('figure')),from=pictured.length>2?pictured:[...pictured,...pins.filter(p=>!pictured.includes(p))];
+  clips.forEach((e,i)=>{if(!from.length)return;
+   const p=from[i%from.length],f=p.querySelector('figure'),o=p.getBoundingClientRect(),b=(f||p).getBoundingClientRect(),c=planeClips[i];
+   // measured on screen, so back to the size on the surface
+   const x=(b.left-o.left)/z,y=(b.top-o.top)/z,w=b.width/z,h=b.height/z;
+   e.style.left=p.offsetLeft+x+(c.side===0?0:c.side===1?w:w*c.along)+'px';
+   e.style.top=p.offsetTop+y+(c.side===2?h:h*c.along)+'px'})};
  const arrange=()=>{
   // the surface starts right under the page header
   box.style.top=Math.max(0,document.querySelector('body>header').getBoundingClientRect().bottom)+'px';
@@ -190,14 +202,13 @@ function startPlane(box){
   // zooming all the way out always shows every note
   least=Math.min(.45,box.clientWidth/(tw+gap*2),box.clientHeight/(th+gap*2));
   placed.forEach((b,i)=>{pins[i].style.left=b.x-x0+'px';pins[i].style.top=b.y-y0+'px'});
+  draw();holdNotes();
   if(!touched){cx=placed[0].w/2-x0+placed[0].x;cy=placed[0].h/2-y0+placed[0].y}
   box.classList.add('ready')};
  const draw=()=>{
   // the middle of the screen stays over the notes, so nobody gets lost in the white
   cx=Math.max(0,Math.min(tw,cx));cy=Math.max(0,Math.min(th,cy));
-  world.style.transform=`translate(${box.clientWidth/2-cx*z}px,${box.clientHeight/2-cy*z}px) scale(${z})`;
-  // the clips grow and shrink with the notes, in their place on the screen
-  if(z!==shown){shown=z;document.querySelector('.clip-layer')?.style.setProperty('--zoom',z)}};
+  world.style.transform=`translate(${box.clientWidth/2-cx*z}px,${box.clientHeight/2-cy*z}px) scale(${z})`;};
  const zoomTo=(next,x,y)=>{const r=box.getBoundingClientRect(),dx=x-r.left-r.width/2,dy=y-r.top-r.height/2;next=clampZoom(next);cx+=dx/z-dx/next;cy+=dy/z-dy/next;z=next};
  const aim=(factor,x,y)=>{touched=true;vx=vy=0;goal=clampZoom(goal*factor);ax=x;ay=y;if(calm)zoomTo(goal,x,y)};
  const middle=()=>{const r=box.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
@@ -288,13 +299,9 @@ addEventListener('hashchange',markNav);markNav();
 {const c=document.createElement('img');c.src='images/sitio/clip.svg';c.alt='';c.className='floating-clip';window.pinClip=()=>{c.classList.toggle('clip-off',innerWidth<=700&&!/^#?(home)?$/.test(location.hash));if(c.classList.contains('pinned')){c.classList.remove('pinned');c.src='images/sitio/clip.svg'}return;const an=document.querySelector('.wall .home-announcement:not([hidden])');if(an&&innerWidth>700&&(location.hash||'#home')==='#home'){if(!an.dataset.grip&&an.offsetWidth>40){const R=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;const gx=Math.round(24+R()*Math.max(10,an.offsetWidth*.7-24)),side=gx>an.offsetWidth/2?-1:1;an.dataset.grip=gx;an.dataset.tilt=(side*(2.5+R()*4.5)).toFixed(1);an.dataset.ct=(R()*16-8).toFixed(1);an.style.transformOrigin=gx+'px 0';an.style.transform='rotate('+an.dataset.tilt+'deg)'}const gx=+an.dataset.grip||36,op=an.offsetParent,pr=op?op.getBoundingClientRect():{left:0,top:0},ax=pr.left+an.offsetLeft+gx,ay=pr.top+an.offsetTop;c.style.setProperty('--ct',an.dataset.ct+'deg');c.classList.add('pinned');c.src='images/sitio/clip-held.svg';c.style.setProperty('--pl',(ax-14)+'px');c.style.setProperty('--pt',(ay-21)+'px')}else{c.classList.remove('pinned');c.src='images/sitio/clip.svg'}};addEventListener('scroll',()=>c.classList.contains('pinned')&&pinClip(),{passive:true});addEventListener('resize',()=>setTimeout(pinClip,120));c.setAttribute('aria-hidden','true');document.body.append(c); // one place per visit: it does not jump between pages or on reload
  let spot;try{spot=JSON.parse(sessionStorage.getItem('clip-spot'))}catch{}if(!Array.isArray(spot)||spot.length!==3||!spot.every(Number.isFinite)){spot=[55+Math.random()*35,18+Math.random()*55,Math.random()*70-35];try{sessionStorage.setItem('clip-spot',JSON.stringify(spot))}catch{}}
  c.style.left=spot[0]+'vw';c.style.top=spot[1]+'vh';c.style.setProperty('--r',spot[2]+'deg');
- // one on every page and three in the notebook, spread out over the screen, each one still in its own place
- let more;try{more=JSON.parse(sessionStorage.getItem('clip-more'))}catch{}
- if(!Array.isArray(more)||more.length!==2||!more.flat().every(Number.isFinite)){const all=[spot];while(all.length<3){let best,far=-1;for(let k=0;k<14;k++){const q=[4+Math.random()*88,12+Math.random()*76,Math.random()*360],d=Math.min(...all.map(o=>Math.hypot(o[0]-q[0],o[1]-q[1])));if(d>far){far=d;best=q}}all.push(best)}more=all.slice(1);try{sessionStorage.setItem('clip-more',JSON.stringify(more))}catch{}}
- for(const[x,y,r]of more){const e=c.cloneNode();e.classList.add('clip-more');e.style.left=x+'vw';e.style.top=y+'vh';e.style.setProperty('--r',r+'deg');c.after(e)}
- // they live in a top layer, raised again whenever a project or photo opens, so they are always over the images
+ // it lives in a top layer, raised again whenever a project or photo opens, so it is always over the images
  const layer=document.createElement('div');layer.className='clip-layer';layer.setAttribute('aria-hidden','true');layer.append(...document.querySelectorAll('.floating-clip'));document.body.append(layer);
- // pinching the page in or out leaves them the same size and in the same place
+ // pinching the page in or out leaves it the same size and in the same place
  const vv=window.visualViewport;if(vv){const hold=()=>{layer.style.transform=vv.scale>1.001?`translate(${vv.offsetLeft}px,${vv.offsetTop}px) scale(${1/vv.scale})`:''};vv.addEventListener('resize',hold);vv.addEventListener('scroll',hold);hold()}
  if(layer.showPopover){layer.popover='manual';const raise=()=>{if(layer.matches(':popover-open'))layer.hidePopover();layer.showPopover()};raise();new MutationObserver(l=>{if(l.some(m=>m.target.matches('dialog[open]')))raise()}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']})}
  addEventListener('hashchange',()=>setTimeout(()=>window.pinClip&&pinClip(),50))}

@@ -610,10 +610,12 @@ body:has(.plane){height:100dvh;min-height:0;overflow:hidden}
 .pin img,.pin video{display:block;width:100%;height:auto}
 .plane.dragging .pin{pointer-events:none}
 @media(max-width:700px){.pin h2{font-size:16px}.pin p{font-size:14.5px;max-width:210px}}
-/* one still clip on every page, three in the notebook, always over the images */
+/* one still clip on every page, always over the images */
 .clip-layer{position:fixed;inset:0;width:auto;height:auto;margin:0;padding:0;border:0;background:none;overflow:hidden;pointer-events:none;z-index:40;transform-origin:0 0}
-/* sized from the window, not in px, so browser zoom does not change them */
+/* sized from the window, not in px, so browser zoom does not change it */
 .clip-layer .floating-clip{width:calc(1.4vw + 1.4vh)!important;transform-origin:50% 50%;display:block!important;z-index:auto!important;animation:none!important}
 @media(pointer:coarse) and (max-width:700px){.clip-layer .floating-clip{width:24px!important}}
-body:not(:has(.plane)) .clip-layer .clip-more{display:none!important}
-body:has(.plane) .clip-layer .floating-clip{scale:var(--zoom,1)}
+/* the notebook has its own three, fixed to the surface like the photos */
+body:has(.plane) .clip-layer .floating-clip{display:none!important}
+.plane-clip{position:absolute;z-index:3;width:32px;height:auto;max-width:none;pointer-events:none}
+@media(max-width:700px){.plane-clip{width:24px}}
