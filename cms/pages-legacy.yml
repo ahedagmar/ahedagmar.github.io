@@ -18,18 +18,17 @@ content:
   - name: estado
     type: select
     label: Estado
-    description: Cambia a "✓ listo" cuando termines de llenar el proyecto. Sale delante del nombre en la lista.
-    default: '… en proceso'
+    description: Cambia a ">" cuando termines de llenar el proyecto.
+    default: '...'
     options:
-      values: ['… en proceso', '✓ listo']
+      values: ['...', '>']
   - name: published
     type: boolean
     label: Mostrar en la web
     default: true
   - name: selected
     type: boolean
-    label: En la portada
-    description: Marca 7 proyectos.
+    label: Seleccionado
     default: false
   - name: title
     type: string
@@ -70,6 +69,10 @@ content:
     - name: youtube_url
       type: string
       label: O un video de YouTube (link)
+    - name: credit
+      type: string
+      label: Crédito de esta foto (opcional)
+      description: Ej. Suna Ozankan
     - name: caption
       type: string
       hidden: true
@@ -82,22 +85,23 @@ content:
     - name: layout
       type: string
       hidden: true
-  - name: exhibition_name
-    type: string
-    label: Créditos · exposición (opcional)
   - name: material
     type: string
-    label: Créditos · medio (opcional)
+    label: Medio
     description: Ej. Metal ventilation ducts, sound
   - name: dimensions
     type: string
-    label: Créditos · medidas (opcional)
+    label: Medidas
   - name: photography
     type: string
-    label: Créditos · fotos (opcional)
+    label: Fotos
+    description: Solo si todas las fotos son de la misma persona.
+  - name: exhibition_name
+    type: string
+    label: Exposición
   - name: credits
     type: text
-    label: Créditos · otros (opcional)
+    label: Otros créditos
   - {name: status, type: string, hidden: true}
   - {name: institution, type: string, hidden: true}
   - {name: links, type: object, list: true, hidden: true, fields: [{name: name, type: string}, {name: url, type: string}]}
