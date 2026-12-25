@@ -611,6 +611,7 @@ body:has(.plane){height:100dvh;min-height:0;overflow:hidden}
 .plane.dragging .pin{pointer-events:none}
 @media(max-width:700px){.pin h2{font-size:16px}.pin p{font-size:14.5px;max-width:210px}}
 /* v48: several still clips on every page, always over the images */
-.clip-layer{position:fixed;inset:0;width:auto;height:auto;margin:0;padding:0;border:0;background:none;overflow:hidden;pointer-events:none;z-index:40}
-.clip-layer .floating-clip{display:block!important;z-index:auto!important;animation:none!important}
-@media(max-width:700px){.clip-layer .floating-clip:nth-child(n+6){display:none!important}}
+.clip-layer{position:fixed;inset:0;width:auto;height:auto;margin:0;padding:0;border:0;background:none;overflow:hidden;pointer-events:none;z-index:40;transform-origin:0 0}
+/* sized from the window, not in px, so browser zoom does not change them */
+.clip-layer .floating-clip{width:calc(1.4vw + 1.4vh)!important;transform-origin:50% 50%;display:block!important;z-index:auto!important;animation:none!important}
+@media(pointer:coarse) and (max-width:700px){.clip-layer .floating-clip{width:24px!important}}
