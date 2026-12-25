@@ -239,12 +239,13 @@ function startPlane(box){
  // one photo, another one each time the page opens, cracks in two when the cursor passes over it, the halves barely apart
  const photos=[...first.querySelectorAll('.pin-photo img')],fragile=photos[Math.floor(Math.random()*photos.length)];
  const tear=e=>{if(e.pointerType==='touch'||down.size||!fragile.naturalWidth)return;fragile.removeEventListener('pointermove',tear);
-  // a crooked line across the short side, near the middle
-  const wide=fragile.offsetWidth>=fragile.offsetHeight,from=40+Math.random()*20,to=40+Math.random()*20,line=[];
-  for(let i=0;i<=40;i++){const t=i/40;line.push([from+(to-from)*t+(Math.random()*2-1),i%40?(t*100+Math.random()*1.6-.8):t*100])}
+  // a fine line across the short side, near the middle: it wanders a little and has tiny teeth (sizes in px)
+  const wide=fragile.offsetWidth>=fragile.offsetHeight,long=wide?fragile.offsetWidth:fragile.offsetHeight,short=wide?fragile.offsetHeight:fragile.offsetWidth;
+  const from=40+Math.random()*20,to=from+Math.random()*12-6,steps=Math.max(20,Math.round(short/3.5)),line=[];let drift=0;
+  for(let i=0;i<=steps;i++){drift=drift*.93+(Math.random()-.5)*2.2;line.push([from+(to-from)*i/steps+(drift+(Math.random()-.5)*2.4)/long*100,i/steps*100])}
   const shape=edge=>'polygon('+[[edge,0],...line,[edge,100]].map(([a,b])=>wide?`${a}% ${b}%`:`${b}% ${a}%`).join()+')';
   const halves=[0,100].map((edge,i)=>{const h=fragile.cloneNode();h.alt='';h.removeAttribute('id');h.className='torn';h.style.clipPath=shape(edge);fragile.after(h);
-   const s=i?1:-1,away=.3+Math.random()*.2,slip=s*(.2+Math.random()*.3),turn=s*(.2+Math.random()*.25);return[h,wide?`translate(${s*away}%,${slip}%) rotate(${turn}deg)`:`translate(${slip}%,${s*away}%) rotate(${turn}deg)`]});
+   const s=i?1:-1,away=(.6+Math.random()*.3)/long*100,slip=s*.5/short*100,turn=s*(.04+Math.random()*.08);return[h,wide?`translate(${s*away}%,${slip}%) rotate(${turn}deg)`:`translate(${slip}%,${s*away}%) rotate(${turn}deg)`]});
   fragile.style.visibility='hidden';halves[0][0].offsetWidth;for(const[h,t]of halves)h.style.transform=t};
  fragile?.addEventListener('pointermove',tear);
  // tabbing to a note brings it to the middle
