@@ -72,7 +72,6 @@ content:
     - name: credit
       type: string
       label: Crédito de esta foto (opcional)
-      description: Ej. Suna Ozankan
     - name: caption
       type: string
       hidden: true
