@@ -19,9 +19,9 @@ content:
     type: select
     label: Estado
     description: Cambia a ">" cuando termines de llenar el proyecto.
-    default: '...'
+    default: '............'
     options:
-      values: ['...', '>']
+      values: ['............', '>']
   - name: published
     type: boolean
     label: Mostrar en la web
