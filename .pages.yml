@@ -13,15 +13,8 @@ content:
   list:
     collapsible:
       collapsed: true
-      summary: '{fields.estado} {fields.title} ({fields.year})'
+      summary: '{fields.marca} {fields.title} ({fields.year})'
   fields:
-  - name: estado
-    type: select
-    label: Estado
-    description: Cambia a ">" cuando termines de llenar el proyecto.
-    default: '............'
-    options:
-      values: ['............', '>']
   - name: published
     type: boolean
     label: Mostrar en la web
@@ -102,6 +95,8 @@ content:
     type: text
     label: Otros créditos
   - {name: status, type: string, hidden: true}
+  - {name: marca, type: string, hidden: true}
+  - {name: estado, type: string, hidden: true}
   - {name: institution, type: string, hidden: true}
   - {name: links, type: object, list: true, hidden: true, fields: [{name: name, type: string}, {name: url, type: string}]}
   - {name: pdf, type: file, hidden: true}

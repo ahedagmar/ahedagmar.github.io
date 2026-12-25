@@ -6,7 +6,8 @@
     "title": "Waiting ",
     "year": "2026",
     "category": "Installation ",
-    "cover": "/images/2026_Waiting/1000233711.png"
+    "cover": "/images/2026_Waiting/1000233711.png",
+    "marca": ".........."
   },
   {
     "estado": "............",
@@ -15,7 +16,8 @@
     "title": "Ups alle Wände weg",
     "year": "2026",
     "category": "Architecture ",
-    "cover": "/images/2026_UpsAlleWaendeWeg/1000233712.jpg"
+    "cover": "/images/2026_UpsAlleWaendeWeg/1000233712.jpg",
+    "marca": ".........."
   },
   {
     "estado": "............",
@@ -29,7 +31,8 @@
       {
         "layout": "auto"
       }
-    ]
+    ],
+    "marca": ".........."
   },
   {
     "estado": "............",
@@ -38,7 +41,8 @@
     "title": "Casa Pellchuquin ",
     "year": "2023",
     "category": "Architecture ",
-    "cover": "/images/2023_CasaPellchuquin/1000233720.png"
+    "cover": "/images/2023_CasaPellchuquin/1000233720.png",
+    "marca": ".........."
   },
   {
     "estado": "............",
@@ -47,7 +51,8 @@
     "title": "Humedales ",
     "year": "2024",
     "category": "Urbanism",
-    "cover": "/images/2024_Humedales/1000233718.png"
+    "cover": "/images/2024_Humedales/1000233718.png",
+    "marca": ".........."
   },
   {
     "estado": "............",
@@ -56,7 +61,8 @@
     "title": "El emerger de los vestigios ",
     "year": "2022",
     "category": "Architecture ",
-    "cover": "/images/2022_ElEmergerDeLosVestigios/1000233716.png"
+    "cover": "/images/2022_ElEmergerDeLosVestigios/1000233716.png",
+    "marca": ".........."
   },
   {
     "estado": ">",
@@ -102,7 +108,8 @@
     "photography": "Suna Ozankan",
     "exhibition_name": "Mr. Watson, come here. I want to see you.",
     "credits": "Exhibition with the Baukunst Students: Suna Ozankan, Benita Thisbe Tauer, Jan Ribbers and Dagmar von der Ahe.\nAudio design: Kyrill Ninov",
-    "status": "realized"
+    "status": "realized",
+    "marca": "> (S)"
   },
   {
     "estado": ">",
@@ -153,6 +160,7 @@
       }
     ],
     "exhibition_name": "Rundgang WiSe 2023/2024",
-    "status": "academic project"
+    "status": "academic project",
+    "marca": "> (S)"
   }
 ]
