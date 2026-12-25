@@ -617,5 +617,5 @@ body:has(.plane){height:100dvh;min-height:0;overflow:hidden}
 @media(pointer:coarse) and (max-width:700px){.clip-layer .floating-clip{width:24px!important}}
 /* the notebook has its own three, fixed to the surface like the photos */
 body:has(.plane) .clip-layer .floating-clip{display:none!important}
-.plane-clip{position:absolute;z-index:3;width:32px;height:auto;max-width:none;pointer-events:none}
-@media(max-width:700px){.plane-clip{width:24px}}
+.plane-clip{position:absolute;z-index:3;width:24px;height:auto;max-width:none;pointer-events:none}
+@media(max-width:700px){.plane-clip{width:18px}}
