@@ -610,5 +610,7 @@ body:has(.plane){height:100dvh;min-height:0;overflow:hidden}
 .pin img,.pin video{display:block;width:100%;height:auto}
 .plane.dragging .pin{pointer-events:none}
 @media(max-width:700px){.pin h2{font-size:16px}.pin p{font-size:14.5px;max-width:210px}}
-/* the clip stays still on the screen, in front of the notes */
-body:has(.plane) .floating-clip{display:block!important;z-index:25!important;animation:none!important}
+/* v48: several still clips on every page, always over the images */
+.clip-layer{position:fixed;inset:0;width:auto;height:auto;margin:0;padding:0;border:0;background:none;overflow:hidden;pointer-events:none;z-index:40}
+.clip-layer .floating-clip{display:block!important;z-index:auto!important;animation:none!important}
+@media(max-width:700px){.clip-layer .floating-clip:nth-child(n+6){display:none!important}}
