@@ -204,8 +204,7 @@ function startPlane(box){
  const aim=(factor,x,y)=>{touched=true;vx=vy=0;goal=clampZoom(goal*factor);ax=x;ay=y;if(calm)zoomTo(goal,x,y)};
  const middle=()=>{const r=box.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
  const frame=t=>{if(!box.isConnected)return;const dt=Math.min(50,t-last);last=t;
-  if(tw){if(!touched&&!calm){cx+=dt*.012;cy+=dt*.007}
-   if(Math.abs(goal/z-1)>.001)zoomTo(z*Math.pow(goal/z,1-Math.pow(.82,dt/16)),ax,ay);
+  if(tw){if(Math.abs(goal/z-1)>.001)zoomTo(z*Math.pow(goal/z,1-Math.pow(.82,dt/16)),ax,ay);
    if(!down.size){cx+=vx*dt;cy+=vy*dt;const f=Math.pow(.94,dt/16);vx*=f;vy*=f}
    draw()}
   requestAnimationFrame(frame)};
@@ -230,9 +229,9 @@ function startPlane(box){
  box.addEventListener('click',e=>{if(moved&&e.detail){e.preventDefault();e.stopPropagation();moved=false}},true);
  // tabbing to a note brings it to the middle
  box.addEventListener('focusin',e=>{const p=e.target.closest('.pin');if(!p||!first.contains(p)||!e.target.matches(':focus-visible'))return;touched=true;vx=vy=0;cx=p.offsetLeft+p.offsetWidth/2;cy=p.offsetTop+p.offsetHeight/2});
- const imgs=[...first.querySelectorAll('img')],settled=Promise.all(imgs.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+ const imgs=[...first.querySelectorAll('img')],settled=Promise.all([document.fonts?.ready,...imgs.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}))]);
  const place=()=>{if(box.isConnected)arrange()};
- Promise.race([settled,new Promise(r=>setTimeout(r,2500))]).then(place);settled.then(place);document.fonts?.ready.then(()=>{if(tw)place()});
+ Promise.race([settled,new Promise(r=>setTimeout(r,2500))]).then(place);settled.then(place);
  requestAnimationFrame(t=>{last=t;frame(t)});
 }
 const wandering=document.createElement('a');wandering.className='wandering';wandering.href='#notebook';wandering.textContent='¿?';wandering.setAttribute('aria-label','Discover notebook');wandering.hidden=true;document.body.append(wandering);
