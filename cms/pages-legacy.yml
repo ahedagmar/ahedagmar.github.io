@@ -48,6 +48,12 @@ content:
   - name: cover
     type: image
     label: Foto de portada
+  - name: cover_youtube
+    type: string
+    label: O un video de YouTube de portada (link)
+  - name: cover_credit
+    type: string
+    label: Crédito de la foto de portada (opcional)
   - name: gallery
     label: Fotos y videos
     type: object

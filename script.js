@@ -4,12 +4,12 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const titleSlug=t=>String(t||'project').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'project';
 const slug=p=>encodeURIComponent(p.slug||p._autoSlug||titleSlug(p.title));
 function image(path,title){return path?`<img src="${esc(path)}" alt="${esc(title)}" loading="lazy" decoding="async">`:'<div class="placeholder" role="img" aria-label="Photograph not yet uploaded"></div>'}
-function projects(){return data.projects.filter(p=>p.published!==false)}
+function projects(){return data.projects.filter(p=>p.published!==false).map(p=>{if(p.cover_youtube&&!p.cover&&!p._ytc){const id=youtubeId(p.cover_youtube);if(id){p.cover=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;p._ytc=1}}return p})}
 function preview(p,i){const box=document.querySelector('.preview');if(box)box.innerHTML=`<div class="frame">${image(p.cover,p.title)}</div><div class="preview-caption"><span>FIG. ${String(i+1).padStart(2,'0')} / ${esc(p.title)}</span><span>${esc(p.year)}</span></div>`}
 // The homepage itself is a randomized exhibition wall.
 let ordered=false, lastTrigger=null;
 const gallery=p=>(Array.isArray(p.gallery)?p.gallery:[]).map(g=>typeof g==='string'?{image:g}:g).filter(g=>g?.image||g?.video||youtubeId(g?.youtube_url));
-const photos=p=>[...(p.cover?[{image:p.cover,caption:p.cover_caption||''}]:[]),...gallery(p),...(youtubeId(p.youtube_url)?[{youtube_url:p.youtube_url}]:[])].filter((g,i,a)=>a.findIndex(x=>(youtubeId(x.youtube_url)||x.video||x.image)===(youtubeId(g.youtube_url)||g.video||g.image))===i);
+const photos=p=>[...(p._ytc&&youtubeId(p.cover_youtube)?[{youtube_url:p.cover_youtube}]:p.cover?[{image:p.cover,caption:p.cover_caption||'',credit:p.cover_credit||''}]:[]),...gallery(p),...(youtubeId(p.youtube_url)?[{youtube_url:p.youtube_url}]:[])].filter((g,i,a)=>a.findIndex(x=>(youtubeId(x.youtube_url)||x.video||x.image)===(youtubeId(g.youtube_url)||g.video||g.image))===i);
 const categories=p=>String(p.category||'Other').split(',').map(x=>x.trim()).filter(Boolean);
 const heading=()=> 'Here';
 const icons={free:'<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="4" width="13" height="10"/><rect x="22" y="10" width="15" height="16"/><rect x="8" y="24" width="11" height="13"/></g></svg>',order:'<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="15" height="15"/><rect x="22" y="3" width="15" height="15"/><rect x="3" y="22" width="15" height="15"/><rect x="22" y="22" width="15" height="15"/></g></svg>'};
