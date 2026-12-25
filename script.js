@@ -161,7 +161,7 @@ const objectContent=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
 const listContent=(v,key)=>{const a=Array.isArray(v)?v:v?.[key];return Array.isArray(a)?a.filter(x=>x&&typeof x==='object').map(x=>({...x,title:String(x.title??'')})):[]};
 Promise.all(['site','projects','news','home','about','notebook','settings','announcement'].map(readContent)).then(async ([legacy,ps,ns,h,a,notes,settings,ann])=>{const collections=await readCollections();if(collections){ps=collections.projects;ns=collections.news;notes=collections.notebook;}const site=objectContent(legacy);const home={portrait:site.portrait,short_bio:site.short_bio??site.bio,works_heading:site.works_heading,...objectContent(h)};const about={...site,about_portrait:site.about_portrait??site.portrait,full_bio:site.full_bio??site.bio,...objectContent(a)};data={site,home,about,announcement:objectContent(ann),settings:objectContent(settings),projects:listContent(ps,'projects'),news:listContent(ns,'news'),notebook:listContent(notes,'notebook')};const used=new Set(data.projects.filter(p=>p.slug).map(p=>p.slug));for(const p of data.projects){if(p.slug)continue;const base=titleSlug(p.title);let id=base,i=2;while(used.has(id))id=base+'-'+i++;p._autoSlug=id;used.add(id);}applySettings(data.settings);const name='Dagmar von der Ahe';data.site={...site,name};const [first,...rest]=name.split(' ');document.querySelector('.brand').innerHTML=esc(first)+' <span class="surname">'+esc(rest.join(' '))+'</span>';document.querySelector('.brand').onclick=()=>{ordered=false;saveLayout('free');homeSample=pick();if(currentPage==='home'&&!dialog.open)works()};render();window.addEventListener('hashchange',render);if(ps===null||ns===null||(!h&&!a&&!legacy)){console.warn('Some portfolio content could not be loaded. Check the JSON files listed above.')}}).catch(e=>{console.error(e);app.innerHTML='<p class="error">Unable to display the archive: '+esc(e.message)+'</p>'});
 
-// ¿? notebook: an endless surface. Newest note starts in the middle, older ones further out, and the whole set repeats in every direction.
+// ¿? notebook: one open surface. Newest note starts in the middle, older ones further out; every note is there once.
 // Drag to move, wheel or pinch to zoom, arrows and + / - on the keyboard.
 function notebook(){
  const ns=(data.notebook||[]).filter(n=>n.published!==false).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
@@ -170,8 +170,8 @@ function notebook(){
 }
 function startPlane(box){
  const world=box.firstElementChild,first=world.firstElementChild,pins=[...first.children],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const MIN=.45,MAX=3,mod=(a,b)=>((a%b)+b)%b,clampZoom=z=>Math.min(MAX,Math.max(MIN,z));
- let tw=0,th=0,cx=0,cy=0,z=1,goal=1,ax=0,ay=0,vx=0,vy=0,touched=false,moved=false,copies=[first],last=0;
+ const MAX=3,clampZoom=z=>Math.min(MAX,Math.max(least,z));
+ let least=.45,tw=0,th=0,cx=0,cy=0,z=1,goal=1,ax=0,ay=0,vx=0,vy=0,touched=false,moved=false,last=0;
  const arrange=()=>{
   // the surface starts right under the page header
   box.style.top=Math.max(0,document.querySelector('body>header').getBoundingClientRect().bottom)+'px';
@@ -186,20 +186,16 @@ function startPlane(box){
    for(;;){b={x:Math.cos(a)*r*1.35-pw/2,y:Math.sin(a)*r-ph/2,w:pw,h:ph};if(placed.every(o=>b.x+b.w+gap<=o.x||o.x+o.w+gap<=b.x||b.y+b.h+gap<=o.y||o.y+o.h+gap<=b.y))break;a+=.31;r+=4}
    placed.push(b)});
   const x0=Math.min(...placed.map(b=>b.x)),y0=Math.min(...placed.map(b=>b.y));
-  // with only a few notes the tile keeps some air, so repeats stay far apart
-  tw=Math.max(Math.max(...placed.map(b=>b.x+b.w))-x0+gap,small?520:1300);th=Math.max(Math.max(...placed.map(b=>b.y+b.h))-y0+gap,small?680:850);
+  tw=Math.max(...placed.map(b=>b.x+b.w))-x0;th=Math.max(...placed.map(b=>b.y+b.h))-y0;
+  // zooming all the way out always shows every note
+  least=Math.min(.45,box.clientWidth/(tw+gap*2),box.clientHeight/(th+gap*2));
   placed.forEach((b,i)=>{pins[i].style.left=b.x-x0+'px';pins[i].style.top=b.y-y0+'px'});
-  // extra copies are rebuilt; the first tile keeps its nodes, so a playing video survives
-  copies.slice(1).forEach(c=>c.remove());copies=[first];
   if(!touched){cx=placed[0].w/2-x0+placed[0].x;cy=placed[0].h/2-y0+placed[0].y}
   box.classList.add('ready')};
  const draw=()=>{
-  const W=box.clientWidth,H=box.clientHeight,cols=Math.ceil(W/(tw*z))+1,rows=Math.ceil(H/(th*z))+1;
-  while(copies.length<cols*rows){const c=first.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a,button,video').forEach(e=>e.tabIndex=-1);c.querySelectorAll('iframe').forEach(e=>e.remove());world.append(c);copies.push(c)}
-  const left=cx-W/2/z,top=cy-H/2/z,c0=Math.floor(left/tw),r0=Math.floor(top/th);
-  world.style.transform=`scale(${z})`;
-  // every copy keeps its own slot in the grid while the view moves, so nothing jumps on screen
-  copies.forEach((c,i)=>{c.hidden=i>=cols*rows;if(c.hidden)return;const col=c0+mod(i%cols-c0,cols),row=r0+mod((i/cols|0)-r0,rows);c.style.transform=`translate(${col*tw-left}px,${row*th-top}px)`})};
+  // the middle of the screen stays over the notes, so nobody gets lost in the white
+  cx=Math.max(0,Math.min(tw,cx));cy=Math.max(0,Math.min(th,cy));
+  world.style.transform=`translate(${box.clientWidth/2-cx*z}px,${box.clientHeight/2-cy*z}px) scale(${z})`};
  const zoomTo=(next,x,y)=>{const r=box.getBoundingClientRect(),dx=x-r.left-r.width/2,dy=y-r.top-r.height/2;next=clampZoom(next);cx+=dx/z-dx/next;cy+=dy/z-dy/next;z=next};
  const aim=(factor,x,y)=>{touched=true;vx=vy=0;goal=clampZoom(goal*factor);ax=x;ay=y;if(calm)zoomTo(goal,x,y)};
  const middle=()=>{const r=box.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
