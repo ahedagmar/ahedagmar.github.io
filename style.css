@@ -619,3 +619,7 @@ body:has(.plane){height:100dvh;min-height:0;overflow:hidden}
 body:has(.plane) .clip-layer .floating-clip{display:none!important}
 .plane-clip{position:absolute;z-index:3;width:24px;height:auto;max-width:none;pointer-events:none}
 @media(max-width:700px){.plane-clip{width:18px}}
+/* the photo that tears in two under the cursor */
+.pin .pin-photo{position:relative}
+.pin .pin-photo .torn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:transform .7s cubic-bezier(.2,.9,.25,1)}
+@media(prefers-reduced-motion:reduce){.pin .pin-photo .torn{transition:none}}
