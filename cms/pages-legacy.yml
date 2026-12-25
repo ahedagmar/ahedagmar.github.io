@@ -30,6 +30,12 @@ content:
   - name: year
     type: string
     label: Año
+  - name: month
+    type: select
+    label: Mes
+    description: Solo para ordenar los proyectos. En la web sale solo el año.
+    options:
+      values: [enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
   - name: location
     type: string
     label: Lugar
