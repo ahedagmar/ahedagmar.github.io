@@ -611,4 +611,3 @@ body:has(.plane){height:100dvh;min-height:0;overflow:hidden}
 .pin img,.pin video{display:block;width:100%;height:auto}
 .plane.dragging .pin{pointer-events:none}
 @media(max-width:700px){.pin h2{font-size:16px}.pin p{font-size:14.5px;max-width:210px}}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.plane:not(.dragging) .note-photo:hover img{animation:home-hover-tremor .65s steps(1,end) infinite}}

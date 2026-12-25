@@ -165,10 +165,10 @@ Promise.all(['site','projects','news','home','about','notebook','settings','anno
 // Drag to move, wheel or pinch to zoom, arrows and + / - on the keyboard.
 function notebook(){
  const ns=(data.notebook||[]).filter(n=>n.published!==false).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
- app.innerHTML=`<section class="notebook plane" tabindex="0" aria-label="Notebook"><div class="plane-world"><div class="plane-tile">${ns.map((n,i)=>`<article class="pin" data-size="${esc(n.size||'')}">${n.title?`<h2>${esc(n.title)}</h2>`:''}${n.text?`<p>${esc(n.text)}</p>`:''}${youtube(n.youtube_url)}${gallery(n).map((g,j)=>`<figure>${youtubeId(g.youtube_url)?youtube(g.youtube_url):g.video?video(g.video):`<button class="note-photo" data-note="${i}" data-index="${j}" aria-label="Open image">${image(g.image,n.title||'Drawing')}</button>`}</figure>`).join('')}${n.show_date&&n.date?`<small>${esc(n.date)}</small>`:''}${projectLinks(n)}</article>`).join('')}</div></div></section>`.replaceAll('loading="lazy"','');
- if(ns.length)startPlane(app.querySelector('.plane'),ns);
+ app.innerHTML=`<section class="notebook plane" tabindex="0" aria-label="Notebook"><div class="plane-world"><div class="plane-tile">${ns.map(n=>`<article class="pin" data-size="${esc(n.size||'')}">${n.title?`<h2>${esc(n.title)}</h2>`:''}${n.text?`<p>${esc(n.text)}</p>`:''}${youtube(n.youtube_url)}${gallery(n).map(g=>`<figure>${youtubeId(g.youtube_url)?youtube(g.youtube_url):g.video?video(g.video):`<div class="pin-photo">${image(g.image,n.title||'Drawing')}</div>`}</figure>`).join('')}${n.show_date&&n.date?`<small>${esc(n.date)}</small>`:''}${projectLinks(n)}</article>`).join('')}</div></div></section>`.replaceAll('loading="lazy"','');
+ if(ns.length)startPlane(app.querySelector('.plane'));
 }
-function startPlane(box,ns){
+function startPlane(box){
  const world=box.firstElementChild,first=world.firstElementChild,pins=[...first.children],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const MIN=.45,MAX=3,mod=(a,b)=>((a%b)+b)%b,clampZoom=z=>Math.min(MAX,Math.max(MIN,z));
  let tw=0,th=0,cx=0,cy=0,z=1,goal=1,ax=0,ay=0,vx=0,vy=0,touched=false,moved=false,copies=[first],last=0;
@@ -178,7 +178,7 @@ function startPlane(box,ns){
   const small=innerWidth<=700,scale=small?.6:1,gap=small?26:46,placed=[];
   const named={'extra-small':170,small:230,medium:320,large:460,'extra-large':600},cycle=[460,270,360,230,500,250,320,290];
   pins.forEach((p,i)=>{
-   const pic=p.querySelector('.note-photo img'),media=p.querySelector('figure,.youtube');
+   const pic=p.querySelector('.pin-photo img'),media=p.querySelector('figure,.youtube');
    let w=(named[p.dataset.size]||cycle[i%cycle.length])*scale;
    if(pic&&pic.naturalHeight>pic.naturalWidth)w*=.72;
    p.style.width=media?Math.round(w)+'px':'max-content';
@@ -226,9 +226,8 @@ function startPlane(box,ns){
  let timer;on('resize',()=>{clearTimeout(timer);timer=setTimeout(arrange,120)});
  box.addEventListener('wheel',e=>{e.preventDefault();const unit=e.deltaMode===1?33:1;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){touched=true;cx+=e.deltaX*unit/z;return}aim(Math.exp(-Math.max(-240,Math.min(240,e.deltaY*unit))*(e.ctrlKey?.01:.0018)),e.clientX,e.clientY)},{passive:false});
  box.addEventListener('dragstart',e=>e.preventDefault());
- // letting go after a drag must not open the photo or link underneath
+ // letting go after a drag must not open the link or video underneath (photos do nothing on click)
  box.addEventListener('click',e=>{if(moved&&e.detail){e.preventDefault();e.stopPropagation();moved=false}},true);
- box.addEventListener('click',e=>{const b=e.target.closest('[data-note]');if(!b)return;const all=gallery(ns[+b.dataset.note]),chosen=all[+b.dataset.index],pics=all.filter(g=>g.image&&!g.video&&!youtubeId(g.youtube_url));lightPhotos=pics.map(g=>({image:g.image}));showLight(pics.indexOf(chosen))});
  // tabbing to a note brings it to the middle
  box.addEventListener('focusin',e=>{const p=e.target.closest('.pin');if(!p||!first.contains(p)||!e.target.matches(':focus-visible'))return;touched=true;vx=vy=0;cx=p.offsetLeft+p.offsetWidth/2;cy=p.offsetTop+p.offsetHeight/2});
  const imgs=[...first.querySelectorAll('img')],settled=Promise.all(imgs.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
