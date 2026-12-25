@@ -616,3 +616,4 @@ body:has(.plane){height:100dvh;min-height:0;overflow:hidden}
 .clip-layer .floating-clip{width:calc(1.4vw + 1.4vh)!important;transform-origin:50% 50%;display:block!important;z-index:auto!important;animation:none!important}
 @media(pointer:coarse) and (max-width:700px){.clip-layer .floating-clip{width:24px!important}}
 body:not(:has(.plane)) .clip-layer .clip-more{display:none!important}
+body:has(.plane) .clip-layer .floating-clip{scale:var(--zoom,1)}
