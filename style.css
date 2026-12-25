@@ -594,3 +594,21 @@ a,a *,button,button *{text-decoration:none!important}
 @media(max-width:700px){.wall-bio .bio-text,.wall-bio .bio-text *,.bio-works,.bio-works *,header nav a,.about-top p,.about-page,.about-page *,.works-table,.works-table *,.category-filters button,.home-announcement small,.home-announcement span,#project-dialog .compact-meta,#project-dialog .compact-meta *,#project-dialog .more-works>h2,#project-dialog .more-works>h3,#project-dialog .dialog-head nav a{font-size:14.5px!important}#project-dialog .description,#project-dialog .description *{font-size:15.5px!important}#project-dialog .project-credits,#project-dialog .project-credits *{font-size:12px!important}.wall .home-announcement div::before{font-size:13.5px!important}}
 /* the wandering ¿? is switched off (the notebook stays in the menu) */
 .wandering{display:none!important}
+
+/* ¿? notebook: endless surface (drag to move, wheel or pinch to zoom) */
+body:has(.plane){height:100dvh;min-height:0;overflow:hidden}
+.notebook.plane{position:fixed;inset:0;display:block;width:auto;height:auto!important;margin:0;overflow:clip;touch-action:none;user-select:none;-webkit-user-select:none;outline-offset:-3px}
+.plane-world{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;transition:opacity .4s}
+.plane.ready .plane-world{opacity:1}
+.plane-tile{position:absolute;left:0;top:0;width:0;height:0}
+.plane-tile[hidden]{display:none}
+.pin{position:absolute;max-width:none;line-height:1.45}
+.pin h2{font-size:18px;font-weight:400;line-height:1.25;margin:0 0 6px;padding:0}
+.pin p{font-size:13px;white-space:pre-wrap;margin:0 0 8px;max-width:270px}
+.pin small{display:block;font-size:12px;color:#777;margin-top:4px}
+.pin figure{margin:0 0 6px}
+.pin figure:last-child{margin-bottom:0}
+.pin img,.pin video{display:block;width:100%;height:auto}
+.plane.dragging .pin{pointer-events:none}
+@media(max-width:700px){.pin h2{font-size:16px}.pin p{font-size:14.5px;max-width:210px}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.plane:not(.dragging) .note-photo:hover img{animation:home-hover-tremor .65s steps(1,end) infinite}}
