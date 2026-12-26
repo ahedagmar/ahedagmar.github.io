@@ -634,7 +634,7 @@ body:has(#project-dialog[open]) .floating-clip{display:none!important}
 #light-close{color:#4930FF!important;background:none!important;font-size:38px!important}
 #light-prev,#light-next{background:none!important}
 #project-dialog .stage-photo img{cursor:zoom-in}
-/* hover swap on home: frame takes the width of the second photo */
-.wall:not(.home-grid) .wall-photo.swap{width:auto!important}
-.wall:not(.home-grid) .wall-photo.swap>img:not(.random-hover){display:none!important}
-.wall:not(.home-grid) .wall-photo.swap .random-hover{position:static!important;display:block;height:100%!important;width:auto!important}
+/* hover swap on home: horizontal cover + vertical photo keeps the width */
+.wall:not(.home-grid) .wall-photo.swap{overflow:visible;z-index:5}
+.wall:not(.home-grid) .wall-photo.swap>img:not(.random-hover){visibility:hidden}
+.wall:not(.home-grid) .wall-photo.swap .random-hover{width:100%!important;height:100%!important;object-fit:contain}
