@@ -276,9 +276,9 @@ app.addEventListener('pointerover',e=>{
  if(e.pointerType!=='mouse')return;const a=e.target.closest('.wall-card,.grid-project');if(!a||a.contains(e.relatedTarget))return;
  const p=projects().find(p=>slug(p)===a.dataset.project),frame=a.querySelector('.wall-photo,.square-cover');
  if(!p||!frame)return;const paths=gallery(p).filter(g=>g.image&&!g.video&&!youtubeId(g.youtube_url)).map(g=>g.image);
- const cover=p.cover||p.home_cover;const normalized=v=>{try{return new URL(v,location.href).href}catch{return v}};const path=paths.find(v=>normalized(v)!==normalized(cover));if(!path)return;const im=new Image();im.className='random-hover';im.alt='';im.onload=()=>{if(a.matches(':hover')&&a.isConnected&&!frame.querySelector('.random-hover'))frame.append(im)};im.src=path;
+ const cover=p.cover||p.home_cover;const normalized=v=>{try{return new URL(v,location.href).href}catch{return v}};const path=paths.find(v=>normalized(v)!==normalized(cover));if(!path)return;const im=new Image();im.className='random-hover';im.alt='';im.onload=()=>{if(a.matches(':hover')&&a.isConnected&&!frame.querySelector('.random-hover')){if(frame.matches('.wall:not(.home-grid) .wall-photo')){const H=frame.offsetHeight;frame.style.height=H+'px';frame.classList.add('swap');a.dataset.w=a.style.width;a.style.width=(H*im.naturalWidth/im.naturalHeight)+'px'}frame.append(im)}};im.src=path;
 });
-app.addEventListener('pointerout',e=>{const a=e.target.closest('.wall-card,.grid-project');if(a&&!a.contains(e.relatedTarget))a.querySelector('.random-hover')?.remove()});
+app.addEventListener('pointerout',e=>{const a=e.target.closest('.wall-card,.grid-project');if(a&&!a.contains(e.relatedTarget)){a.querySelector('.random-hover')?.remove();a.querySelectorAll('.swap').forEach(f=>{f.classList.remove('swap');f.style.height='';if('w' in a.dataset){a.style.width=a.dataset.w;delete a.dataset.w}})}});
 
 function setupZoom(box,next){
  if(!box)return;const im=box.querySelector('img');if(!im)return;
