@@ -10,7 +10,7 @@
     "estado": "............"
   },
   {
-    "published": false,
+    "published": true,
     "selected": true,
     "title": "Ups, alle Wände weg...",
     "year": "2026",
@@ -29,9 +29,18 @@
       },
       {
         "image": "/images/2026_UpsAlleWaendeWeg/Upsallewandeweg_4.jpg"
+      },
+      {
+        "image": "/images/2026_UpsAlleWaendeWeg/Upsallewandeweg_5.jpg"
+      },
+      {
+        "image": "/images/2026_UpsAlleWaendeWeg/Upsallewandeweg_6.jpeg"
+      },
+      {
+        "image": "/images/2026_UpsAlleWaendeWeg/Upsallewandeweg_7.jpeg"
       }
     ],
-    "marca": ".......... (S)",
+    "marca": "..........",
     "estado": "............"
   },
   {
