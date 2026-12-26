@@ -626,3 +626,11 @@ body:has(.plane) .clip-layer .floating-clip{display:none!important}
 .pin .pin-photo .torn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:transform .7s cubic-bezier(.2,.9,.25,1)}
 @media(prefers-reduced-motion:reduce){.pin .pin-photo .torn{transition:none}}
 body:has(#project-dialog[open]) .floating-clip{display:none!important}
+/* full-screen photo view: as big as the window allows */
+#lightbox{padding:28px 64px!important;background:rgba(255,255,255,.96)!important}
+#lightbox::backdrop{background:rgba(255,255,255,.9)}
+#lightbox figure{width:100%;height:100%;justify-content:center}
+#light-image{width:100%!important;height:calc(100dvh - 90px)!important;max-width:none!important;max-height:none!important;object-fit:contain;cursor:zoom-out}
+#light-close{color:#4930FF!important;background:none!important;font-size:38px!important}
+#light-prev,#light-next{background:none!important}
+#project-dialog .stage-photo img{cursor:zoom-in}
