@@ -683,3 +683,11 @@ body:has(#project-dialog[open]) .floating-clip{display:none!important}
 #project-dialog:not(.is-announcement) .project-strip{right:44px!important}
 }
 @media (min-width:701px){#project-dialog:not(.is-announcement) .project-strip{pointer-events:none}#project-dialog:not(.is-announcement) .project-strip>*{pointer-events:auto}}
+/* videos also flush to the top right corner */
+@media (min-width:701px){
+#project-dialog:not(.is-announcement) .project-stage figure:has(.youtube){justify-content:flex-end!important;align-items:flex-start!important}
+#project-dialog:not(.is-announcement) .project-stage .youtube{margin:0 0 0 auto!important;max-width:100%!important;max-height:calc(100vh - 92px)!important}
+#project-dialog:not(.is-announcement) .project-stage .youtube-vertical{height:calc(100vh - 92px)!important;width:auto!important;aspect-ratio:9/16}
+#project-dialog:not(.is-announcement) .project-stage .youtube:not(.youtube-vertical){width:min(100%,calc((100vh - 92px)*16/9))!important;height:auto!important;aspect-ratio:16/9}
+#project-dialog:not(.is-announcement) .project-stage .youtube iframe,#project-dialog:not(.is-announcement) .project-stage .youtube img{width:100%!important;height:100%!important;object-fit:cover}
+}
