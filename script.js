@@ -332,7 +332,7 @@ window.brandNews=route=>{const h=document.querySelector('header');if(!h||typeof 
 (function(){const d=document.getElementById('project-dialog');if(!d)return;
 function ov(){if(innerWidth<=700||d.classList.contains('is-announcement'))return;const info=d.querySelector('.project-info'),im=d.querySelector('.stage-photo img');if(!info||!im||!im.naturalWidth)return;
 if(d.dataset.ovKey===String(innerWidth))return;const sw=d.querySelector('.stage-wrap').getBoundingClientRect(),W=Math.min(sw.width,(innerHeight-92)*4/3),L=sw.right-W;
-info.style.transform='';const ir=info.getBoundingClientRect();const want=L+.08*W;let dx=want-ir.right;dx=Math.max(dx,40-ir.left);info.style.transform=`translateX(${dx}px)`;d.style.setProperty('--xl',(ir.left+dx-8)+'px');d.dataset.ovKey=String(innerWidth)}
+info.style.transform='';const ir=info.getBoundingClientRect();const want=L+.08*W;let dx=want-ir.right;dx=Math.max(dx,120-ir.left);info.style.transform=`translateX(${dx}px)`;d.style.setProperty('--xl',(ir.left+dx-8)+'px');d.dataset.ovKey=String(innerWidth)}
 d.addEventListener('load',e=>{if(e.target.matches('.stage-photo img'))setTimeout(ov,30)},true);addEventListener('resize',()=>{delete d.dataset.ovKey;setTimeout(ov,60)});addEventListener('hashchange',()=>{delete d.dataset.ovKey;setTimeout(ov,400)});setInterval(()=>{if(d.open)ov()},500)})();
 /* more works alineado con el texto y a la altura de la galeria */
 (function(){const d=document.getElementById('project-dialog');if(!d)return;
