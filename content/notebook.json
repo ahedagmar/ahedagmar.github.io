@@ -1,41 +1,12 @@
 [
   {
-    "title": "lkjklkml",
-    "date": "2026-11-25",
+    "published": true,
+    "date": "2026-12-28",
     "show_date": false,
-    "text": "kn",
     "gallery": [
       {
-        "image": "/images/notebook/08324c90fd7f562ebe8610ffe3011596.jpg"
+        "image": "/images/notebook/a2.png"
       }
-    ],
-    "size": "large",
-    "alignment": "left",
-    "overlap": "10",
-    "published": true
-  },
-  {
-    "title": "jkjkkl doss",
-    "date": "2026-11-25",
-    "show_date": false,
-    "text": "lololo",
-    "size": "medium",
-    "alignment": "centre",
-    "overlap": "10",
-    "published": true
-  },
-  {
-    "title": "llslls",
-    "date": "2026-11-25",
-    "show_date": true,
-    "gallery": [
-      {
-        "image": "/images/notebook/Gelsenkirchen_Poverty_2023.png"
-      }
-    ],
-    "size": "medium",
-    "alignment": "right",
-    "overlap": "10",
-    "published": true
+    ]
   }
 ]
