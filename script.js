@@ -203,7 +203,7 @@ function startPlane(box){
   least=Math.min(.45,box.clientWidth/(tw+gap*2),box.clientHeight/(th+gap*2));
   placed.forEach((b,i)=>{pins[i].style.left=b.x-x0+'px';pins[i].style.top=b.y-y0+'px'});
   draw();holdNotes();
-  if(!touched){cx=placed[0].w/2-x0+placed[0].x;cy=placed[0].h/2-y0+placed[0].y;/* open close up: the newest note almost fills the screen */z=goal=clampZoom(Math.min(box.clientWidth*.9/placed[0].w,box.clientHeight*.9/placed[0].h));draw();holdNotes()}
+  if(!touched){/* open close up on a different note and spot each time */if(box._pick==null)box._pick=Math.floor(Math.random()*placed.length);const P=placed[box._pick],zz=clampZoom(Math.min(box.clientWidth*.95/P.w,box.clientHeight*1.45/P.h));if(box._jx==null){box._jx=(Math.random()-.5)*.35;box._jy=(Math.random()-.5)*.4}cx=P.w/2-x0+P.x+box._jx*P.w;cy=P.h/2-y0+P.y+box._jy*P.h;z=goal=zz;draw();holdNotes()}
   box.classList.add('ready')};
  const draw=()=>{
   // the middle of the screen stays over the notes, so nobody gets lost in the white
