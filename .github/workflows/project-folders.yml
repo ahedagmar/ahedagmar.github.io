@@ -2,7 +2,7 @@ name: Project folders and list marks
 on:
   push:
     branches: [main]
-    paths: [content/projects.json]
+    paths: [content/projects.json, content/notebook.json]
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,5 +17,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add images content/projects.json
+          git add images content/projects.json content/notebook.json
           git diff --cached --quiet || (git commit -m "Update project folders and list marks" && git push)
