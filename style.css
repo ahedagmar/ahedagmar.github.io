@@ -634,20 +634,29 @@ body:has(#project-dialog[open]) .floating-clip{display:none!important}
 #light-close{color:#4930FF!important;background:none!important;font-size:38px!important}
 #light-prev,#light-next{background:none!important}
 #project-dialog .stage-photo img{cursor:zoom-in}
+#project-dialog .stage-photo.zoomed img{cursor:zoom-out}
 /* hover swap on home: horizontal cover + vertical photo keeps the width */
 .wall:not(.home-grid) .wall-photo.swap{overflow:visible;z-index:5}
 .wall:not(.home-grid) .wall-photo.swap>img:not(.random-hover){visibility:hidden}
 .wall:not(.home-grid) .wall-photo.swap .random-hover{width:100%!important;height:100%!important;object-fit:contain}
 /* desktop project: huge photos flush to the top right corner */
 @media (min-width:701px){
-#project-dialog:not(.is-announcement) .stage-wrap{position:fixed!important;top:0;right:0;left:520px;height:calc(100vh - 92px);width:auto!important;margin:0!important;z-index:3}
+#project-dialog:not(.is-announcement) .stage-wrap{position:fixed!important;top:0;right:0;left:520px;height:calc(100vh - 92px)!important;width:auto!important;margin:0!important;z-index:3}
 #project-dialog:not(.is-announcement) .project-stage,#project-dialog:not(.is-announcement) .project-stage figure,#project-dialog:not(.is-announcement) .stage-photo{width:100%!important;height:100%!important;max-height:none!important;margin:0!important}
 #project-dialog:not(.is-announcement) .stage-photo img{width:100%!important;height:calc(100vh - 92px)!important;max-width:none!important;max-height:none!important;object-fit:contain;object-position:right top}
-#project-dialog:not(.is-announcement) .project-strip{position:fixed!important;left:520px!important;right:0!important;top:auto!important;bottom:14px;justify-content:flex-end!important;padding-right:14px;z-index:3}
-#project-dialog:not(.is-announcement) .stage-prev,#project-dialog:not(.is-announcement) .stage-next{display:none!important}
+#project-dialog:not(.is-announcement) .project-strip{position:fixed!important;left:520px!important;right:0!important;top:auto!important;bottom:14px;justify-content:flex-end!important;padding-right:0;right:96px!important;z-index:3}
+
 #project-dialog:not(.is-announcement) #close-project{z-index:5;text-shadow:0 0 6px #fff,0 0 2px #fff}
 }
 @media (min-width:701px){#project-dialog:not(.is-announcement) .dialog-bar{position:relative;z-index:6}}
 @media (min-width:701px){#project-dialog:not(.is-announcement) .project-stage,#project-dialog:not(.is-announcement) .project-stage figure,#project-dialog:not(.is-announcement) .stage-photo{align-items:flex-start!important;justify-content:flex-end!important}}
 @media (min-width:701px){#project-dialog:not(.is-announcement) .project-info{position:relative;z-index:4}}
-@media (min-width:701px){#project-dialog:not(.is-announcement) .project-info{width:470px!important;max-width:470px!important;flex:0 0 470px!important}}
+@media (min-width:701px){#project-dialog:not(.is-announcement) .project-info{width:560px!important;max-width:560px!important;flex:0 0 560px!important}}
+@media (min-width:701px){#project-dialog:not(.is-announcement) .stage-photo{height:calc(100vh - 92px)!important;overflow:hidden!important}}
+@media (min-width:701px){
+#project-dialog:not(.is-announcement) .stage-prev,#project-dialog:not(.is-announcement) .stage-next{position:fixed!important;top:auto!important;bottom:26px!important;left:auto!important;z-index:6;display:flex!important}
+#project-dialog:not(.is-announcement) .stage-prev{right:56px!important}
+#project-dialog:not(.is-announcement) .stage-next{right:18px!important}
+#project-dialog:not(.is-announcement) #close-project{position:fixed!important;left:var(--xl,40px)!important;right:auto!important;top:22px!important}
+}
+@media (min-width:701px){#project-dialog,#project-dialog *{scrollbar-width:none}#project-dialog::-webkit-scrollbar,#project-dialog *::-webkit-scrollbar{display:none;width:0;height:0}}
