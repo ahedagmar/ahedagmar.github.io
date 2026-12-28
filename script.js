@@ -186,7 +186,7 @@ function startPlane(box){
    e.style.top=p.offsetTop+y+(c.side===2?h:h*c.along)+'px'})};
  const arrange=()=>{
   // the surface starts right under the page header
-  box.style.top=Math.max(0,document.querySelector('body>header').getBoundingClientRect().bottom)+'px';
+  box.style.top='0px';
   const small=innerWidth<=700,scale=small?.6:1,gap=small?10:16,placed=[];
   const named={'extra-small':170,small:230,medium:320,large:460,'extra-large':600},cycle=[460,270,360,230,500,250,320,290];
   pins.forEach((p,i)=>{
