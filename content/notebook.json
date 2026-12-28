@@ -11,14 +11,14 @@
     ]
   },
   {
-    "published": true,
+    "published": false,
+    "marca": ">",
     "date": "2026-12-28",
     "show_date": false,
     "gallery": [
       {
-        "image": "/images/notebook/IMG_20250722_142128919.jpg"
+        "image": "/images/ProcesoVisa.png"
       }
-    ],
-    "marca": ">"
+    ]
   }
 ]
