@@ -638,3 +638,16 @@ body:has(#project-dialog[open]) .floating-clip{display:none!important}
 .wall:not(.home-grid) .wall-photo.swap{overflow:visible;z-index:5}
 .wall:not(.home-grid) .wall-photo.swap>img:not(.random-hover){visibility:hidden}
 .wall:not(.home-grid) .wall-photo.swap .random-hover{width:100%!important;height:100%!important;object-fit:contain}
+/* desktop project: huge photos flush to the top right corner */
+@media (min-width:701px){
+#project-dialog:not(.is-announcement) .stage-wrap{position:fixed!important;top:0;right:0;left:520px;height:calc(100vh - 92px);width:auto!important;margin:0!important;z-index:3}
+#project-dialog:not(.is-announcement) .project-stage,#project-dialog:not(.is-announcement) .project-stage figure,#project-dialog:not(.is-announcement) .stage-photo{width:100%!important;height:100%!important;max-height:none!important;margin:0!important}
+#project-dialog:not(.is-announcement) .stage-photo img{width:100%!important;height:calc(100vh - 92px)!important;max-width:none!important;max-height:none!important;object-fit:contain;object-position:right top}
+#project-dialog:not(.is-announcement) .project-strip{position:fixed!important;left:520px!important;right:0!important;top:auto!important;bottom:14px;justify-content:flex-end!important;padding-right:14px;z-index:3}
+#project-dialog:not(.is-announcement) .stage-prev,#project-dialog:not(.is-announcement) .stage-next{display:none!important}
+#project-dialog:not(.is-announcement) #close-project{z-index:5;text-shadow:0 0 6px #fff,0 0 2px #fff}
+}
+@media (min-width:701px){#project-dialog:not(.is-announcement) .dialog-bar{position:relative;z-index:6}}
+@media (min-width:701px){#project-dialog:not(.is-announcement) .project-stage,#project-dialog:not(.is-announcement) .project-stage figure,#project-dialog:not(.is-announcement) .stage-photo{align-items:flex-start!important;justify-content:flex-end!important}}
+@media (min-width:701px){#project-dialog:not(.is-announcement) .project-info{position:relative;z-index:4}}
+@media (min-width:701px){#project-dialog:not(.is-announcement) .project-info{width:470px!important;max-width:470px!important;flex:0 0 470px!important}}
