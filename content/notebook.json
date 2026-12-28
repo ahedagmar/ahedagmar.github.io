@@ -1,13 +1,23 @@
 [
   {
     "published": true,
+    "marca": ">",
     "date": "2026-12-28",
     "show_date": false,
     "gallery": [
       {
         "image": "/images/notebook/a2.png"
       }
-    ],
-    "marca": ">"
+    ]
+  },
+  {
+    "published": true,
+    "date": "2026-12-28",
+    "show_date": false,
+    "gallery": [
+      {
+        "image": "/images/notebook/IMG_20250722_142128919.jpg"
+      }
+    ]
   }
 ]
