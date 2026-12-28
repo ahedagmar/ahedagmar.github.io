@@ -160,7 +160,15 @@ content:
       type: string
       label: O un video de YouTube (link)
   - {name: links, type: object, list: true, hidden: true, fields: [{name: name, type: string}, {name: url, type: string}]}
-  - {name: size, type: string, hidden: true}
+  - name: size
+    type: select
+    label: Tamaño
+    default: medium
+    options:
+      values:
+      - {value: small, label: Pequeño}
+      - {value: medium, label: Mediano}
+      - {value: large, label: Grande}
   - {name: alignment, type: string, hidden: true}
 - name: about
   label: About

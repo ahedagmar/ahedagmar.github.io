@@ -172,7 +172,7 @@ function notebook(){
 const planeClips=[0,1,2].map(i=>({side:(i+Math.floor(Math.random()*3))%3,along:.15+Math.random()*.7,turn:Math.random()*360}));
 function startPlane(box){
  const world=box.firstElementChild,first=world.firstElementChild,pins=[...first.children],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const MAX=3,clampZoom=z=>Math.min(MAX,Math.max(least,z));
+ const MAX=8,clampZoom=z=>Math.min(MAX,Math.max(least,z));
  let least=.45,tw=0,th=0,cx=0,cy=0,z=1,goal=1,ax=0,ay=0,vx=0,vy=0,touched=false,moved=false,last=0;
  // the clips are part of the surface, held to the notes, so they move and zoom with the photos
  const clips=planeClips.map(c=>{const e=document.createElement('img');e.src='images/sitio/clip.svg';e.alt='';e.className='plane-clip';e.style.transform=`translate(-50%,-50%) rotate(${c.turn}deg)`;world.append(e);return e});
@@ -187,7 +187,7 @@ function startPlane(box){
  const arrange=()=>{
   // the surface starts right under the page header
   box.style.top=Math.max(0,document.querySelector('body>header').getBoundingClientRect().bottom)+'px';
-  const small=innerWidth<=700,scale=small?.6:1,gap=small?26:46,placed=[];
+  const small=innerWidth<=700,scale=small?.6:1,gap=small?10:16,placed=[];
   const named={'extra-small':170,small:230,medium:320,large:460,'extra-large':600},cycle=[460,270,360,230,500,250,320,290];
   pins.forEach((p,i)=>{
    const pic=p.querySelector('.pin-photo img'),media=p.querySelector('figure,.youtube');
