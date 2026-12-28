@@ -336,8 +336,8 @@ info.style.transform='';const ir=info.getBoundingClientRect();const want=L+.08*W
 d.addEventListener('load',e=>{if(e.target.matches('.stage-photo img'))setTimeout(ov,30)},true);addEventListener('resize',()=>{delete d.dataset.ovKey;setTimeout(ov,60)});addEventListener('hashchange',()=>{delete d.dataset.ovKey;setTimeout(ov,400)});setInterval(()=>{if(d.open)ov()},500)})();
 /* more works alineado con el texto y a la altura de la galeria */
 (function(){const d=document.getElementById('project-dialog');if(!d)return;
-function al(){const mw=d.querySelector('.more-works'),g=mw&&mw.querySelector('.related-grid'),info=d.querySelector('.project-info'),st=d.querySelector('.project-strip');if(!g||!info)return;if(innerWidth<=700||d.classList.contains('is-announcement')){mw.style.transform='';return}
-const t=(mw.style.transform.match(/-?[\d.]+/g)||[0,0]).map(Number);const gr=g.getBoundingClientRect(),ir=info.getBoundingClientRect();const dx=t[0]+(ir.left-gr.left),dy=st&&st.offsetHeight?t[1]+(st.getBoundingClientRect().top-gr.top):0;if(Math.abs(dx-t[0])>.5||Math.abs(dy-t[1])>.5)mw.style.transform=`translate(${dx}px,${dy}px)`}
+function al(){const mw=d.querySelector('.more-works'),g=mw&&mw.querySelector('.related-grid'),info=d.querySelector('.project-info'),st=d.querySelector('.project-strip .media-thumb');if(!g||!info)return;if(innerWidth<=700||d.classList.contains('is-announcement')){mw.style.transform='';mw.classList.remove('mw-fixed');return}
+mw.style.transform='';mw.classList.add('mw-fixed');const mr=mw.getBoundingClientRect(),gr=g.getBoundingClientRect(),ir=info.getBoundingClientRect();const L=ir.left-(gr.left-mr.left),T=(st?st.getBoundingClientRect().top:innerHeight-72)-(gr.top-mr.top);if(Math.abs(mr.left-L)>.5||Math.abs(mr.top-T)>.5){mw.style.left=L+'px';mw.style.top=T+'px'}}
 setInterval(()=>{if(d.open)al()},300);addEventListener('resize',()=>setTimeout(al,80))})();
 /* quiet gallery: click a project photo to open it; click right/left half of the photo for next/previous */
 (function(){const d=document.getElementById('project-dialog'),L=document.getElementById('lightbox'),li=document.getElementById('light-image');if(!d||!L||!li)return;

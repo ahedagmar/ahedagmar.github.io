@@ -703,3 +703,4 @@ body:has(#project-dialog[open]) .floating-clip{display:none!important}
 #project-dialog:not(.is-announcement) .related-grid .square-cover img{height:64px!important;width:auto!important;max-width:none!important;object-fit:initial!important;position:static!important}
 }
 @media (min-width:701px){#lightbox{background:transparent!important}#lightbox::backdrop{background:rgba(255,255,255,.84)!important;backdrop-filter:blur(4px) saturate(.6);-webkit-backdrop-filter:blur(4px) saturate(.6)}}
+@media (min-width:701px){#project-dialog .more-works.mw-fixed{position:fixed!important;margin:0!important;z-index:4;width:auto!important;right:auto!important;bottom:auto!important}}
