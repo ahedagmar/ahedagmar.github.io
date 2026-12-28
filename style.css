@@ -672,16 +672,6 @@ body:has(#project-dialog[open]) .floating-clip{display:none!important}
 #light-caption{display:none}
 #light-count{position:fixed;left:0;right:0;bottom:16px;text-align:center;font-size:12px;color:#999;letter-spacing:.04em}
 }
-/* tall thin arrows on each side of the thumbnails */
-@media (min-width:701px){
-#project-dialog:not(.is-announcement) .stage-prev,#project-dialog:not(.is-announcement) .stage-next{width:14px!important;height:64px!important;bottom:14px!important;background:center/14px 64px no-repeat!important;opacity:1!important;transform:none!important;margin:0!important}
-#project-dialog:not(.is-announcement) .stage-prev::before,#project-dialog:not(.is-announcement) .stage-next::before,#project-dialog:not(.is-announcement) .stage-prev::after,#project-dialog:not(.is-announcement) .stage-next::after{display:none!important}
-#project-dialog:not(.is-announcement) .stage-prev{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 64'%3E%3Cpath d='M12.5 2 2 32l10.5 30' fill='none' stroke='%23111' stroke-width='1.6'/%3E%3C/svg%3E")!important}
-#project-dialog:not(.is-announcement) .stage-next{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 64'%3E%3Cpath d='M1.5 2 12 32 1.5 62' fill='none' stroke='%23111' stroke-width='1.6'/%3E%3C/svg%3E")!important}
-#project-dialog:not(.is-announcement) .stage-prev:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 64'%3E%3Cpath d='M12.5 2 2 32l10.5 30' fill='none' stroke='%234930FF' stroke-width='1.6'/%3E%3C/svg%3E")!important}
-#project-dialog:not(.is-announcement) .stage-next:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 64'%3E%3Cpath d='M1.5 2 12 32 1.5 62' fill='none' stroke='%234930FF' stroke-width='1.6'/%3E%3C/svg%3E")!important}
-#project-dialog:not(.is-announcement) .project-strip{right:44px!important}
-}
 @media (min-width:701px){#project-dialog:not(.is-announcement) .project-strip{pointer-events:none}#project-dialog:not(.is-announcement) .project-strip>*{pointer-events:auto}}
 /* videos also flush to the top right corner */
 @media (min-width:701px){
@@ -690,4 +680,16 @@ body:has(#project-dialog[open]) .floating-clip{display:none!important}
 #project-dialog:not(.is-announcement) .project-stage .youtube-vertical{height:calc(100vh - 92px)!important;width:auto!important;aspect-ratio:9/16}
 #project-dialog:not(.is-announcement) .project-stage .youtube:not(.youtube-vertical){width:min(100%,calc((100vh - 92px)*16/9))!important;height:auto!important;aspect-ratio:16/9}
 #project-dialog:not(.is-announcement) .project-stage .youtube iframe,#project-dialog:not(.is-announcement) .project-stage .youtube img{width:100%!important;height:100%!important;object-fit:cover}
+}
+/* v63: bigger photo, thumbs gap = thumb spacing, classic chevrons beside thumbs, thumbs right to left, X top right */
+@media (min-width:701px){
+#project-dialog:not(.is-announcement) .stage-wrap{left:400px!important;height:calc(100vh - 79px)!important}
+#project-dialog:not(.is-announcement) .stage-photo img,#project-dialog:not(.is-announcement) .stage-photo{height:calc(100vh - 79px)!important}
+#project-dialog:not(.is-announcement) .project-stage .youtube,#project-dialog:not(.is-announcement) .project-stage .youtube-vertical{max-height:calc(100vh - 79px)!important}
+#project-dialog:not(.is-announcement) .project-stage .youtube-vertical{height:calc(100vh - 79px)!important}
+#project-dialog:not(.is-announcement) .project-strip{left:auto!important;width:auto!important;max-width:calc(100vw - 500px);right:46px!important;bottom:8px!important;flex-direction:row-reverse!important;justify-content:flex-start!important}
+#project-dialog:not(.is-announcement) .project-strip .media-thumb{margin:0!important}
+#project-dialog:not(.is-announcement) .stage-prev,#project-dialog:not(.is-announcement) .stage-next{width:30px!important;height:64px!important;transform:none!important;margin:0!important;opacity:1!important;align-items:center;justify-content:center}
+#project-dialog:not(.is-announcement) #close-project{left:auto!important;right:14px!important;top:10px!important}
+#light-close{left:auto!important;right:14px!important;top:10px!important}
 }
