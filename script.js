@@ -175,6 +175,8 @@ function startPlane(box){
  const MAX=8,clampZoom=z=>Math.min(MAX,Math.max(least,z));
  let least=.45,tw=0,th=0,cx=0,cy=0,z=1,goal=1,ax=0,ay=0,vx=0,vy=0,touched=false,moved=false,last=0;
  // the clips are part of the surface, held to the notes, so they move and zoom with the photos
+ // phones: a quiet sign that the surface moves with the fingers, gone at the first touch that moves it
+ if(matchMedia('(pointer:coarse)').matches&&!box.querySelector('.plane-hint')){const h=document.createElement('div');h.className='plane-hint';h.setAttribute('aria-hidden','true');h.innerHTML='<svg viewBox="0 0 64 40" width="64" height="40" fill="none" stroke="#4930FF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h18M4 20l5-5M4 20l5 5M60 20H42M60 20l-5-5M60 20l-5 5"/><circle cx="32" cy="20" r="7"/></svg>';box.append(h);h.addEventListener('transitionend',()=>h.remove())}
  const clips=planeClips.map(c=>{const e=document.createElement('img');e.src='images/sitio/clip.svg';e.alt='';e.className='plane-clip';e.style.transform=`translate(-50%,-50%) rotate(${c.turn}deg)`;world.append(e);return e});
  const holdNotes=()=>{
   const pictured=pins.filter(p=>p.querySelector('figure')),from=pictured.length>2?pictured:[...pictured,...pins.filter(p=>!pictured.includes(p))];
@@ -203,7 +205,7 @@ function startPlane(box){
   least=Math.min(1,box.clientWidth/(tw+gap*2),box.clientHeight/(th+gap*2));
   placed.forEach((b,i)=>{pins[i].style.left=b.x-x0+'px';pins[i].style.top=b.y-y0+'px'});tw=Math.max(tw,...pins.map(p=>p.offsetLeft+p.offsetWidth));th=Math.max(th,...pins.map(p=>p.offsetTop+p.offsetHeight));least=Math.min(1,box.clientWidth/(tw+gap*2),box.clientHeight/(th+gap*2));
   draw();holdNotes();
-  if(!touched){/* open close up on a different note and spot each time */if(box._pick==null)box._pick=Math.floor(Math.random()*placed.length);const P=placed[box._pick],zz=clampZoom(Math.min(box.clientWidth*.95/P.w,box.clientHeight*1.45/P.h));if(box._jx==null){box._jx=(Math.random()-.5)*.35;box._jy=(Math.random()-.5)*.4}cx=P.w/2-x0+P.x+box._jx*P.w;cy=P.h/2-y0+P.y+box._jy*P.h;z=goal=zz;draw();holdNotes()}
+  if(!touched){/* open close up on a different note and spot each time */if(box._pick==null)box._pick=Math.floor(Math.random()*placed.length);const P=placed[box._pick],zz=clampZoom(Math.min(box.clientWidth*.95/P.w,box.clientHeight*1.45/P.h)*(small?1.3:1));if(box._jx==null){box._jx=(Math.random()-.5)*.35;box._jy=(Math.random()-.5)*.4}cx=P.w/2-x0+P.x+box._jx*P.w;cy=P.h/2-y0+P.y+box._jy*P.h;z=goal=zz;draw();holdNotes()}
   box.classList.add('ready')};
  const draw=()=>{
   // the middle of the screen stays over the notes, so nobody gets lost in the white
@@ -222,7 +224,7 @@ function startPlane(box){
  box.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('video,iframe'))return;if(!down.size)moved=false;touched=true;vx=vy=0;goal=z;down.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY});stamp=e.timeStamp});
  const move=e=>{const p=down.get(e.pointerId);if(!p)return;
   if(!moved&&down.size<2&&Math.hypot(e.clientX-p.sx,e.clientY-p.sy)<6)return;
-  if(!moved){moved=true;box.classList.add('dragging')}
+  if(!moved){moved=true;box.classList.add('dragging');box.querySelector('.plane-hint')?.classList.add('gone')}
   const dx=e.clientX-p.x,dy=e.clientY-p.y;
   if(down.size===1){cx-=dx/z;cy-=dy/z;const dt=Math.max(4,e.timeStamp-stamp);vx=vx*.4-dx/z/dt*.6;vy=vy*.4-dy/z/dt*.6;p.x=e.clientX;p.y=e.clientY}
   else{const o=[...down].find(([id])=>id!==e.pointerId)[1],before=Math.hypot(p.x-o.x,p.y-o.y);cx-=dx/2/z;cy-=dy/2/z;p.x=e.clientX;p.y=e.clientY;if(before>0)zoomTo(z*Math.hypot(p.x-o.x,p.y-o.y)/before,(p.x+o.x)/2,(p.y+o.y)/2);goal=z;vx=vy=0}
