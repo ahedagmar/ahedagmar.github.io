@@ -165,7 +165,7 @@ Promise.all(['site','projects','news','home','about','notebook','settings','anno
 // Drag to move, wheel or pinch to zoom, arrows and + / - on the keyboard.
 function notebook(){
  const ns=(data.notebook||[]).filter(n=>n.published!==false).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
- app.innerHTML=`<section class="notebook plane" tabindex="0" aria-label="Notebook"><div class="plane-world"><div class="plane-tile">${ns.map(n=>`<article class="pin" data-size="${esc(n.size||'')}">${n.title?`<h2>${esc(n.title)}</h2>`:''}${n.text?`<p>${esc(n.text)}</p>`:''}${youtube(n.youtube_url)}${gallery(n).map(g=>`<figure>${youtubeId(g.youtube_url)?youtube(g.youtube_url):g.video?video(g.video):`<div class="pin-photo">${image(g.image,n.title||'Drawing')}</div>`}</figure>`).join('')}${n.show_date&&n.date?`<small>${esc(n.date)}</small>`:''}${projectLinks(n)}</article>`).join('')}</div></div></section>`.replaceAll('loading="lazy"','');
+ app.innerHTML=`<section class="notebook plane" tabindex="0" aria-label="Notebook"><div class="plane-world"><div class="plane-tile">${ns.map(n=>`<article class="pin" data-size="${esc(n.size||'')}">${n.title?`<h2 class="${gallery(n).length?'pin-hover-title':''}">${esc(n.title)}</h2>`:''}${n.text?`<p>${esc(n.text)}</p>`:''}${youtube(n.youtube_url)}${gallery(n).map(g=>`<figure>${youtubeId(g.youtube_url)?youtube(g.youtube_url):g.video?video(g.video):`<div class="pin-photo">${image(g.image,n.title||'Drawing')}</div>`}</figure>`).join('')}${n.show_date&&n.date?`<small>${esc(n.date)}</small>`:''}${projectLinks(n)}</article>`).join('')}</div></div></section>`.replaceAll('loading="lazy"','');
  if(ns.length)startPlane(app.querySelector('.plane'));
 }
 // where the notebook's three clips sit: which side of the photo, how far along it, and their turn (kept for the visit)
@@ -200,14 +200,14 @@ function startPlane(box){
   const x0=Math.min(...placed.map(b=>b.x)),y0=Math.min(...placed.map(b=>b.y));
   tw=Math.max(...placed.map(b=>b.x+b.w))-x0;th=Math.max(...placed.map(b=>b.y+b.h))-y0;
   // zooming all the way out always shows every note
-  least=Math.min(.45,box.clientWidth/(tw+gap*2),box.clientHeight/(th+gap*2));
-  placed.forEach((b,i)=>{pins[i].style.left=b.x-x0+'px';pins[i].style.top=b.y-y0+'px'});
+  least=Math.min(1,box.clientWidth/(tw+gap*2),box.clientHeight/(th+gap*2));
+  placed.forEach((b,i)=>{pins[i].style.left=b.x-x0+'px';pins[i].style.top=b.y-y0+'px'});tw=Math.max(tw,...pins.map(p=>p.offsetLeft+p.offsetWidth));th=Math.max(th,...pins.map(p=>p.offsetTop+p.offsetHeight));least=Math.min(1,box.clientWidth/(tw+gap*2),box.clientHeight/(th+gap*2));
   draw();holdNotes();
   if(!touched){/* open close up on a different note and spot each time */if(box._pick==null)box._pick=Math.floor(Math.random()*placed.length);const P=placed[box._pick],zz=clampZoom(Math.min(box.clientWidth*.95/P.w,box.clientHeight*1.45/P.h));if(box._jx==null){box._jx=(Math.random()-.5)*.35;box._jy=(Math.random()-.5)*.4}cx=P.w/2-x0+P.x+box._jx*P.w;cy=P.h/2-y0+P.y+box._jy*P.h;z=goal=zz;draw();holdNotes()}
   box.classList.add('ready')};
  const draw=()=>{
   // the middle of the screen stays over the notes, so nobody gets lost in the white
-  cx=Math.max(0,Math.min(tw,cx));cy=Math.max(0,Math.min(th,cy));
+  cx=Math.max(0,Math.min(tw,cx));cy=Math.max(0,Math.min(th,cy));/* fully zoomed out: everything centred */if(tw&&z<=least*1.03){const k=Math.min(1,(z-least)/(least*.03));cx=tw/2+(cx-tw/2)*k;cy=th/2+(cy-th/2)*k}
   world.style.transform=`translate(${box.clientWidth/2-cx*z}px,${box.clientHeight/2-cy*z}px) scale(${z})`;};
  const zoomTo=(next,x,y)=>{const r=box.getBoundingClientRect(),dx=x-r.left-r.width/2,dy=y-r.top-r.height/2;next=clampZoom(next);cx+=dx/z-dx/next;cy+=dy/z-dy/next;z=next};
  const aim=(factor,x,y)=>{touched=true;vx=vy=0;goal=clampZoom(goal*factor);ax=x;ay=y;if(calm)zoomTo(goal,x,y)};

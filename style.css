@@ -707,3 +707,7 @@ body:has(#project-dialog[open]) .floating-clip{display:none!important}
 /* ¿?: photos run up to the top edge, menu floats over them */
 body:has(.plane) header{background:transparent!important;box-shadow:none!important;border:0!important;position:relative;z-index:50}
 body:has(.plane) header::before,body:has(.plane) header::after{display:none!important}
+/* ¿?: a drawing's title shows in blue on hover (always on touch screens) */
+.pin{position:relative}
+.pin h2.pin-hover-title{position:absolute;left:0;bottom:100%;margin:0 0 4px;color:#4930FF;white-space:nowrap;pointer-events:none;z-index:4}
+@media(hover:hover){.pin h2.pin-hover-title{opacity:0;transition:opacity .2s}.pin:hover h2.pin-hover-title{opacity:1}}

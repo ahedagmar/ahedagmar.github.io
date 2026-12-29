@@ -136,6 +136,7 @@ content:
   - name: title
     type: string
     label: Título
+    description: Sale en azul al pasar el cursor sobre la foto
   - name: date
     type: date
     label: Fecha
