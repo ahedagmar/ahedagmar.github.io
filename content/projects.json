@@ -69,12 +69,50 @@
     "estado": "............"
   },
   {
-    "published": false,
-    "selected": false,
-    "title": "Casa Pellchuquin ",
+    "published": true,
+    "selected": true,
+    "title": "Casa Pelchuquín",
     "year": "2023",
+    "month": "enero",
+    "location": "Valdivia, Chile",
     "category": "Architecture ",
-    "cover": "/images/2023_CasaPellchuquin/1000233720.png",
+    "collaborators": "Fernando Huenchullanca",
+    "description": "Commissioned in 2022 by a couple of teachers from southern Chile, this house was designed as a place to spend their retirement. It is located in the small village of Pelchuquín, surrounded by nature and tranquility.\n\nThe ground floor brings together kitchen, dining and living room in one open space, marked by a double height and an exposed structure. Large windows let in plenty of light and open the view to the garden. The couple's bedroom is also on this level, with their future mobility in mind. The upper floor is intended for family visits from their many grandchildren.\n\nMy first built project as an architecture graduate, designed with the support of architect Fernando Huenchullanca Godoy. Construction was completed in 2023.",
+    "cover": "/images/2023_CasaPellchuquin/CasaPelchuquin_1.jpg",
+    "cover_credit": "Guillermo Müller Videla",
+    "gallery": [
+      {
+        "image": "/images/2023_CasaPellchuquin/CasaPelchuquin_2.jpg",
+        "credit": "Guillermo Müller Videla"
+      },
+      {
+        "image": "/images/2023_CasaPellchuquin/CasaPelchuquin_3.jpg"
+      },
+      {
+        "image": "/images/2023_CasaPellchuquin/CasaPelchuquin_4.jpg"
+      },
+      {
+        "image": "/images/2023_CasaPellchuquin/CasaPelchuquin_5.jpg",
+        "credit": "Guillermo Müller Videla"
+      },
+      {
+        "image": "/images/2023_CasaPellchuquin/CasaPelchuquin_6.jpg",
+        "credit": "Guillermo Müller Videla"
+      },
+      {
+        "image": "/images/2023_CasaPellchuquin/CasaPelchuquin_7.jpg"
+      },
+      {
+        "image": "/images/2023_CasaPellchuquin/CasaPelchuquin_8.png"
+      },
+      {
+        "image": "/images/2023_CasaPellchuquin/CasaPelchuquin_9.jpg"
+      },
+      {
+        "image": "/images/2023_CasaPellchuquin/CasaPelchuquin_10.jpg"
+      }
+    ],
+    "dimensions": "240 m²",
     "marca": "..........",
     "estado": "............"
   },
@@ -200,7 +238,31 @@
     "category": "Commissions",
     "description": "Painting inspired by the “Barrios bajos” neighborhood in Valdivia, Chile.\nCreated for the album cover of the Chilean blues band Caña Blues.\n\n",
     "material": "Watercolor and colored pencils",
-    "dimensions": "30*60cm",
-    "marca": ".........."
+    "dimensions": "30*60cm"
+  },
+  {
+    "published": true,
+    "selected": false,
+    "title": "Vondannen/Cover Art"
+  },
+  {
+    "published": true,
+    "selected": false,
+    "title": "Del amor y del blues/Cover Art "
+  },
+  {
+    "published": true,
+    "selected": false,
+    "title": "Cataloge/Cover Art"
+  },
+  {
+    "published": true,
+    "selected": false,
+    "title": "Concert poster design"
+  },
+  {
+    "published": true,
+    "selected": false,
+    "title": "Positionen"
   }
 ]
