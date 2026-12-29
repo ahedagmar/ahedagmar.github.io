@@ -113,7 +113,7 @@
       }
     ],
     "dimensions": "240 m²",
-    "marca": "..........",
+    "marca": "> (S)",
     "estado": "............"
   },
   {
@@ -238,31 +238,37 @@
     "category": "Commissions",
     "description": "Painting inspired by the “Barrios bajos” neighborhood in Valdivia, Chile.\nCreated for the album cover of the Chilean blues band Caña Blues.\n\n",
     "material": "Watercolor and colored pencils",
-    "dimensions": "30*60cm"
+    "dimensions": "30*60cm",
+    "marca": ".........."
   },
   {
     "published": true,
     "selected": false,
-    "title": "Vondannen/Cover Art"
+    "title": "Vondannen/Cover Art",
+    "marca": ">"
   },
   {
     "published": true,
     "selected": false,
-    "title": "Del amor y del blues/Cover Art "
+    "title": "Del amor y del blues/Cover Art ",
+    "marca": ">"
   },
   {
     "published": true,
     "selected": false,
-    "title": "Cataloge/Cover Art"
+    "title": "Cataloge/Cover Art",
+    "marca": ">"
   },
   {
     "published": true,
     "selected": false,
-    "title": "Concert poster design"
+    "title": "Concert poster design",
+    "marca": ">"
   },
   {
     "published": true,
     "selected": false,
-    "title": "Positionen"
+    "title": "Positionen",
+    "marca": ">"
   }
 ]
