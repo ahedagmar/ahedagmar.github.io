@@ -716,6 +716,6 @@ body:has(.plane) header::before,body:has(.plane) header::after{display:none!impo
 /* phones: smaller margins (same 12px side margin as the home page), less space above */
 @media(max-width:700px){#project-dialog{padding-left:0!important;padding-right:0!important}#project-content{padding-left:12px!important;padding-right:12px!important}#project-dialog .project-info h1,#project-dialog .project-info h2{margin-top:0}}
 /* ¿? on phones: drag sign, centred, never blocks touches, fades away once the surface is moved */
-.plane-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:60;opacity:.9;transition:opacity .6s;animation:plane-hint-sway 2.4s ease-in-out infinite}.plane-hint.gone{opacity:0}
-@keyframes plane-hint-sway{0%,100%{margin-left:-10px}50%{margin-left:10px}}
-@media(prefers-reduced-motion:reduce){.plane-hint{animation:none}}
+.plane-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:60;opacity:.9;transition:opacity .6s}.plane-hint .hint-finger{animation:plane-hint-sway 1.8s ease-in-out infinite}.plane-hint.gone{opacity:0}
+@keyframes plane-hint-sway{0%,100%{transform:translateX(-30px)}50%{transform:translateX(30px)}}
+@media(prefers-reduced-motion:reduce){.plane-hint .hint-finger{animation:none}}
