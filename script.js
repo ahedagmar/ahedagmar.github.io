@@ -176,7 +176,7 @@ function startPlane(box){
  let least=.45,tw=0,th=0,cx=0,cy=0,z=1,goal=1,ax=0,ay=0,vx=0,vy=0,touched=false,moved=false,last=0;
  // the clips are part of the surface, held to the notes, so they move and zoom with the photos
  // phones: a quiet sign that the surface moves with the fingers, gone at the first touch that moves it
- if(matchMedia('(pointer:coarse)').matches&&!box.querySelector('.plane-hint')){const h=document.createElement('div');h.className='plane-hint';h.setAttribute('aria-hidden','true');h.innerHTML='<svg viewBox="0 0 80 80" width="80" height="80" fill="none" stroke="#4930FF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 70L70 10M10 70h9M10 70v-9M70 10h-9M70 10v9" opacity=".4"/><circle class="hint-f1" cx="34" cy="46" r="7" fill="#fff"/><circle class="hint-f2" cx="46" cy="34" r="7" fill="#fff"/></svg>';box.append(h);h.addEventListener('transitionend',()=>h.remove())}
+ if(matchMedia('(pointer:coarse)').matches&&!box.querySelector('.plane-hint')){const h=document.createElement('div');h.className='plane-hint';h.setAttribute('aria-hidden','true');h.innerHTML='<svg viewBox="0 0 80 80" width="80" height="80" fill="none" stroke="#4930FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 70L70 10M10 70h9M10 70v-9M70 10h-9M70 10v9" opacity=".4"/><circle class="hint-f1" cx="34" cy="46" r="7" fill="#fff"/><circle class="hint-f2" cx="46" cy="34" r="7" fill="#fff"/></svg>';box.append(h);h.addEventListener('animationend',e=>{if(e.target.classList.contains('hint-f1'))h.classList.add('gone')});h.addEventListener('transitionend',()=>h.remove())}
  const clips=planeClips.map(c=>{const e=document.createElement('img');e.src='images/sitio/clip.svg';e.alt='';e.className='plane-clip';e.style.transform=`translate(-50%,-50%) rotate(${c.turn}deg)`;world.append(e);return e});
  const holdNotes=()=>{
   const pictured=pins.filter(p=>p.querySelector('figure')),from=pictured.length>2?pictured:[...pictured,...pins.filter(p=>!pictured.includes(p))];
@@ -189,7 +189,7 @@ function startPlane(box){
  const arrange=()=>{
   // the surface starts right under the page header
   box.style.top='0px';
-  const small=innerWidth<=700,scale=small?.6:1,gap=small?10:16,placed=[];
+  const small=innerWidth<=700,scale=small?.6:1,gap=small?3:4,placed=[];
   const named={'extra-small':170,small:230,medium:320,large:460,'extra-large':600},cycle=[460,270,360,230,500,250,320,290];
   pins.forEach((p,i)=>{
    const pic=p.querySelector('.pin-photo img'),media=p.querySelector('figure,.youtube');
@@ -197,7 +197,7 @@ function startPlane(box){
    if(pic&&pic.naturalHeight>pic.naturalWidth)w*=.72;
    p.style.width=media?Math.round(w)+'px':'max-content';
    const pw=p.offsetWidth,ph=p.offsetHeight;let a=i*2.4,r=0,b;
-   for(;;){b={x:Math.cos(a)*r*1.35-pw/2,y:Math.sin(a)*r-ph/2,w:pw,h:ph};if(placed.every(o=>b.x+b.w+gap<=o.x||o.x+o.w+gap<=b.x||b.y+b.h+gap<=o.y||o.y+o.h+gap<=b.y))break;a+=.31;r+=4}
+   /* all together; every third one overlaps its neighbours by about 10% (always the same ones, so the layout is fixed) */const g=i%3===1?-Math.round(Math.min(pw,ph)*.1):gap;const fits=c=>placed.every(o=>c.x+c.w+g<=o.x||o.x+o.w+g<=c.x||c.y+c.h+g<=o.y||o.y+o.h+g<=c.y);/* try every direction and keep the spot closest to the middle */for(let k=0;k<48;k++){const an=a+k*Math.PI/24;for(let rr=0;rr<(b?b.r:1e5);rr+=2){const c={x:Math.cos(an)*rr*1.35-pw/2,y:Math.sin(an)*rr-ph/2,w:pw,h:ph,r:rr};if(fits(c)){b=c;break}}}/* then slide it in, closer to the others */if(placed.length)for(let s=0;s<400;s++){let m=false;for(const[dx,dy]of[[-Math.sign(b.x+pw/2),0],[0,-Math.sign(b.y+ph/2)]]){if(!dx&&!dy)continue;const c={...b,x:b.x+dx,y:b.y+dy};if(fits(c)){b=c;m=true}}if(!m)break}
    placed.push(b)});
   const x0=Math.min(...placed.map(b=>b.x)),y0=Math.min(...placed.map(b=>b.y));
   tw=Math.max(...placed.map(b=>b.x+b.w))-x0;th=Math.max(...placed.map(b=>b.y+b.h))-y0;
@@ -205,7 +205,7 @@ function startPlane(box){
   least=Math.min(1,box.clientWidth/(tw+gap*2),box.clientHeight/(th+gap*2));
   placed.forEach((b,i)=>{pins[i].style.left=b.x-x0+'px';pins[i].style.top=b.y-y0+'px'});tw=Math.max(tw,...pins.map(p=>p.offsetLeft+p.offsetWidth));th=Math.max(th,...pins.map(p=>p.offsetTop+p.offsetHeight));least=Math.min(1,box.clientWidth/(tw+gap*2),box.clientHeight/(th+gap*2));
   draw();holdNotes();
-  if(!touched){/* open close up on a different note and spot each time */if(box._pick==null)box._pick=Math.floor(Math.random()*placed.length);const P=placed[box._pick],zz=clampZoom(Math.min(box.clientWidth*.95/P.w,box.clientHeight*1.45/P.h)*(small?1.3:1));if(box._jx==null){box._jx=(Math.random()-.5)*.35;box._jy=(Math.random()-.5)*.4}cx=P.w/2-x0+P.x+box._jx*P.w;cy=P.h/2-y0+P.y+box._jy*P.h;z=goal=zz;draw();holdNotes()}
+  if(!touched){/* open close up on a different note and spot each time */if(box._pick==null)box._pick=Math.floor(Math.random()*placed.length);const P=placed[box._pick],zz=clampZoom(Math.min(box.clientWidth*.95/P.w,box.clientHeight*1.45/P.h)*(small?1.8:1));if(box._jx==null){box._jx=(Math.random()-.5)*.35;box._jy=(Math.random()-.5)*.4}cx=P.w/2-x0+P.x+box._jx*P.w;cy=P.h/2-y0+P.y+box._jy*P.h;z=goal=zz;draw();holdNotes()}
   box.classList.add('ready')};
  const draw=()=>{
   // the middle of the screen stays over the notes, so nobody gets lost in the white
