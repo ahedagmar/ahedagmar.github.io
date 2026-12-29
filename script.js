@@ -16,7 +16,7 @@ const heading=()=> 'Here';
 const icons={free:'<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="4" width="13" height="10"/><rect x="22" y="10" width="15" height="16"/><rect x="8" y="24" width="11" height="13"/></g></svg>',order:'<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="15" height="15"/><rect x="22" y="3" width="15" height="15"/><rect x="3" y="22" width="15" height="15"/><rect x="22" y="22" width="15" height="15"/></g></svg>'};
 const chronological=ps=>ps.slice().sort((a,b)=>ykey(b).localeCompare(ykey(a),undefined,{numeric:true})||a.title.localeCompare(b.title));
 const selected=()=>chronological(projects().filter(p=>p.selected!==false));
-function homeList(){const ps=selected();return `<ul>${ps.map(p=>`<li><a href="#project/${slug(p)}" data-project="${slug(p)}">${esc(p.title)}</a><span>${esc(p.year)}</span></li>`).join('')}</ul><a class="view-more" href="#works">More</a>`}
+function homeList(){const ps=selected();return `<ul>${ps.map(p=>`<li><a href="#project/${slug(p)}" data-project="${slug(p)}">${esc(p.title)}</a><a class="year-link" href="#project/${slug(p)}" data-project="${slug(p)}" tabindex="-1" aria-hidden="true"><span>${esc(p.year)}</span></a></li>`).join('')}</ul><a class="view-more" href="#works">More</a>`}
 
 const dialog=document.getElementById('project-dialog');
 const panel=document.getElementById('project-content');
