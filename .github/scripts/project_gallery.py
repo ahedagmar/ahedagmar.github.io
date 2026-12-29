@@ -1,41 +1,39 @@
-"""Add newly uploaded photos to their project's gallery, in number order.
+"""Keep content/auto-gallery.json: photos uploaded to a project's folder, in number order.
 
-Runs from GitHub Actions when files are added under images/ (e.g. uploaded in the Pages
-CMS media section). Takes the added file paths as arguments. For each project whose folder
-received new photos:
-- if the project has no cover yet, the photo with the lowest number becomes the cover;
-- the other new photos are appended to the end of the gallery, sorted by their number
-  (2 before 10). Photos already in the gallery keep their place, and photos you removed
-  from a gallery are never put back (only files added in this upload are used).
+Runs from GitHub Actions when files are added under images/ (e.g. uploaded in the Pages CMS
+media section), with the added paths as arguments. It never writes content/projects.json
+(the file Dagi edits in Pages CMS), so saving there never clashes with this robot.
+The site reads auto-gallery.json and, for each project, shows these photos after the gallery
+chosen in Pages (and uses the first one as cover if the project has none).
+Photos deleted from images/ are dropped from the list on the next run.
 """
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from project_folders_name import folder_name
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 P = os.path.join(ROOT, 'content', 'projects.json')
+A = os.path.join(ROOT, 'content', 'auto-gallery.json')
 EXT = ('.jpg', '.jpeg', '.png', '.gif', '.webp')
 
-def folder_name(p):
-    from project_folders_name import folder_name as f
-    return f(p)
-
 def natural(path):
-    name = os.path.basename(path)
-    nums = re.findall(r'\d+', name)
-    return (int(nums[-1]) if nums else 10**9, name.lower())
+    nums = re.findall(r'\d+', os.path.basename(path))
+    return (int(nums[-1]) if nums else 10**9, os.path.basename(path).lower())
 
 def folder_of(x):
     m = re.match(r'^/?images/([^/]+)/', str(x or ''))
     return m.group(1) if m else None
 
-added = [a for a in sys.argv[1:] if a.startswith('images/') and a.lower().endswith(EXT) and os.path.exists(os.path.join(ROOT, a))]
-if not added:
-    print('no new photos'); sys.exit(0)
-raw = open(P, encoding='utf-8').read()
-projects = json.loads(raw)
-changed = []
+exists = lambda x: os.path.exists(os.path.join(ROOT, str(x).lstrip('/')))
+try:
+    auto = json.load(open(A, encoding='utf-8'))
+except Exception:
+    auto = {}
+added = [a for a in sys.argv[1:] if a.startswith('images/') and a.lower().endswith(EXT) and exists(a)]
+projects = json.load(open(P, encoding='utf-8'))
 for p in projects:
     if not isinstance(p, dict) or not str(p.get('title') or '').strip():
         continue
+    title = p['title'].strip()
     gal = p.get('gallery') if isinstance(p.get('gallery'), list) else []
     folders = {folder_of(p.get('cover'))} | {folder_of(g.get('image')) for g in gal if isinstance(g, dict)}
     folders.discard(None)
@@ -43,15 +41,23 @@ for p in projects:
     if not folders:
         folders = {folder_name(p)}
     used = {str(p.get('cover') or '').lstrip('/')} | {str(g.get('image') or '').lstrip('/') for g in gal if isinstance(g, dict)}
-    new = sorted([a for a in added if folder_of(a) in folders and a not in used], key=natural)
-    if not new:
-        continue
-    cover_file = str(p.get('cover') or '').lstrip('/')
-    if not cover_file or not os.path.exists(os.path.join(ROOT, cover_file)):
-        p['cover'] = '/' + new.pop(0)
-    gal = gal + [{'image': '/' + a} for a in new]
-    p['gallery'] = gal
-    changed.append(p['title'].strip())
-if changed:
-    open(P, 'w', encoding='utf-8').write(json.dumps(projects, ensure_ascii=False, indent=2) + '\n')
-print('updated:', ', '.join(changed) or 'nothing')
+    e = auto.get(title, {})
+    lst = [x for x in e.get('add', []) if exists(x) and x.lstrip('/') not in used]
+    lst += ['/' + a for a in added if folder_of(a) in folders and a not in used and '/' + a not in lst]
+    lst.sort(key=natural)
+    out = {}
+    if (not p.get('cover') or not exists(p['cover'])) and lst:
+        out['cover'] = lst[0]
+    if lst:
+        out['add'] = lst[1:] if 'cover' in out else lst
+    if out:
+        auto[title] = out
+    else:
+        auto.pop(title, None)
+titles = {str(p.get('title') or '').strip() for p in projects if isinstance(p, dict)}
+auto = {k: v for k, v in auto.items() if k in titles}
+new = json.dumps(auto, ensure_ascii=False, indent=2) + '\n'
+old = open(A, encoding='utf-8').read() if os.path.exists(A) else ''
+if new != old:
+    open(A, 'w', encoding='utf-8').write(new)
+print('auto-gallery:', ', '.join(auto) or 'empty')

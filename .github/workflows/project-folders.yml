@@ -1,8 +1,10 @@
-name: Project folders and list marks
+name: Project folders and auto gallery
+# This robot never writes content/projects.json or content/notebook.json (the files edited
+# in Pages CMS), so saving in Pages never shows the "changes must be checked" dialog.
 on:
   push:
     branches: [main]
-    paths: [content/projects.json, content/notebook.json, 'images/**']
+    paths: [content/projects.json, 'images/**']
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,7 +20,6 @@ jobs:
           ref: main
           fetch-depth: 0
       - name: Photos added in this upload
-        id: added
         run: |
           if [ "${{ github.event_name }}" = "push" ] && git cat-file -e "${{ github.event.before }}" 2>/dev/null; then
             git diff --name-only --diff-filter=A "${{ github.event.before }}" "${{ github.sha }}" -- images/ > /tmp/added.txt
@@ -28,13 +29,12 @@ jobs:
           cat /tmp/added.txt
       - run: python3 .github/scripts/project_folders.py
       - run: xargs -a /tmp/added.txt -d '\n' python3 .github/scripts/project_gallery.py
-      - run: python3 .github/scripts/project_marks.py
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add images content/projects.json content/notebook.json
+          git add images content/auto-gallery.json
           git diff --cached --quiet && exit 0
-          git commit -m "Update project folders, galleries and list marks"
+          git commit -m "Update project folders and auto gallery"
           for i in 1 2 3; do git push && exit 0; git pull --rebase origin main || exit 1; done
           exit 1

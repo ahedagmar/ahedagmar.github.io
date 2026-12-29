@@ -13,7 +13,7 @@ content:
   list:
     collapsible:
       collapsed: true
-      summary: '{fields.marca} {fields.title} ({fields.year})'
+      summary: '{fields.title} ({fields.year})'
   fields:
   - name: published
     type: boolean
@@ -126,7 +126,7 @@ content:
   list:
     collapsible:
       collapsed: true
-      summary: '{fields.marca} {fields.title} {fields.date}'
+      summary: '{fields.title} {fields.date}'
   fields:
   - name: published
     type: boolean
