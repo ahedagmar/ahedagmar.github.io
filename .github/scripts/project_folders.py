@@ -3,21 +3,14 @@
 Runs from GitHub Actions after content/projects.json changes (e.g. a new project saved
 in Pages CMS). It only adds empty folders (with a .gitkeep) and never moves or deletes files.
 """
-import json, os, re, unicodedata
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 projects = json.load(open(os.path.join(ROOT, 'content', 'projects.json'), encoding='utf-8'))
 images = os.path.join(ROOT, 'images')
 
-def folder_name(p):
-    t = str(p.get('title') or '').strip()
-    for a, b in (('ä', 'ae'), ('ö', 'oe'), ('ü', 'ue'), ('Ä', 'Ae'), ('Ö', 'Oe'), ('Ü', 'Ue'), ('ß', 'ss')):
-        t = t.replace(a, b)
-    t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode()
-    words = re.findall(r'[A-Za-z0-9]+', t)
-    name = ''.join(w[:1].upper() + w[1:] for w in words)
-    year = re.sub(r'\D', '', str(p.get('year') or ''))[:4]
-    return (year + '_' if year else '') + name
+from project_folders_name import folder_name
 
 def used_folders(p):
     paths = [p.get('cover')] + [g.get('image') for g in (p.get('gallery') or []) if isinstance(g, dict)]
