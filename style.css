@@ -721,3 +721,10 @@ body:has(.plane) header::before,body:has(.plane) header::after{display:none!impo
 @media(prefers-reduced-motion:reduce){.plane-hint .hint-f1,.plane-hint .hint-f2{animation-duration:2.6s}}
 /* ¿?: where drawings overlap, the one under the cursor comes to the front so its blue title reads */
 .plane .pin:hover{z-index:5}
+/* YouTube Shorts: YouTube's preview picture is the vertical video inside a wide frame (black bands + grey sides).
+   Show only the vertical video part, filling the frame, in the big view and in the small thumbnail */
+.youtube.youtube-vertical .youtube-play img,#project-dialog .youtube.youtube-vertical .youtube-play img,#project-dialog .project-stage .youtube.youtube-vertical .youtube-play img{position:absolute;left:50%;top:50%;width:322%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:fill!important;transform:translate(-50%,-50%)}
+.video-thumb.is-vertical{position:relative;overflow:hidden}
+.video-thumb.is-vertical img{position:absolute;left:50%;top:50%;width:322%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:fill!important;transform:translate(-50%,-50%)}
+.media-thumb .video-thumb.has-image.is-vertical,#project-dialog .media-thumb .video-thumb.is-vertical{width:auto!important;aspect-ratio:9/16}
+.youtube.youtube-vertical .youtube-play{position:absolute;inset:0;width:100%;height:100%}
