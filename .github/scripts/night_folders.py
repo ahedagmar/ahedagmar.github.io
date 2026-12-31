@@ -3,9 +3,9 @@
 A cover or gallery photo uploaded from the project form in Pages CMS lands loose in images/.
 This moves it into the project's folder (created if needed) and updates its path in
 content/projects.json. It runs at night so it never clashes with Dagi saving in Pages.
-It never deletes photos, and skips a photo that another project or page also uses.
+It never loses a photo (an identical copy is merged), and skips a photo that another project or page also uses.
 """
-import glob, json, os, re, sys
+import filecmp, glob, json, os, re, subprocess, sys
 from urllib.parse import unquote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from project_folders_name import folder_name
@@ -54,7 +54,9 @@ for p in projects:
             continue
         base, ext = os.path.splitext(name)
         new, n = name, 2
-        while os.path.exists(os.path.join(IMAGES, folder, new)):
+        same = os.path.join(IMAGES, folder, name)
+        twin = os.path.isfile(same) and filecmp.cmp(src, same, shallow=False)  # uploaded twice
+        while not twin and os.path.exists(os.path.join(IMAGES, folder, new)):
             new, n = f'{base}-{n}{ext}', n + 1
         # keep the path written the way Pages wrote it (plain or %-encoded)
         written = m.group(2) if new == name else new
@@ -64,7 +66,7 @@ for p in projects:
             continue
         text = text.replace(a, json.dumps(f'{m.group(1)}{folder}/{written}', ensure_ascii=False))
         os.makedirs(os.path.join(IMAGES, folder), exist_ok=True)
-        os.rename(src, os.path.join(IMAGES, folder, new))
+        os.replace(src, os.path.join(IMAGES, folder, new))
         moved.append(f'{name} -> {folder}/{new}')
 
 if moved:
@@ -75,5 +77,14 @@ if moved:
 for k in glob.glob(os.path.join(IMAGES, '*', '.gitkeep')):
     d = os.path.dirname(k)
     if os.path.basename(d) not in SHARED and len(os.listdir(d)) > 1:
+        os.remove(k)
+# An empty folder the day robot made for an old title or year of a project goes away.
+wanted = {folder_name(p) for p in projects} | {folder_of(x) for p in projects for x in photos(p)}
+for k in glob.glob(os.path.join(IMAGES, '*', '.gitkeep')):
+    d = os.path.dirname(k)
+    if os.path.basename(d) in SHARED | wanted or len(os.listdir(d)) > 1:
+        continue
+    who = subprocess.run(['git', 'log', '-1', '--format=%an', '--', k], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    if who == 'github-actions[bot]':
         os.remove(k)
 print('moved:', '; '.join(moved) or 'nothing')
