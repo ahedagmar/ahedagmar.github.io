@@ -1,5 +1,5 @@
 name: Night photo folders
-# About 03:00 in Germany (04:00 in summer): loose project photos go into images/<year>_<Title>/, notebook photos into images/notebook/.
+# About 03:00 in Germany (04:00 in summer): loose project photos go into images/<year>_<Title>/, notebook photos into images/notebook/, and photos added to a folder become rows in the project photo list in Pages.
 # Skipped if content was saved in Pages in the last hour, so it never clashes with editing.
 on:
   schedule:

@@ -89,6 +89,37 @@ for k in glob.glob(os.path.join(IMAGES, '*', '.gitkeep')):
         os.remove(k)
 print('moved:', '; '.join(moved) or 'nothing')
 
+# Photos the day robot found in a project's folder (content/auto-gallery.json) also become rows of that
+# project's "Fotos y videos" list in Pages, at the end and in number order, so a credit can be added there.
+# Rows Dagi already has are never touched or reordered.
+A = os.path.join(ROOT, 'content', 'auto-gallery.json')
+if os.path.isfile(A):
+    try:
+        auto = json.load(open(A, encoding='utf-8'))
+    except Exception:
+        auto = {}
+    data = json.loads(open(P, encoding='utf-8').read())
+    strip = lambda v: str(v or '').lstrip('/')
+    listed = []
+    for p in data:
+        if not isinstance(p, dict):
+            continue
+        e = auto.get(str(p.get('title') or '').strip())
+        if not isinstance(e, dict):
+            continue
+        gallery = p.get('gallery') if isinstance(p.get('gallery'), list) else []
+        if not p.get('cover') and e.get('cover'):
+            p['cover'] = e['cover']
+            listed.append(f"{p['title']}: cover")
+        have = {strip(p.get('cover'))} | {strip(g.get('image')) for g in gallery if isinstance(g, dict)}
+        new = [x for x in (e.get('add') or []) if strip(x) not in have and os.path.isfile(os.path.join(ROOT, strip(x)))]
+        if new:
+            p['gallery'] = gallery + [{'image': x} for x in new]
+            listed.append(f"{p['title']}: +{len(new)}")
+    if listed:
+        open(P, 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False, indent=2))
+    print('added to Pages lists:', '; '.join(listed) or 'nothing')
+
 # Notebook (¿?) photos uploaded in Pages land loose in images/ too: they go into images/notebook/.
 N = os.path.join(ROOT, 'content', 'notebook.json')
 if os.path.isfile(N):
