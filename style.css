@@ -709,18 +709,16 @@ body:has(.plane) header{background:transparent!important;box-shadow:none!importa
 body:has(.plane) header::before,body:has(.plane) header::after{display:none!important}
 /* ¿?: a drawing's title shows in blue on hover (always on touch screens) */
 /* .pin stays position:absolute (set above), which also anchors the hover title */
-.pin h2.pin-hover-title{position:absolute;left:0;bottom:100%;margin:0 0 4px;color:#4930FF;white-space:nowrap;pointer-events:none;z-index:4}
+.pin h2.pin-hover-title{position:absolute;left:0;top:100%;bottom:auto;margin:4px 0 0;color:#4930FF;white-space:nowrap;pointer-events:none;z-index:4}
 @media(hover:hover){.pin h2.pin-hover-title{opacity:0;transition:opacity .2s}.pin:hover h2.pin-hover-title{opacity:1}}
 /* home list: the year is part of the project link (same hover, opens the project) */
 .bio-works li a.year-link{color:inherit;text-decoration:none}
 /* phones: smaller margins (same 12px side margin as the home page), less space above */
 @media(max-width:700px){#project-dialog{padding-left:0!important;padding-right:0!important}#project-content{padding-left:12px!important;padding-right:12px!important}#project-dialog .project-info h1,#project-dialog .project-info h2{margin-top:0}}
 /* ¿? on phones: drag sign, centred, never blocks touches, fades away once the surface is moved */
-.plane-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:60;opacity:.9;transition:opacity .6s}.plane-hint .hint-f1{animation:plane-hint-pinch1 1.8s ease-in-out 3}.plane-hint .hint-f2{animation:plane-hint-pinch2 1.8s ease-in-out 3}.plane-hint.gone{opacity:0}
-@keyframes plane-hint-pinch1{0%,100%{transform:translateX(0)}50%{transform:translateX(-22px)}}@keyframes plane-hint-pinch2{0%,100%{transform:translateX(0)}50%{transform:translateX(22px)}}
-@media(prefers-reduced-motion:reduce){.plane-hint .hint-f1,.plane-hint .hint-f2{animation-duration:2.6s}}
-/* ¿?: where drawings overlap, the one under the cursor comes to the front so its blue title reads */
-.plane .pin:hover{z-index:5}
+.plane-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:60;opacity:.9;transition:opacity .6s}.plane-hint .hint-f1{animation:plane-hint-pinch1 1.15s ease-in-out 3}.plane-hint .hint-f2{animation:plane-hint-pinch2 1.15s ease-in-out 3}.plane-hint.gone{opacity:0}
+@keyframes plane-hint-pinch1{0%,100%{transform:translateX(0)}50%{transform:translateX(-30px)}}@keyframes plane-hint-pinch2{0%,100%{transform:translateX(0)}50%{transform:translateX(30px)}}
+@media(prefers-reduced-motion:reduce){.plane-hint .hint-f1,.plane-hint .hint-f2{animation-duration:1.6s}}
 /* YouTube Shorts: YouTube's preview picture is the vertical video inside a wide frame (black bands + grey sides).
    Show only the vertical video part, filling the frame, in the big view and in the small thumbnail */
 .youtube.youtube-vertical .youtube-play img,#project-dialog .youtube.youtube-vertical .youtube-play img,#project-dialog .project-stage .youtube.youtube-vertical .youtube-play img{position:absolute;left:50%;top:50%;width:322%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:fill!important;transform:translate(-50%,-50%)}
@@ -728,3 +726,17 @@ body:has(.plane) header::before,body:has(.plane) header::after{display:none!impo
 .video-thumb.is-vertical img{position:absolute;left:50%;top:50%;width:322%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:fill!important;transform:translate(-50%,-50%)}
 .media-thumb .video-thumb.has-image.is-vertical,#project-dialog .media-thumb .video-thumb.is-vertical{width:auto!important;aspect-ratio:9/16}
 .youtube.youtube-vertical .youtube-play{position:absolute;inset:0;width:100%;height:100%}
+/* desktop: many photos → the small-photo row slides sideways instead of growing over the text */
+@media(min-width:701px){#project-dialog:not(.is-announcement) .project-strip{overflow-x:auto!important;overflow-y:hidden!important;flex-wrap:nowrap!important;justify-content:flex-start!important;scrollbar-width:none;overscroll-behavior-x:contain;max-width:calc(100vw - 560px)!important}
+#project-dialog:not(.is-announcement) .project-strip::-webkit-scrollbar{display:none}
+#project-dialog:not(.is-announcement) .project-strip .media-thumb{flex:none}}
+/* long pictures: at most 3:4 on screen (home hover and project views) */
+.wall:not(.home-grid) .wall-photo.swap .random-hover.tall{width:100%;height:100%;object-fit:cover}
+#project-dialog .project-media img.tall,#project-dialog .project-stage img.tall{aspect-ratio:3/4;object-fit:cover!important}
+@media(min-width:701px){#project-dialog .stage-photo img.tall{width:auto!important;height:100%!important;max-width:100%!important;aspect-ratio:3/4;margin-left:auto!important;margin-right:0!important;object-position:50% 50%!important}}
+/* ¿?: drawings with a link open it; the title (or the project name) shows in blue under the drawing */
+.pin-link{display:block;color:inherit;text-decoration:none}
+/* phones: inside a project, name, menu and X float over the content with no white band behind them */
+@media(max-width:700px){#project-dialog .dialog-bar,#project-dialog .dialog-head{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}}
+/* phones, works: the project in the middle of the screen gets the blue title, like hovering on a computer */
+@media(hover:none){.grid-project.is-current span{color:#4930FF!important}}

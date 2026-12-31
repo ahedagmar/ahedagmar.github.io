@@ -137,6 +137,10 @@ content:
     type: string
     label: Título
     description: Sale en azul al pasar el cursor sobre la foto
+  - name: link
+    type: string
+    label: Link (opcional)
+    description: El nombre de un proyecto (por ejemplo Röhrenwurm) o un link de internet. Al apretar la foto se abre. Si lo dejas vacío, no pasa nada.
   - name: date
     type: date
     label: Fecha

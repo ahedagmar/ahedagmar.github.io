@@ -112,7 +112,7 @@ function openProject(p){
     positionPhotoCredit(stage);
     setupZoom(stage.querySelector('.stage-photo'),()=>display(active+1));
     panel.querySelectorAll('[data-media]').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===active)));
-    const strip=panel.querySelector('.project-strip'),thumb=strip?.children[active];if(thumb&&strip){const left=thumb.offsetLeft-strip.offsetLeft;if(left<strip.scrollLeft||left+thumb.offsetWidth>strip.scrollLeft+strip.clientWidth)strip.scrollLeft=left;}
+    const strip=panel.querySelector('.project-strip'),thumb=strip?.children[active];if(thumb&&strip){const left=thumb.offsetLeft-strip.offsetLeft;if(left<strip.scrollLeft||left+thumb.offsetWidth>strip.scrollLeft+strip.clientWidth)strip.scrollTo({left:Math.max(0,left-strip.clientWidth/2+thumb.offsetWidth/2),behavior:'smooth'});}
   }
   panel.querySelectorAll('[data-media]').forEach(b=>b.onclick=()=>display(Number(b.dataset.media)));
   panel.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>display(active+Number(b.dataset.step)));
@@ -133,6 +133,7 @@ function homeBio(){
  const pattern=/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|@[a-zA-Z0-9_.]+/gi;let out='',last=0;
  for(const m of raw.matchAll(pattern)){out+=esc(raw.slice(last,m.index));const v=m[0];out+=v.startsWith('@')?`<a href="https://www.instagram.com/${encodeURIComponent(v.slice(1))}/" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v);last=m.index+v.length}return out+esc(raw.slice(last));
 }
+function noteLink(n){const v=String(n.link||'').trim();if(!v)return null;const ps=(data.projects||[]).filter(p=>p.published!==false);const key=s=>String(s||'').trim().toLowerCase();let p=ps.find(p=>key(p.title)===key(v)||slug(p)===key(v).replace(/^#?\/?project\//,''));if(p)return {href:'#project/'+slug(p),name:String(p.title).trim()};const h=safeLink(v.startsWith('www.')?'https://'+v:v);return h?{href:h,name:'',out:/^https?:/i.test(h)}:null}
 function projectLinks(p){return (Array.isArray(p.links)?p.links:[]).filter(l=>l?.url&&safeLink(l.url)).map(l=>`<p class="project-link"><a href="${safeLink(l.url)}" target="_blank" rel="noopener">${esc(l.name||'Link')}</a></p>`).join('')}
 function exhibitions(){return Array.isArray(data.about.exhibitions)?data.about.exhibitions:data.news.filter(n=>n.published!==false&&!n.show_on_home&&(!n.type||/exhib|ausstell/i.test(n.type)))}
 function exhibitionHref(n){const key=String(n.associated_project||'').trim();const p=key&&projects().find(p=>p.title.toLowerCase()===key.toLowerCase()||titleSlug(p.title)===key||slug(p)===key);return p?'#project/'+slug(p):n.external_link?safeLink(n.external_link):''}
@@ -167,7 +168,7 @@ Promise.all(['site','projects','news','home','about','notebook','settings','anno
 // Drag to move, wheel or pinch to zoom, arrows and + / - on the keyboard.
 function notebook(){
  const ns=(data.notebook||[]).filter(n=>n.published!==false).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
- app.innerHTML=`<section class="notebook plane" tabindex="0" aria-label="Notebook"><div class="plane-world"><div class="plane-tile">${ns.map(n=>`<article class="pin" data-size="${esc(n.size||'')}">${n.title?`<h2 class="${gallery(n).length?'pin-hover-title':''}">${esc(n.title)}</h2>`:''}${n.text?`<p>${esc(n.text)}</p>`:''}${youtube(n.youtube_url)}${gallery(n).map(g=>`<figure>${youtubeId(g.youtube_url)?youtube(g.youtube_url):g.video?video(g.video):`<div class="pin-photo">${image(g.image,n.title||'Drawing')}</div>`}</figure>`).join('')}${n.show_date&&n.date?`<small>${esc(n.date)}</small>`:''}${projectLinks(n)}</article>`).join('')}</div></div></section>`.replaceAll('loading="lazy"','');
+ app.innerHTML=`<section class="notebook plane" tabindex="0" aria-label="Notebook"><div class="plane-world"><div class="plane-tile">${ns.map(n=>{const L=noteLink(n),pics=gallery(n).length,cap=n.title||(L&&L.name)||'';return `<article class="pin${L?' has-link':''}" data-size="${esc(n.size||'')}">${n.title&&!pics?`<h2>${esc(n.title)}</h2>`:''}${n.text?`<p>${esc(n.text)}</p>`:''}${youtube(n.youtube_url)}${gallery(n).map(g=>`<figure>${youtubeId(g.youtube_url)?youtube(g.youtube_url):g.video?video(g.video):`${L?`<a class="pin-link" href="${L.href}"${L.out?' target="_blank" rel="noopener"':''}>`:''}<div class="pin-photo">${image(g.image,n.title||'Drawing')}</div>${L?'</a>':''}`}</figure>`).join('')}${pics&&cap?`<h2 class="pin-hover-title">${esc(cap)}</h2>`:''}${n.show_date&&n.date?`<small>${esc(n.date)}</small>`:''}${projectLinks(n)}</article>`}).join('')}</div></div></section>`.replaceAll('loading="lazy"','');
  if(ns.length)startPlane(app.querySelector('.plane'));
 }
 // where the notebook's three clips sit: which side of the photo, how far along it, and their turn (kept for the visit)
@@ -178,7 +179,7 @@ function startPlane(box){
  let least=.45,tw=0,th=0,cx=0,cy=0,z=1,goal=1,ax=0,ay=0,vx=0,vy=0,touched=false,moved=false,last=0;
  // the clips are part of the surface, held to the notes, so they move and zoom with the photos
  // phones: a quiet sign that the surface moves with the fingers, gone at the first touch that moves it
- if(matchMedia('(pointer:coarse)').matches&&!box.querySelector('.plane-hint')){const h=document.createElement('div');h.className='plane-hint';h.setAttribute('aria-hidden','true');h.innerHTML='<svg viewBox="0 0 80 20" width="80" height="20"><circle class="hint-f1" cx="32" cy="10" r="5" fill="#4930FF"/><circle class="hint-f2" cx="48" cy="10" r="5" fill="#4930FF"/></svg>';box.append(h);h.addEventListener('animationend',e=>{if(e.target.classList.contains('hint-f1'))h.classList.add('gone')});h.addEventListener('transitionend',()=>h.remove())}
+ if(matchMedia('(pointer:coarse)').matches&&!box.querySelector('.plane-hint')){const h=document.createElement('div');h.className='plane-hint';h.setAttribute('aria-hidden','true');h.innerHTML='<svg viewBox="0 0 120 30" width="120" height="30"><circle class="hint-f1" cx="47" cy="15" r="8.5" fill="#4930FF"/><circle class="hint-f2" cx="73" cy="15" r="8.5" fill="#4930FF"/></svg>';box.append(h);h.addEventListener('animationend',e=>{if(e.target.classList.contains('hint-f1'))h.classList.add('gone')});h.addEventListener('transitionend',()=>h.remove())}
  const clips=planeClips.map(c=>{const e=document.createElement('img');e.src='images/sitio/clip.svg';e.alt='';e.className='plane-clip';e.style.transform=`translate(-50%,-50%) rotate(${c.turn}deg)`;world.append(e);return e});
  const holdNotes=()=>{
   const pictured=pins.filter(p=>p.querySelector('figure')),from=pictured.length>2?pictured:[...pictured,...pins.filter(p=>!pictured.includes(p))];
@@ -193,21 +194,25 @@ function startPlane(box){
   box.style.top='0px';
   const small=innerWidth<=700,scale=small?.6:1,gap=small?3:4,placed=[];
   const named={'extra-small':170,small:230,medium:320,large:460,'extra-large':600},cycle=[460,270,360,230,500,250,320,290];
-  pins.forEach((p,i)=>{
+  // like a brick wall: rows, every other row shifted by half a picture; newest first; always the same layout
+  const sz=pins.map((p,i)=>{
    const pic=p.querySelector('.pin-photo img'),media=p.querySelector('figure,.youtube');
    let w=(named[p.dataset.size]||cycle[i%cycle.length])*scale;
    if(pic&&pic.naturalHeight>pic.naturalWidth)w*=.72;
    p.style.width=media?Math.round(w)+'px':'max-content';
-   const pw=p.offsetWidth,ph=p.offsetHeight;let a=i*2.4,r=0,b;
-   /* all together; every third one touches its neighbours with no margin, none overlap (always the same ones, so the layout is fixed) */const g=i%3===1?0:gap;const fits=c=>placed.every(o=>c.x+c.w+g<=o.x||o.x+o.w+g<=c.x||c.y+c.h+g<=o.y||o.y+o.h+g<=c.y);/* try every direction and keep the spot closest to the middle */for(let k=0;k<48;k++){const an=a+k*Math.PI/24;for(let rr=0;rr<(b?b.r:1e5);rr+=2){const c={x:Math.cos(an)*rr*1.35-pw/2,y:Math.sin(an)*rr-ph/2,w:pw,h:ph,r:rr};if(fits(c)){b=c;break}}}/* then slide it in, closer to the others */if(placed.length)for(let s=0;s<400;s++){let m=false;for(const[dx,dy]of[[-Math.sign(b.x+pw/2),0],[0,-Math.sign(b.y+ph/2)]]){if(!dx&&!dy)continue;const c={...b,x:b.x+dx,y:b.y+dy};if(fits(c)){b=c;m=true}}if(!m)break}
-   placed.push(b)});
+   return {w:p.offsetWidth,h:p.offsetHeight}});
+  const n=pins.length,cols=Math.max(1,Math.round(Math.sqrt(n*.8))),avg=sz.reduce((s,o)=>s+o.w,0)/Math.max(1,n);
+  let y=0;
+  for(let r0=0;r0<n;r0+=cols){const row=sz.slice(r0,r0+cols),rowH=Math.max(...row.map(o=>o.h));let x=((r0/cols)%2)*avg/2;
+   row.forEach((o,k)=>{const i=r0+k,g=i%3===1?0:gap;placed.push({x,y:y+(rowH-o.h)/2,w:o.w,h:o.h});x+=o.w+g});
+   y+=rowH+((r0/cols)%3===1?0:gap)}
   const x0=Math.min(...placed.map(b=>b.x)),y0=Math.min(...placed.map(b=>b.y));
   tw=Math.max(...placed.map(b=>b.x+b.w))-x0;th=Math.max(...placed.map(b=>b.y+b.h))-y0;
   // zooming all the way out always shows every note
   least=Math.min(1,box.clientWidth/(tw+gap*2),box.clientHeight/(th+gap*2));
   placed.forEach((b,i)=>{pins[i].style.left=b.x-x0+'px';pins[i].style.top=b.y-y0+'px'});tw=Math.max(tw,...pins.map(p=>p.offsetLeft+p.offsetWidth));th=Math.max(th,...pins.map(p=>p.offsetTop+p.offsetHeight));least=Math.min(1,box.clientWidth/(tw+gap*2),box.clientHeight/(th+gap*2));
   draw();holdNotes();
-  if(!touched){/* open close up on a different note and spot each time */if(box._pick==null)box._pick=Math.floor(Math.random()*placed.length);const P=placed[box._pick],zz=clampZoom(Math.min(box.clientWidth*.95/P.w,box.clientHeight*1.45/P.h)*(small?1.8:1));if(box._jx==null){box._jx=(Math.random()-.5)*.35;box._jy=(Math.random()-.5)*.4}cx=P.w/2-x0+P.x+box._jx*P.w;cy=P.h/2-y0+P.y+box._jy*P.h;z=goal=zz;draw();holdNotes()}
+  if(!touched){/* open close up on a different note and spot each time */box._pick=0;/* always opens on the newest drawing */const P=placed[box._pick],zz=clampZoom(Math.min(box.clientWidth*.95/P.w,box.clientHeight*1.45/P.h)*(small?1.8:1));if(box._jx==null){box._jx=(Math.random()-.5)*.35;box._jy=(Math.random()-.5)*.4}cx=P.w/2-x0+P.x+box._jx*P.w;cy=P.h/2-y0+P.y+box._jy*P.h;z=goal=zz;draw();holdNotes()}
   box.classList.add('ready')};
  const draw=()=>{
   // the middle of the screen stays over the notes, so nobody gets lost in the white
@@ -223,6 +228,8 @@ function startPlane(box){
   requestAnimationFrame(frame)};
  // one pointer drags, two pinch
  const down=new Map();let stamp=0;
+ // a drag never counts as a click on a linked drawing
+ box.addEventListener('click',e=>{if(moved&&e.target.closest('a')){e.preventDefault();e.stopPropagation()}},true);
  box.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('video,iframe'))return;if(!down.size)moved=false;touched=true;vx=vy=0;goal=z;down.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY});stamp=e.timeStamp});
  const move=e=>{const p=down.get(e.pointerId);if(!p)return;
   if(!moved&&down.size<2&&Math.hypot(e.clientX-p.sx,e.clientY-p.sy)<6)return;
@@ -280,7 +287,7 @@ app.addEventListener('pointerover',e=>{
  if(e.pointerType!=='mouse')return;const a=e.target.closest('.wall-card,.grid-project');if(!a||a.contains(e.relatedTarget))return;
  const p=projects().find(p=>slug(p)===a.dataset.project),frame=a.querySelector('.wall-photo,.square-cover');
  if(!p||!frame)return;const paths=gallery(p).filter(g=>g.image&&!g.video&&!youtubeId(g.youtube_url)).map(g=>g.image);
- const cover=p.cover||p.home_cover;const normalized=v=>{try{return new URL(v,location.href).href}catch{return v}};const path=paths.find(v=>normalized(v)!==normalized(cover));if(!path)return;const im=new Image();im.className='random-hover';im.alt='';im.onload=()=>{if(a.matches(':hover')&&a.isConnected&&!frame.querySelector('.random-hover')){if(frame.matches('.wall:not(.home-grid) .wall-photo')&&frame.offsetWidth>frame.offsetHeight&&im.naturalHeight>im.naturalWidth){const W=frame.offsetWidth,H=W*im.naturalHeight/im.naturalWidth;frame.style.height=H+'px';frame.classList.add('swap');const r=frame.getBoundingClientRect(),over=r.top+H-(innerHeight-12);if(over>0)frame.style.transform=`translateY(${-Math.min(over,Math.max(0,r.top-12))}px)`}frame.append(im)}};im.src=path;
+ const cover=p.cover||p.home_cover;const normalized=v=>{try{return new URL(v,location.href).href}catch{return v}};const path=paths.find(v=>normalized(v)!==normalized(cover));if(!path)return;const im=new Image();im.className='random-hover';im.alt='';im.onload=()=>{if(a.matches(':hover')&&a.isConnected&&!frame.querySelector('.random-hover')){if(frame.matches('.wall:not(.home-grid) .wall-photo')&&frame.offsetWidth>frame.offsetHeight&&im.naturalHeight>im.naturalWidth){const W=frame.offsetWidth,H=W*Math.min(4/3,im.naturalHeight/im.naturalWidth);if(im.naturalHeight/im.naturalWidth>4/3+.01)im.classList.add('tall');frame.style.height=H+'px';frame.classList.add('swap');const r=frame.getBoundingClientRect(),over=r.top+H-(innerHeight-12);if(over>0)frame.style.transform=`translateY(${-Math.min(over,Math.max(0,r.top-12))}px)`}frame.append(im)}};im.src=path;
 });
 app.addEventListener('pointerout',e=>{const a=e.target.closest('.wall-card,.grid-project');if(a&&!a.contains(e.relatedTarget)){a.querySelector('.random-hover')?.remove();a.querySelectorAll('.swap').forEach(f=>{f.classList.remove('swap');f.style.height='';f.style.transform=''})}});
 
@@ -351,4 +358,12 @@ li.addEventListener('mousemove',e=>{const r=li.getBoundingClientRect();li.classL
 li.addEventListener('click',e=>{if(lightPhotos.length<2){L.close();return}const r=li.getBoundingClientRect();showLight(lightIndex+(e.clientX<r.left+r.width/2?-1:1));upd()});
 L.addEventListener('keydown',()=>setTimeout(upd,0))})();
 /* place the arrows right beside the first and last thumbnail */
-(function(){const d=document.getElementById('project-dialog');if(!d)return;setInterval(()=>{if(!d.open||innerWidth<=700||d.classList.contains('is-announcement'))return;const t=d.querySelectorAll('.project-strip .media-thumb'),pv=d.querySelector('.stage-prev'),nx=d.querySelector('.stage-next');if(!t.length||!pv||!nx)return;const rs=[...t].map(x=>x.getBoundingClientRect()),a={left:Math.min(...rs.map(r=>r.left)),bottom:rs[0].bottom},z={right:Math.max(...rs.map(r=>r.right))};pv.style.setProperty('right',(innerWidth-a.left+4)+'px','important');nx.style.setProperty('right',(innerWidth-z.right-34)+'px','important');pv.style.setProperty('bottom',(innerHeight-a.bottom)+'px','important');nx.style.setProperty('bottom',(innerHeight-a.bottom)+'px','important')},250)})();
+(function(){const d=document.getElementById('project-dialog');if(!d)return;setInterval(()=>{if(!d.open||innerWidth<=700||d.classList.contains('is-announcement'))return;const t=d.querySelectorAll('.project-strip .media-thumb'),pv=d.querySelector('.stage-prev'),nx=d.querySelector('.stage-next');if(!t.length||!pv||!nx)return;const rs=[...t].map(x=>x.getBoundingClientRect()),sr=t[0].parentElement.getBoundingClientRect(),a={left:Math.max(sr.left,Math.min(...rs.map(r=>r.left))),bottom:rs[0].bottom},z={right:Math.min(sr.right,Math.max(...rs.map(r=>r.right)))};pv.style.setProperty('right',(innerWidth-a.left+4)+'px','important');nx.style.setProperty('right',(innerWidth-z.right-34)+'px','important');pv.style.setProperty('bottom',(innerHeight-a.bottom)+'px','important');nx.style.setProperty('bottom',(innerHeight-a.bottom)+'px','important')},250)})();
+
+// desktop: when a project has many photos, the row of small photos slides (mouse wheel or trackpad over it, or the arrows)
+document.addEventListener('wheel',e=>{const st=e.target.closest&&e.target.closest('#project-dialog .project-strip');if(!st||innerWidth<=700||st.scrollWidth<=st.clientWidth+1)return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;e.preventDefault();e.stopPropagation();st.scrollLeft+=d},{passive:false,capture:true});
+
+// very long (tall) pictures are shown at most 3:4 (cropped in the middle) in the project views; the full picture stays in the gallery view
+document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.closest('#project-dialog .project-media,#project-dialog .project-stage'))return;im.classList.toggle('tall',im.naturalHeight/im.naturalWidth>4/3+.01)},true);
+// phones, works: mark the project in the middle of the screen (blue title), like the hover on a computer
+(function(){if(matchMedia('(hover:hover)').matches)return;let raf=0;const mark=()=>{raf=0;const g=[...document.querySelectorAll('#app .grid-project')];if(!g.length)return;const mid=innerHeight/2;let best=null,bd=1e9;for(const a of g){const r=a.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=a}}g.forEach(a=>a.classList.toggle('is-current',a===best))};const q=()=>{if(!raf)raf=requestAnimationFrame(mark)};addEventListener('scroll',q,{passive:true,capture:true});addEventListener('hashchange',()=>setTimeout(mark,300));new MutationObserver(q).observe(document.getElementById('app')||document.body,{childList:true});q()})();
