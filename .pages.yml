@@ -315,7 +315,7 @@ content:
   - name: address
     type: text
     label: Dirección postal
-    description: Calle y número, código postal y ciudad. Una línea por renglón. Sin esto el Impressum no está completo.
+    description: "Puede ser una dirección c/o (ej. c/o Nombre, calle y número, código postal y ciudad), no tiene que ser tu casa. Una línea por renglón."
   - name: email
     type: string
     label: Email
