@@ -730,10 +730,8 @@ body:has(.plane) header::before,body:has(.plane) header::after{display:none!impo
 @media(min-width:701px){#project-dialog:not(.is-announcement) .project-strip{overflow-x:auto!important;overflow-y:hidden!important;flex-wrap:nowrap!important;justify-content:flex-start!important;scrollbar-width:none;overscroll-behavior-x:contain;max-width:calc(100vw - 560px)!important}
 #project-dialog:not(.is-announcement) .project-strip::-webkit-scrollbar{display:none}
 #project-dialog:not(.is-announcement) .project-strip .media-thumb{flex:none}}
-/* very wide pictures: at most 4:3 on screen in the project views (cropped at the sides); the full picture stays in the big gallery view */
-#project-dialog .project-media img.wide,#project-dialog .project-stage img.wide{aspect-ratio:4/3;object-fit:cover!important;object-position:50% 50%!important}
-@media(min-width:701px){#project-dialog .stage-photo img.wide{width:auto!important;height:100%!important;max-width:100%!important;margin-left:auto!important;margin-right:0!important}}
-@media(max-width:700px){#project-dialog .stage-photo img.wide,#project-dialog .project-stage img.wide{width:100%!important;height:auto!important;max-height:none!important}}
+/* desktop home only: very wide pictures at most 4:3 (cropped at the sides). Inside projects and on phones pictures are always whole */
+@media(min-width:701px){#app .home-images .wall-photo img.wide{aspect-ratio:4/3;height:auto;object-fit:cover!important}}
 /* ¿?: drawings with a link open it; the title (or the project name) shows in blue under the drawing */
 .pin-link{display:block;color:inherit;text-decoration:none}
 /* phones: inside a project, name, menu and X float over the content with no white band behind them */

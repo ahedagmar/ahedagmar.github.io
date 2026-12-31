@@ -360,8 +360,8 @@ L.addEventListener('keydown',()=>setTimeout(upd,0))})();
 // desktop: when a project has many photos, the row of small photos slides (mouse wheel or trackpad over it, or the arrows)
 document.addEventListener('wheel',e=>{const st=e.target.closest&&e.target.closest('#project-dialog .project-strip');if(!st||innerWidth<=700||st.scrollWidth<=st.clientWidth+1)return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;e.preventDefault();e.stopPropagation();st.scrollBy({left:(e.deltaMode===1?d*16:d)*3,behavior:'auto'})},{passive:false,capture:true});
 
-// very wide pictures are shown at most 4:3 (cropped at the sides) in the project views; the full picture stays in the gallery view
-document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.closest('#project-dialog .project-media,#project-dialog .project-stage'))return;im.classList.remove('tall');im.classList.toggle('wide',im.naturalWidth/im.naturalHeight>4/3+.01&&!im.closest('.media-thumb'))},true);
+// desktop home: very wide pictures are shown at most 4:3 (cropped at the sides); inside projects and on phones nothing is cropped
+document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.closest('#app .home-images'))return;im.classList.toggle('wide',im.naturalWidth/im.naturalHeight>4/3+.01)},true);
 // phones, works: mark the project in the middle of the screen (blue title), like the hover on a computer
 (function(){if(matchMedia('(hover:hover)').matches)return;let raf=0;const mark=()=>{raf=0;const g=[...document.querySelectorAll('#app .grid-project')];if(!g.length)return;const mid=innerHeight/2;let best=null,bd=1e9;for(const a of g){const r=a.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=a}}g.forEach(a=>a.classList.toggle('is-current',a===best))};const q=()=>{if(!raf)raf=requestAnimationFrame(mark)};addEventListener('scroll',q,{passive:true,capture:true});addEventListener('hashchange',()=>setTimeout(mark,300));new MutationObserver(q).observe(document.getElementById('app')||document.body,{childList:true});q()})();
 
