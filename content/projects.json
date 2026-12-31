@@ -223,13 +223,17 @@
     "estado": "............"
   },
   {
-    "marca": "..........",
+    "marca": "> (S)",
     "published": false,
     "selected": false,
     "title": "El emerger de los vestigios ",
     "year": "2022",
+    "month": "diciembre",
+    "location": "Valdivia, Chile",
     "category": "Architecture ",
+    "description": "In the late 19th and early 20th centuries, Valdivia was a major industrial center in Latin America, and life moved along its rivers. Economic crises, the rise of the automobile, the opening of the Panama Canal and the 1960 earthquake, the strongest ever recorded, reduced the water to mere scenery.\n\nMy graduation project seeks to restore the river's importance through the city's new focus: culture. A new public river transport system makes it possible for the building to stand detached from the land, reached by water.\n\nThe project grew out of observing the landscape, supported by watercolors, sculptures and drawings of the site. The cultural center takes its form from the weathered wooden pillars of the old docks, the only parts still standing, which the water has carved into concave, sculptural shapes.\n\nA Bubble Deck slab system allows large spans with few supports, keeping the space open and adaptable. Workshops, exhibition areas and stages strengthen the emerging cultural hub around the former railway station.",
     "cover": "/images/2022_ElEmergerDeLosVestigios/Emergervestigios_01.jpg",
+    "exhibition_name": "Universidad Austral de Chile",
     "estado": "............"
   },
   {
