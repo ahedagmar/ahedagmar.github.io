@@ -28,5 +28,23 @@
       }
     ],
     "size": "medium"
+  },
+  {
+    "published": true,
+    "link": "el emerger de los vestigios",
+    "date": "2026-12-31",
+    "show_date": false,
+    "gallery": [
+      {
+        "image": "/images/Objetivos 1.jpg"
+      },
+      {
+        "image": "/images/PinturaTroncos.jpg"
+      },
+      {
+        "image": "/images/Muelle.jpg"
+      }
+    ],
+    "size": "medium"
   }
 ]
