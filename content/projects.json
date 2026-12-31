@@ -59,6 +59,19 @@
     "estado": "............"
   },
   {
+    "marca": ">",
+    "published": false,
+    "selected": false,
+    "title": "Del amor y del blues/Cover Art ",
+    "year": "2025",
+    "month": "julio",
+    "location": "Valdivia, Chile",
+    "category": "Commissions",
+    "description": "Paintings created for the album cover of the Chilean blues band Caña Blues.",
+    "cover": "/images/CanaBlues_2025_1.jpg",
+    "dimensions": "30x30"
+  },
+  {
     "marca": "> (S)",
     "published": true,
     "selected": true,
@@ -255,13 +268,6 @@
     "published": false,
     "selected": false,
     "title": "Vondannen/Cover Art"
-  },
-  {
-    "marca": "..........",
-    "published": false,
-    "selected": false,
-    "title": "Del amor y del blues/Cover Art ",
-    "year": "2025"
   },
   {
     "marca": "..........",
