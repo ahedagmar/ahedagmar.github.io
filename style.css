@@ -756,3 +756,10 @@ body.modal-open .legal-links{display:none}
 @media(max-width:700px){.legal-links{right:12px;bottom:8px}.legal-page{padding:24px 12px 70px;font-size:14.5px}}
 .legal-missing{color:#e0301e}
 .legal-page,.legal-page *{text-transform:none}
+
+/* ¿?: silverfish and the white trails it eats */
+.plane-eaten{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:2;pointer-events:none}
+.plane-eaten polyline{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.plane-bug{position:absolute;left:0;top:0;z-index:3;pointer-events:none;line-height:0;margin:-1.75px 0 0 -5px}
+.plane-bug svg{display:block;overflow:visible}
+@media(max-width:700px){.plane-eaten polyline{stroke-width:2}.plane-bug{margin:-1.4px 0 0 -4px}}

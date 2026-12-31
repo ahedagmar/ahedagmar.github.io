@@ -180,7 +180,7 @@ function startPlane(box){
  // the clips are part of the surface, held to the notes, so they move and zoom with the photos
  // phones: a quiet sign that the surface moves with the fingers, gone at the first touch that moves it
  if(!box.querySelector('.plane-hint')){const h=document.createElement('div');h.className='plane-hint';h.setAttribute('aria-hidden','true');h.innerHTML='<svg viewBox="0 0 120 30" width="120" height="30"><circle class="hint-f1" cx="51.5" cy="15" r="8.5" fill="#4930FF"/><circle class="hint-f2" cx="68.5" cy="15" r="8.5" fill="#4930FF"/></svg>';box.append(h);h.addEventListener('animationend',e=>{if(e.target.classList.contains('hint-f1'))h.classList.add('gone')});h.addEventListener('transitionend',()=>h.remove());box.addEventListener('wheel',()=>h.classList.add('gone'),{passive:true,once:true})}
- const clips=planeClips.map(c=>{const e=document.createElement('img');e.src='images/sitio/clip.svg';e.alt='';e.className='plane-clip';e.style.transform=`translate(-50%,-50%) rotate(${c.turn}deg)`;world.append(e);return e});
+ silverfish(box,world,pins);const clips=planeClips.map(c=>{const e=document.createElement('img');e.src='images/sitio/clip.svg';e.alt='';e.className='plane-clip';e.style.transform=`translate(-50%,-50%) rotate(${c.turn}deg)`;world.append(e);return e});
  const holdNotes=()=>{
   const pictured=pins.filter(p=>p.querySelector('figure')),from=pictured.length>2?pictured:[...pictured,...pins.filter(p=>!pictured.includes(p))];
   clips.forEach((e,i)=>{if(!from.length)return;
@@ -385,3 +385,33 @@ function legalPage(which){const L=legalData||{};const br=v=>esc(String(v||'').tr
  if(which==='impressum')return `<section class="legal-page"><h1>Impressum</h1><p>Angaben gemäß § 5 DDG</p><p>${br(L.name)}<br>${L.address?br(L.address):'<span class="legal-missing">[Straße Nr., PLZ Ort]</span>'}</p><h2>Kontakt</h2><p>${L.email?`E-Mail: <a href="mailto:${esc(L.email)}">${esc(L.email)}</a>`:''}${L.phone?`<br>Telefon: ${esc(L.phone)}`:''}</p>${L.ust_id?`<h2>Umsatzsteuer-ID</h2><p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a UStG: ${esc(L.ust_id)}</p>`:''}<h2>Verantwortlich für den Inhalt</h2><p>${L.responsible?br(L.responsible):br(L.name)+(L.address?'<br>'+br(L.address):'')}</p></section>`;
  return `<section class="legal-page"><h1>Datenschutzerklärung</h1>${legalText(L.datenschutz)}</section>`}
 (function legalLinks(){const f=document.createElement('nav');f.className='legal-links';f.setAttribute('aria-label','Rechtliches');f.innerHTML='<a href="#impressum">impressum</a> <a href="#datenschutz">datenschutz</a>';document.body.append(f)})();
+
+// ¿?: a tiny silverfish (clip scale) wanders over the drawings and eats winding white trails into them.
+// Only a drawing on top of the page: the photo files are never touched. New trails on every visit.
+function silverfish(box,world,pins){
+ const NS='http://www.w3.org/2000/svg',small=innerWidth<700,L=small?8:10;
+ const trail=document.createElementNS(NS,'svg');trail.setAttribute('class','plane-eaten');trail.setAttribute('aria-hidden','true');
+ const bug=document.createElement('div');bug.className='plane-bug';bug.setAttribute('aria-hidden','true');
+ bug.innerHTML='<svg viewBox="0 0 40 14" width="'+L+'" height="'+(L*.35)+'"><path d="M38.5 5.4C40 3.2 40.2 1.4 39.8 .2M38.5 8.6C40 10.8 40.2 12.6 39.8 13.8M8 6.2C5 5.6 2.5 4 .3 1.6M8 7C5 7 2.5 7 0 7M8 7.8C5 8.4 2.5 10 .3 12.4" fill="none" stroke="#8a9097" stroke-width=".7" stroke-linecap="round"/><path d="M38 7C37.6 4.6 35.6 3.6 32.5 3.6 25 3.6 15 4.7 8 6.3V7.7C15 9.3 25 10.4 32.5 10.4 35.6 10.4 37.6 9.4 38 7Z" fill="#9aa1a8"/><path d="M30 4V10M26 4.2V9.8M22 4.6V9.4M18 5V9M14 5.5V8.5" stroke="#c9ced3" stroke-width=".6"/><path d="M27 5.2 24 3.6M27 8.8 24 10.4M22 5.4 19.5 3.9M22 8.6 19.5 10.1M33 5 31 3.2M33 9 31 10.8" stroke="#8a9097" stroke-width=".5" stroke-linecap="round"/></svg>';
+ world.append(trail,bug);
+ const area=p=>{const f=p.querySelector('.pin-photo img,figure img')||p.querySelector('figure')||p;let x=p.offsetLeft,y=p.offsetTop,e=f;while(e&&e!==p){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return {x,y,w:f.offsetWidth||p.offsetWidth,h:f.offsetHeight||p.offsetHeight}};
+ const pictured=()=>pins.filter(p=>p.querySelector('figure img'));
+ let pin=null,r=null,x=0,y=0,a=Math.random()*6.28,line=null,pts=[],total=0,stay=0,walk=true,left=1.2,loop=0,loopDir=1,phase=Math.random()*9,t0=0,last=0,trip=null;
+ const newLine=()=>{line=document.createElementNS(NS,'polyline');line.setAttribute('points','');trail.append(line);pts=[]};
+ const put=()=>{pts.push(x.toFixed(1)+','+y.toFixed(1));line.setAttribute('points',pts.join(' '));if(pts.length>240){const k=pts[pts.length-1];newLine();pts.push(k)}};
+ const choose=first=>{const ps=pictured();if(!ps.length)return false;const next=first?ps[0]:ps.filter(p=>p!==pin).sort((p,q)=>{const d=o=>{const b=area(o);return Math.hypot(b.x+b.w/2-x,b.y+b.h/2-y)};return d(p)-d(q)})[Math.floor(Math.random()*Math.min(3,ps.length-1))]||ps[0];pin=next;r=area(pin);stay=25+Math.random()*35;return true};
+ const start=()=>{if(!choose(true))return false;/* starts where you are looking: the middle of the screen */const m=(world.style.transform.match(/scale\(([\d.]+)\)/)||[])[1],zz=+m||1,wr=world.getBoundingClientRect(),br=box.getBoundingClientRect(),mx=(br.left+br.width/2-wr.left)/zz,my=(br.top+br.height/2-wr.top)/zz,hit=pictured().find(p=>{const q=area(p);return mx>q.x&&mx<q.x+q.w&&my>q.y&&my<q.y+q.h});if(hit){pin=hit;r=area(pin);x=mx+(Math.random()-.5)*40/zz;y=my+(Math.random()-.5)*40/zz}else{x=r.x+r.w*(.25+Math.random()*.5);y=r.y+r.h*(.25+Math.random()*.5)}newLine();put();return true};
+ const step=t=>{if(!box.isConnected)return;requestAnimationFrame(step);if(!box.classList.contains('ready'))return;if(!pin){if(!start())return;last=t}
+  const dt=Math.min(.05,(t-last)/1000);last=t;t0+=dt;left-=dt;stay-=dt;
+  if(left<=0){walk=!walk;left=walk?.8+Math.random()*2.6:.25+Math.random()*1.3;if(walk&&Math.random()<.5){loop=.8+Math.random()*1.6;loopDir=Math.random()<.5?-1:1}}
+  if(stay<=0&&!trip){r=area(pin);choose(false);trip=true}
+  if(!walk)return;
+  r=area(pin);const sp=(small?14:17)*(loop>0?.8:1);
+  if(trip){const tx=r.x+r.w/2,ty=r.y+r.h/2,want=Math.atan2(ty-y,tx-x);let d=want-a;d=Math.atan2(Math.sin(d),Math.cos(d));a+=d*Math.min(1,dt*3)+Math.sin(t0*9)*dt*1.5;if(x>r.x+8&&x<r.x+r.w-8&&y>r.y+8&&y<r.y+r.h-8)trip=null}
+  else{loop-=dt;a+=loop>0?loopDir*3.2*dt:(Math.sin(t0*1.7+phase)*2+Math.sin(t0*4.1)*1.6+(Math.random()-.5)*5)*dt;
+   const m=7,out=x<r.x+m||x>r.x+r.w-m||y<r.y+m||y>r.y+r.h-m;if(out){const want=Math.atan2(r.y+r.h/2-y,r.x+r.w/2-x);let d=want-a;d=Math.atan2(Math.sin(d),Math.cos(d));a+=d*Math.min(1,dt*5);loop=0}}
+  const nx=x+Math.cos(a)*sp*dt,ny=y+Math.sin(a)*sp*dt,onPhoto=!trip||(nx>r.x&&nx<r.x+r.w&&ny>r.y&&ny<r.y+r.h);
+  x=nx;y=ny;total+=sp*dt;
+  if(onPhoto){if(Math.hypot(x-+pts[pts.length-1].split(',')[0],y-+pts[pts.length-1].split(',')[1])>.9)put()}else if(pts.length>1){newLine();put()}else{pts=[];put()}
+  bug.style.transform=`translate(${x}px,${y}px) rotate(${a}rad)`};
+ requestAnimationFrame(step)}
