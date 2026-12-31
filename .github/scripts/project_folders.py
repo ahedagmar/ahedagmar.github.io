@@ -17,33 +17,20 @@ def used_folders(p):
     out = set()
     for x in paths:
         m = re.match(r'^/?images/([^/]+)/', str(x or ''))
-        # a folder only counts if it still exists (git drops a folder when its last photo is deleted)
-        if m and os.path.isdir(os.path.join(images, m.group(1))):
+        if m:
             out.add(m.group(1))
     return out
-
-def keep(folder):
-    """A .gitkeep makes the folder survive when all its photos are deleted."""
-    f = os.path.join(images, folder, '.gitkeep')
-    if not os.path.exists(f):
-        open(f, 'w').close()
 
 made = []
 for p in projects if isinstance(projects, list) else []:
     if not str(p.get('title') or '').strip():
         continue
-    own = used_folders(p) - {'sin-usar', 'sitio', 'noticias', 'notebook'}
-    if own:
-        for f in own:
-            keep(f)
+    if used_folders(p) - {'sin-usar', 'sitio', 'noticias', 'notebook'}:
         continue  # already has its own folder
     name = folder_name(p)
-    if not name:
-        continue
-    if os.path.isdir(os.path.join(images, name)):
-        keep(name)
+    if not name or os.path.isdir(os.path.join(images, name)):
         continue
     os.makedirs(os.path.join(images, name))
-    keep(name)
+    open(os.path.join(images, name, '.gitkeep'), 'w').close()
     made.append(name)
 print('created:', ', '.join(made) or 'nothing')
