@@ -1,4 +1,4 @@
-name: Project folders and auto gallery
+name: Auto gallery
 # This robot never writes content/projects.json or content/notebook.json (the files edited
 # in Pages CMS), so saving in Pages never shows the "changes must be checked" dialog.
 on:
@@ -12,7 +12,7 @@ concurrency:
   group: project-content
   cancel-in-progress: false
 jobs:
-  folders:
+  gallery:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,14 +27,13 @@ jobs:
             : > /tmp/added.txt
           fi
           cat /tmp/added.txt
-      - run: python3 .github/scripts/project_folders.py
       - run: xargs -a /tmp/added.txt -d '\n' python3 .github/scripts/project_gallery.py
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add images content/auto-gallery.json
+          git add content/auto-gallery.json
           git diff --cached --quiet && exit 0
-          git commit -m "Update project folders and auto gallery"
+          git commit -m "Update auto gallery"
           for i in 1 2 3; do git push && exit 0; git pull --rebase origin main || exit 1; done
           exit 1

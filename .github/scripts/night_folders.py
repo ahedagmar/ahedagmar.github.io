@@ -1,0 +1,79 @@
+"""Night robot: put loose project photos into images/<year>_<Title>/.
+
+A cover or gallery photo uploaded from the project form in Pages CMS lands loose in images/.
+This moves it into the project's folder (created if needed) and updates its path in
+content/projects.json. It runs at night so it never clashes with Dagi saving in Pages.
+It never deletes photos, and skips a photo that another project or page also uses.
+"""
+import glob, json, os, re, sys
+from urllib.parse import unquote
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from project_folders_name import folder_name
+
+ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+IMAGES = os.path.join(ROOT, 'images')
+P = os.path.join(ROOT, 'content', 'projects.json')
+SHARED = {'sin-usar', 'sitio', 'noticias', 'notebook'}
+KEYS = ('cover', 'hover_cover', 'home_cover')
+
+text = open(P, encoding='utf-8').read()
+projects = [p for p in json.loads(text) if isinstance(p, dict)]
+others = ''
+for f in glob.glob(os.path.join(ROOT, 'content', '*.json')) + glob.glob(os.path.join(ROOT, '*.*')):
+    if f != P and f.endswith(('.json', '.html', '.js', '.css')):
+        others += open(f, encoding='utf-8').read()
+
+def photos(p):
+    gallery = p.get('gallery') if isinstance(p.get('gallery'), list) else []
+    found = [p.get(k) for k in KEYS] + [g.get('image') for g in gallery if isinstance(g, dict)]
+    return list(dict.fromkeys(str(x) for x in found if x))
+
+def folder_of(x):
+    m = re.match(r'^/?images/([^/]+)/', x)
+    return m.group(1) if m else None
+
+moved = []
+for p in projects:
+    if not str(p.get('title') or '').strip():
+        continue
+    mine = photos(p)
+    own = [f for f in map(folder_of, mine) if f and f not in SHARED and os.path.isdir(os.path.join(IMAGES, f))]
+    folder = own[0] if own else folder_name(p)
+    if not folder:
+        continue
+    for old in mine:
+        m = re.match(r'^(/?images/)([^/]+)$', old)
+        if not m:
+            continue
+        name = m.group(2) if os.path.isfile(os.path.join(IMAGES, m.group(2))) else unquote(m.group(2))
+        src = os.path.join(IMAGES, name)
+        if not os.path.isfile(src):
+            continue
+        if m.group(2) in others or name in others or any(old in photos(q) for q in projects if q is not p):
+            print('shared, left in place:', old)
+            continue
+        base, ext = os.path.splitext(name)
+        new, n = name, 2
+        while os.path.exists(os.path.join(IMAGES, folder, new)):
+            new, n = f'{base}-{n}{ext}', n + 1
+        # keep the path written the way Pages wrote it (plain or %-encoded)
+        written = m.group(2) if new == name else new
+        a = json.dumps(old, ensure_ascii=False)
+        if a not in text:
+            print('path not found as written, left in place:', old)
+            continue
+        text = text.replace(a, json.dumps(f'{m.group(1)}{folder}/{written}', ensure_ascii=False))
+        os.makedirs(os.path.join(IMAGES, folder), exist_ok=True)
+        os.rename(src, os.path.join(IMAGES, folder, new))
+        moved.append(f'{name} -> {folder}/{new}')
+
+if moved:
+    json.loads(text)
+    open(P, 'w', encoding='utf-8').write(text)
+
+# A folder that has photos doesn't need .gitkeep; without it, the folder disappears with its last photo.
+for k in glob.glob(os.path.join(IMAGES, '*', '.gitkeep')):
+    d = os.path.dirname(k)
+    if os.path.basename(d) not in SHARED and len(os.listdir(d)) > 1:
+        os.remove(k)
+print('moved:', '; '.join(moved) or 'nothing')
