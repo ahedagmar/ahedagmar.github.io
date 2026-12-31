@@ -194,18 +194,11 @@ function startPlane(box){
   box.style.top='0px';
   const small=innerWidth<=700,scale=small?.6:1,gap=small?3:4,placed=[];
   const named={'extra-small':170,small:230,medium:320,large:460,'extra-large':600},cycle=[460,270,360,230,500,250,320,290];
-  // like a brick wall: rows, every other row shifted by half a picture; newest first; always the same layout
-  const sz=pins.map((p,i)=>{
-   const pic=p.querySelector('.pin-photo img'),media=p.querySelector('figure,.youtube');
-   let w=(named[p.dataset.size]||cycle[i%cycle.length])*scale;
-   if(pic&&pic.naturalHeight>pic.naturalWidth)w*=.72;
-   p.style.width=media?Math.round(w)+'px':'max-content';
-   return {w:p.offsetWidth,h:p.offsetHeight}});
-  const n=pins.length,cols=Math.max(1,Math.round(Math.sqrt(n*.8))),avg=sz.reduce((s,o)=>s+o.w,0)/Math.max(1,n);
-  let y=0;
-  for(let r0=0;r0<n;r0+=cols){const row=sz.slice(r0,r0+cols),rowH=Math.max(...row.map(o=>o.h));let x=((r0/cols)%2)*avg/2;
-   row.forEach((o,k)=>{const i=r0+k,g=i%3===1?0:gap;placed.push({x,y:y+(rowH-o.h)/2,w:o.w,h:o.h});x+=o.w+g});
-   y+=rowH+((r0/cols)%3===1?0:gap)}
+  // like a masonry wall: columns of the same width, each new drawing goes under the shortest column, so it grows unevenly; newest first
+  const colW=Math.round(320*scale),wg=small?8:12;
+  const sz=pins.map(p=>{p.style.width=p.querySelector('figure,.youtube')?colW+'px':'max-content';return {w:p.offsetWidth,h:p.offsetHeight}});
+  const n=pins.length,cols=Math.max(2,Math.round(Math.sqrt(n*1.2))),hs=Array(cols).fill(0);
+  sz.forEach((o,i)=>{let c=0;for(let k=1;k<cols;k++)if(hs[k]<hs[c]-1)c=k;placed.push({x:c*(colW+wg),y:hs[c],w:o.w,h:o.h});hs[c]+=o.h+wg});
   const x0=Math.min(...placed.map(b=>b.x)),y0=Math.min(...placed.map(b=>b.y));
   tw=Math.max(...placed.map(b=>b.x+b.w))-x0;th=Math.max(...placed.map(b=>b.y+b.h))-y0;
   // zooming all the way out always shows every note
@@ -287,7 +280,7 @@ app.addEventListener('pointerover',e=>{
  if(e.pointerType!=='mouse')return;const a=e.target.closest('.wall-card,.grid-project');if(!a||a.contains(e.relatedTarget))return;
  const p=projects().find(p=>slug(p)===a.dataset.project),frame=a.querySelector('.wall-photo,.square-cover');
  if(!p||!frame)return;const paths=gallery(p).filter(g=>g.image&&!g.video&&!youtubeId(g.youtube_url)).map(g=>g.image);
- const cover=p.cover||p.home_cover;const normalized=v=>{try{return new URL(v,location.href).href}catch{return v}};const path=paths.find(v=>normalized(v)!==normalized(cover));if(!path)return;const im=new Image();im.className='random-hover';im.alt='';im.onload=()=>{if(a.matches(':hover')&&a.isConnected&&!frame.querySelector('.random-hover')){if(frame.matches('.wall:not(.home-grid) .wall-photo')&&frame.offsetWidth>frame.offsetHeight&&im.naturalHeight>im.naturalWidth){const W=frame.offsetWidth,H=W*Math.min(4/3,im.naturalHeight/im.naturalWidth);if(im.naturalHeight/im.naturalWidth>4/3+.01)im.classList.add('tall');frame.style.height=H+'px';frame.classList.add('swap');const r=frame.getBoundingClientRect(),over=r.top+H-(innerHeight-12);if(over>0)frame.style.transform=`translateY(${-Math.min(over,Math.max(0,r.top-12))}px)`}frame.append(im)}};im.src=path;
+ const cover=p.cover||p.home_cover;const normalized=v=>{try{return new URL(v,location.href).href}catch{return v}};const path=paths.find(v=>normalized(v)!==normalized(cover));if(!path)return;const im=new Image();im.className='random-hover';im.alt='';im.onload=()=>{if(a.matches(':hover')&&a.isConnected&&!frame.querySelector('.random-hover')){if(frame.matches('.wall:not(.home-grid) .wall-photo')&&frame.offsetWidth>frame.offsetHeight&&im.naturalHeight>im.naturalWidth){const W=frame.offsetWidth,H=W*im.naturalHeight/im.naturalWidth;frame.style.height=H+'px';frame.classList.add('swap');const r=frame.getBoundingClientRect(),over=r.top+H-(innerHeight-12);if(over>0)frame.style.transform=`translateY(${-Math.min(over,Math.max(0,r.top-12))}px)`}frame.append(im)}};im.src=path;
 });
 app.addEventListener('pointerout',e=>{const a=e.target.closest('.wall-card,.grid-project');if(a&&!a.contains(e.relatedTarget)){a.querySelector('.random-hover')?.remove();a.querySelectorAll('.swap').forEach(f=>{f.classList.remove('swap');f.style.height='';f.style.transform=''})}});
 
@@ -363,7 +356,7 @@ L.addEventListener('keydown',()=>setTimeout(upd,0))})();
 // desktop: when a project has many photos, the row of small photos slides (mouse wheel or trackpad over it, or the arrows)
 document.addEventListener('wheel',e=>{const st=e.target.closest&&e.target.closest('#project-dialog .project-strip');if(!st||innerWidth<=700||st.scrollWidth<=st.clientWidth+1)return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;e.preventDefault();e.stopPropagation();st.scrollLeft+=d},{passive:false,capture:true});
 
-// very long (tall) pictures are shown at most 3:4 (cropped in the middle) in the project views; the full picture stays in the gallery view
-document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.closest('#project-dialog .project-media,#project-dialog .project-stage'))return;im.classList.toggle('tall',im.naturalHeight/im.naturalWidth>4/3+.01)},true);
+// very wide pictures are shown at most 4:3 (cropped at the sides) in the project views; the full picture stays in the gallery view
+document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.closest('#project-dialog .project-media,#project-dialog .project-stage'))return;im.classList.remove('tall');im.classList.toggle('wide',im.naturalWidth/im.naturalHeight>4/3+.01&&!im.closest('.media-thumb'))},true);
 // phones, works: mark the project in the middle of the screen (blue title), like the hover on a computer
 (function(){if(matchMedia('(hover:hover)').matches)return;let raf=0;const mark=()=>{raf=0;const g=[...document.querySelectorAll('#app .grid-project')];if(!g.length)return;const mid=innerHeight/2;let best=null,bd=1e9;for(const a of g){const r=a.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=a}}g.forEach(a=>a.classList.toggle('is-current',a===best))};const q=()=>{if(!raf)raf=requestAnimationFrame(mark)};addEventListener('scroll',q,{passive:true,capture:true});addEventListener('hashchange',()=>setTimeout(mark,300));new MutationObserver(q).observe(document.getElementById('app')||document.body,{childList:true});q()})();
