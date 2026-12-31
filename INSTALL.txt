@@ -4,4 +4,4 @@ No CMS change needed if v27 or v28 is already installed. Do not overwrite conten
 Upload: https://github.com/ahedagmar/ahedagmar.github.io/upload/main
 CMS: https://app.pagescms.org/ahedagmar/ahedagmar.github.io/main
 Actions: https://github.com/ahedagmar/ahedagmar.github.io/actions
-Site: https://ahedagmar.github.io/
+Site: https://dagmarahe.com/ (old address https://ahedagmar.github.io/ redirects)
