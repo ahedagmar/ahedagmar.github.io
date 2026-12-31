@@ -194,11 +194,15 @@ function startPlane(box){
   box.style.top='0px';
   const small=innerWidth<=700,scale=small?.6:1,gap=small?3:4,placed=[];
   const named={'extra-small':170,small:230,medium:320,large:460,'extra-large':600},cycle=[460,270,360,230,500,250,320,290];
-  // like a masonry wall: columns of the same width, each new drawing goes under the shortest column, so it grows unevenly; newest first
-  const colW=Math.round(320*scale),wg=small?8:12;
-  const sz=pins.map(p=>{p.style.width=p.querySelector('figure,.youtube')?colW+'px':'max-content';return {w:p.offsetWidth,h:p.offsetHeight}});
-  const n=pins.length,cols=Math.max(2,Math.round(Math.sqrt(n*1.2))),hs=Array(cols).fill(0);
-  sz.forEach((o,i)=>{let c=0;for(let k=1;k<cols;k++)if(hs[k]<hs[c]-1)c=k;placed.push({x:c*(colW+wg),y:hs[c],w:o.w,h:o.h});hs[c]+=o.h+wg});
+  // an uneven wall: every drawing keeps its own size (Pages: small / medium / large) and proportion; each one drops into the lowest free spot, so the wall grows unevenly; newest first
+  const sz=pins.map((p,i)=>{
+   const pic=p.querySelector('.pin-photo img'),media=p.querySelector('figure,.youtube');
+   let w=(named[p.dataset.size]||cycle[i%cycle.length])*scale;
+   if(pic&&pic.naturalHeight>pic.naturalWidth)w*=.72;
+   p.style.width=media?Math.round(w)+'px':'max-content';
+   return {w:p.offsetWidth,h:p.offsetHeight}});
+  const wg=small?8:12,U=10,area=sz.reduce((s,o)=>s+(o.w+wg)*(o.h+wg),0),cols=Math.max(Math.ceil(Math.max(...sz.map(o=>o.w))/U)+1,Math.ceil(Math.sqrt(area)*1.15/U)),hs=Array(cols).fill(0);
+  sz.forEach(o=>{const k=Math.ceil((o.w+wg)/U);let bx=0,by=1e9;for(let x=0;x+k<=cols;x++){let m=0;for(let t=x;t<x+k;t++)m=Math.max(m,hs[t]);if(m<by-1){by=m;bx=x}}placed.push({x:bx*U,y:by,w:o.w,h:o.h});for(let t=bx;t<bx+k;t++)hs[t]=by+o.h+wg});
   const x0=Math.min(...placed.map(b=>b.x)),y0=Math.min(...placed.map(b=>b.y));
   tw=Math.max(...placed.map(b=>b.x+b.w))-x0;th=Math.max(...placed.map(b=>b.y+b.h))-y0;
   // zooming all the way out always shows every note
@@ -354,7 +358,7 @@ L.addEventListener('keydown',()=>setTimeout(upd,0))})();
 (function(){const d=document.getElementById('project-dialog');if(!d)return;setInterval(()=>{if(!d.open||innerWidth<=700||d.classList.contains('is-announcement'))return;const t=d.querySelectorAll('.project-strip .media-thumb'),pv=d.querySelector('.stage-prev'),nx=d.querySelector('.stage-next');if(!t.length||!pv||!nx)return;const rs=[...t].map(x=>x.getBoundingClientRect()),sr=t[0].parentElement.getBoundingClientRect(),a={left:Math.max(sr.left,Math.min(...rs.map(r=>r.left))),bottom:rs[0].bottom},z={right:Math.min(sr.right,Math.max(...rs.map(r=>r.right)))};pv.style.setProperty('right',(innerWidth-a.left+4)+'px','important');nx.style.setProperty('right',(innerWidth-z.right-34)+'px','important');pv.style.setProperty('bottom',(innerHeight-a.bottom)+'px','important');nx.style.setProperty('bottom',(innerHeight-a.bottom)+'px','important')},250)})();
 
 // desktop: when a project has many photos, the row of small photos slides (mouse wheel or trackpad over it, or the arrows)
-document.addEventListener('wheel',e=>{const st=e.target.closest&&e.target.closest('#project-dialog .project-strip');if(!st||innerWidth<=700||st.scrollWidth<=st.clientWidth+1)return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;e.preventDefault();e.stopPropagation();st.scrollLeft+=d},{passive:false,capture:true});
+document.addEventListener('wheel',e=>{const st=e.target.closest&&e.target.closest('#project-dialog .project-strip');if(!st||innerWidth<=700||st.scrollWidth<=st.clientWidth+1)return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;e.preventDefault();e.stopPropagation();st.scrollBy({left:(e.deltaMode===1?d*16:d)*3,behavior:'auto'})},{passive:false,capture:true});
 
 // very wide pictures are shown at most 4:3 (cropped at the sides) in the project views; the full picture stays in the gallery view
 document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.closest('#project-dialog .project-media,#project-dialog .project-stage'))return;im.classList.remove('tall');im.classList.toggle('wide',im.naturalWidth/im.naturalHeight>4/3+.01&&!im.closest('.media-thumb'))},true);

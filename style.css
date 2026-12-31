@@ -740,3 +740,7 @@ body:has(.plane) header::before,body:has(.plane) header::after{display:none!impo
 @media(max-width:700px){#project-dialog .dialog-bar,#project-dialog .dialog-head{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}}
 /* phones, works: the project in the middle of the screen gets the blue title, like hovering on a computer */
 @media(hover:none){.grid-project.is-current span{color:#4930FF!important}}
+/* phones: the photo you are looking at is marked blue in the row of small photos, like on a computer */
+@media(max-width:700px){#project-dialog .project-strip .media-thumb{position:relative}
+#project-dialog .project-strip .media-thumb[aria-pressed="true"]{filter:none!important;opacity:1!important}
+#project-dialog .project-strip .media-thumb[aria-pressed="true"]::after{content:"";position:absolute;inset:0;background:#4930FF;opacity:.4;pointer-events:none}}
