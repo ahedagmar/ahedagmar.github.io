@@ -744,8 +744,8 @@ body:has(.plane) header::before,body:has(.plane) header::after{display:none!impo
 #project-dialog .project-strip .media-thumb[aria-pressed="true"]::after{content:"";position:absolute;inset:0;background:#4930FF;opacity:.4;pointer-events:none}}
 
 /* Impressum / Datenschutz */
-.legal-links{position:fixed;right:14px;bottom:10px;z-index:30;font-size:10px;line-height:1;letter-spacing:.01em;display:flex;gap:10px}
-.legal-links a{color:#999;text-decoration:none;text-transform:lowercase}
+.legal-links{position:fixed;right:14px;bottom:10px;z-index:30;font-size:11px;line-height:1;letter-spacing:.01em;display:flex;gap:10px}
+.legal-links a{color:#777;text-decoration:none;text-transform:lowercase}
 .legal-links a:hover{color:#4930FF}
 body.modal-open .legal-links{display:none}
 .legal-page{max-width:640px;margin:0 auto;padding:40px 24px 80px;font-size:14px;line-height:1.5}
