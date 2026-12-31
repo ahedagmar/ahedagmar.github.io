@@ -5,9 +5,12 @@ media section), with the added paths as arguments. It never writes content/proje
 (the file Dagi edits in Pages CMS), so saving there never clashes with this robot.
 The site reads auto-gallery.json and, for each project, shows these photos after the gallery
 chosen in Pages (and uses the first one as cover if the project has none).
+When many photos are uploaded in a row GitHub skips some of the runs, so this also picks up
+everything added since the last time the list was saved. If a project has no photos chosen in
+Pages, its whole folder is shown.
 Photos deleted from images/ are dropped from the list on the next run.
 """
-import json, os, re, sys
+import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from project_folders_name import folder_name
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -28,7 +31,20 @@ try:
     auto = json.load(open(A, encoding='utf-8'))
 except Exception:
     auto = {}
-added = [a for a in sys.argv[1:] if a.startswith('images/') and a.lower().endswith(EXT) and exists(a)]
+
+def added_since_last_save():
+    git = lambda *a: subprocess.run(['git', '-c', 'core.quotePath=false', *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    try:
+        base = git('log', '-1', '--format=%H', '--', 'content/auto-gallery.json').strip()
+        return git('diff', '--name-only', '--no-renames', '--diff-filter=A', base, 'HEAD', '--', 'images/').splitlines() if base else []
+    except Exception:
+        return []
+
+def photos_in(folder):
+    d = os.path.join(ROOT, 'images', folder)
+    return ['images/%s/%s' % (folder, n) for n in os.listdir(d) if n.lower().endswith(EXT)] if os.path.isdir(d) else []
+
+added = [a for a in dict.fromkeys(sys.argv[1:] + added_since_last_save()) if a.startswith('images/') and a.lower().endswith(EXT) and exists(a)]
 projects = json.load(open(P, encoding='utf-8'))
 for p in projects:
     if not isinstance(p, dict) or not str(p.get('title') or '').strip():
@@ -43,7 +59,12 @@ for p in projects:
     used = {str(p.get('cover') or '').lstrip('/')} | {str(g.get('image') or '').lstrip('/') for g in gal if isinstance(g, dict)}
     e = auto.get(title, {})
     lst = [x for x in e.get('add', []) if exists(x) and x.lstrip('/') not in used]
-    lst += ['/' + a for a in added if folder_of(a) in folders and a not in used and '/' + a not in lst]
+    new = [a for a in added if folder_of(a) in folders]
+    if not any(isinstance(g, dict) and (g.get('image') or g.get('youtube_url')) for g in gal):
+        new += [a for f in folders for a in photos_in(f)]
+    for a in new:
+        if a not in used and '/' + a not in lst:
+            lst.append('/' + a)
     lst.sort(key=natural)
     out = {}
     if (not p.get('cover') or not exists(p['cover'])) and lst:
