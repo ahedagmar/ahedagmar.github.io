@@ -48,6 +48,11 @@ for p in projects:
         name = m.group(2) if os.path.isfile(os.path.join(IMAGES, m.group(2))) else unquote(m.group(2))
         src = os.path.join(IMAGES, name)
         if not os.path.isfile(src):
+            # already moved into the project's folder (e.g. by hand), only the path is old: point to it
+            a = json.dumps(old, ensure_ascii=False)
+            if os.path.isfile(os.path.join(IMAGES, folder, name)) and a in text:
+                text = text.replace(a, json.dumps(f'{m.group(1)}{folder}/{m.group(2)}', ensure_ascii=False))
+                moved.append(f'path fixed: {name} -> {folder}/{name}')
             continue
         if m.group(2) in others or name in others or any(old in photos(q) for q in projects if q is not p):
             print('shared, left in place:', old)
