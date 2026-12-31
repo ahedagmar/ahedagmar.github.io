@@ -1,24 +1,32 @@
 [
   {
     "published": true,
-    "marca": ">",
-    "date": "2026-12-28",
+    "title": "Waiting",
+    "date": "2026-12-31",
     "show_date": false,
     "gallery": [
       {
-        "image": "/images/notebook/a2.jpg"
+        "image": "/images/ProcesoVisa.jpg"
       }
-    ]
+    ],
+    "size": "large"
   },
   {
     "published": true,
-    "marca": ">",
-    "date": "2026-12-28",
+    "title": "Furka",
+    "date": "2026-12-31",
     "show_date": false,
     "gallery": [
       {
-        "image": "/images/notebook/ProcesoVisa.jpg"
+        "image": "/images/a2.jpg"
+      },
+      {
+        "image": "/images/6.jpg"
+      },
+      {
+        "image": "/images/Dibujo.jpg"
       }
-    ]
+    ],
+    "size": "medium"
   }
 ]
