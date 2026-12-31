@@ -301,6 +301,36 @@ content:
   - {name: heading, type: string, hidden: true}
   - {name: hover_cover, type: image, hidden: true}
   - {name: size, type: string, hidden: true}
+- name: legal
+  label: Impressum y privacidad
+  type: file
+  path: content/legal.json
+  format: json
+  fields:
+  - name: name
+    type: string
+    label: Nombre completo
+  - name: address
+    type: text
+    label: Dirección postal
+    description: Calle y número, código postal y ciudad. Una línea por renglón. Sin esto el Impressum no está completo.
+  - name: email
+    type: string
+    label: Email
+  - name: phone
+    type: string
+    label: Teléfono (opcional)
+  - name: ust_id
+    type: string
+    label: USt-IdNr. (solo si tienes)
+  - name: responsible
+    type: text
+    label: Inhaltlich verantwortlich (opcional)
+    description: Déjalo vacío si eres tú, con la misma dirección.
+  - name: datenschutz
+    type: text
+    label: Datenschutzerklärung
+    description: Las líneas que empiezan con "## " son títulos.
 settings:
   content:
     merge: true
