@@ -88,3 +88,40 @@ for k in glob.glob(os.path.join(IMAGES, '*', '.gitkeep')):
     if who == 'github-actions[bot]':
         os.remove(k)
 print('moved:', '; '.join(moved) or 'nothing')
+
+# Notebook (¿?) photos uploaded in Pages land loose in images/ too: they go into images/notebook/.
+N = os.path.join(ROOT, 'content', 'notebook.json')
+if os.path.isfile(N):
+    ntext = open(N, encoding='utf-8').read()
+    notes = [n for n in json.loads(ntext) if isinstance(n, dict)]
+    rest = open(P, encoding='utf-8').read()
+    for f in glob.glob(os.path.join(ROOT, 'content', '*.json')) + glob.glob(os.path.join(ROOT, '*.*')):
+        if f not in (P, N) and f.endswith(('.json', '.html', '.js', '.css')):
+            rest += open(f, encoding='utf-8').read()
+    nmoved = []
+    for old in dict.fromkeys(str(g.get('image')) for n in notes for g in (n.get('gallery') or []) if isinstance(g, dict) and g.get('image')):
+        m = re.match(r'^(/?images/)([^/]+)$', old)
+        if not m:
+            continue
+        name = m.group(2) if os.path.isfile(os.path.join(IMAGES, m.group(2))) else unquote(m.group(2))
+        src = os.path.join(IMAGES, name)
+        if not os.path.isfile(src):
+            continue
+        if json.dumps(old, ensure_ascii=False) in rest or ('/' + m.group(2)) in rest:
+            print('also used elsewhere, left in place:', old)
+            continue
+        base, ext = os.path.splitext(name)
+        new, n = name, 2
+        same = os.path.join(IMAGES, 'notebook', name)
+        twin = os.path.isfile(same) and filecmp.cmp(src, same, shallow=False)
+        while not twin and os.path.exists(os.path.join(IMAGES, 'notebook', new)):
+            new, n = f'{base}-{n}{ext}', n + 1
+        written = m.group(2) if new == name else new
+        ntext = ntext.replace(json.dumps(old, ensure_ascii=False), json.dumps(f'{m.group(1)}notebook/{written}', ensure_ascii=False))
+        os.makedirs(os.path.join(IMAGES, 'notebook'), exist_ok=True)
+        os.replace(src, os.path.join(IMAGES, 'notebook', new))
+        nmoved.append(f'{name} -> notebook/{new}')
+    if nmoved:
+        json.loads(ntext)
+        open(N, 'w', encoding='utf-8').write(ntext)
+    print('notebook moved:', '; '.join(nmoved) or 'nothing')

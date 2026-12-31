@@ -1,5 +1,5 @@
 name: Night photo folders
-# About 03:00 in Germany (04:00 in summer): loose project photos go into images/<year>_<Title>/.
+# About 03:00 in Germany (04:00 in summer): loose project photos go into images/<year>_<Title>/, notebook photos into images/notebook/.
 # Skipped if content was saved in Pages in the last hour, so it never clashes with editing.
 on:
   schedule:
@@ -25,8 +25,8 @@ jobs:
           python3 .github/scripts/night_folders.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A images content/projects.json
+          git add -A images content/projects.json content/notebook.json
           git diff --cached --quiet && exit 0
-          git commit -m "Night: project photos into their folders"
+          git commit -m "Night: project and notebook photos into their folders"
           # if someone saved meanwhile, stop: tomorrow night tries again
           git push

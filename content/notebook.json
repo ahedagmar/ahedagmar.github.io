@@ -6,7 +6,7 @@
     "show_date": false,
     "gallery": [
       {
-        "image": "/images/ProcesoVisa.jpg"
+        "image": "/images/notebook/ProcesoVisa.jpg"
       }
     ],
     "size": "large"
@@ -18,13 +18,13 @@
     "show_date": false,
     "gallery": [
       {
-        "image": "/images/a2.jpg"
+        "image": "/images/notebook/a2.jpg"
       },
       {
-        "image": "/images/6.jpg"
+        "image": "/images/notebook/6.jpg"
       },
       {
-        "image": "/images/Dibujo.jpg"
+        "image": "/images/notebook/Dibujo.jpg"
       }
     ],
     "size": "medium"
@@ -37,13 +37,13 @@
     "show_date": false,
     "gallery": [
       {
-        "image": "/images/Objetivos 1.jpg"
+        "image": "/images/notebook/Objetivos 1.jpg"
       },
       {
-        "image": "/images/PinturaTroncos.jpg"
+        "image": "/images/notebook/PinturaTroncos.jpg"
       },
       {
-        "image": "/images/Muelle.jpg"
+        "image": "/images/notebook/Muelle.jpg"
       }
     ],
     "size": "medium"
