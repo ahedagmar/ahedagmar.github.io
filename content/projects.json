@@ -47,15 +47,15 @@
     "marca": "..........",
     "published": false,
     "selected": false,
-    "title": "Moyland",
+    "title": "Das ist ja überhaupt alles sehr beweglich: Exhibition architecture",
     "year": "2025",
+    "month": "abril",
+    "location": "Museum Schloss Moyland",
     "category": "Architecture ",
+    "collaborators": "Luisa Mowitz, Frieda Hünsch",
+    "description": "In the summer semester of 2025, two fellow students and I had the opportunity to develop the exhibition architecture for „Das ist ja überhaupt alles sehr beweglich.“ Joseph Beuys & Fluxus at Museum Schloss Moyland, curated by Dr. Susanne Rennert.\n\nThe exhibition concept drew on musical symbols, which were used as a spatial guidance system. The resulting display architecture gives the historic rooms a new rhythm and visually breaks up the existing museum architecture.\n\nThe tour begins with a “crescendo” of photographs by Manfred Leve documenting the Festum Fluxorum Fluxus at the Kunstakademie Düsseldorf. Further sections place spatial accents on Nam June Paik’s Exposition of Music and Joseph Beuys’s “Fluxus” stable exhibition (Stallausstellung). Another focus is the action Coyote by Beuys and Paik, which opens up a deeper engagement with their work.",
     "cover": "/images/Moyland_1.jpg",
-    "gallery": [
-      {
-        "layout": "auto"
-      }
-    ],
+    "credits": "Curator: Susanne Rennert",
     "estado": "............"
   },
   {
