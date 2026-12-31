@@ -201,9 +201,13 @@ function startPlane(box){
    if(pic&&pic.naturalHeight>pic.naturalWidth)w*=.72;
    p.style.width=media?Math.round(w)+'px':'max-content';
    return {w:p.offsetWidth,h:p.offsetHeight}});
-  const wg=small?4:6,U=10,area=sz.reduce((s,o)=>s+(o.w+wg)*(o.h+wg),0),cols=Math.max(Math.ceil(Math.max(...sz.map(o=>o.w))/U)+1,Math.ceil(Math.sqrt(area)*1.15/U)),hs=Array(cols).fill(0);
-  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};/* fixed "random", so the wall looks the same every visit */
-  sz.forEach(o=>{const k=Math.ceil((o.w+wg)/U)+Math.floor(rnd()*2);const c=[];let lo=1e9;for(let x=0;x+k<=cols;x++){let m=0;for(let t=x;t<x+k;t++)m=Math.max(m,hs[t]);c.push([x,m]);lo=Math.min(lo,m)}const ok=c.filter(q=>q[1]<=lo+o.h*.3),[bx,m]=ok[Math.floor(rnd()*ok.length)],by=m+Math.floor(rnd()*3)*3,sx=Math.floor(rnd()*(k*U-o.w-wg+1));placed.push({x:bx*U+Math.max(0,sx),y:by,w:o.w,h:o.h});for(let t=bx;t<bx+k;t++)hs[t]=by+o.h+wg});
+  const wg=small?4:6,U=10,area=sz.reduce((s,o)=>s+(o.w+wg)*(o.h+wg),0),minC=Math.ceil(Math.max(...sz.map(o=>o.w))/U)+1;
+  const pack=cols=>{const hs=Array(cols).fill(0),out=[];let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};/* fixed "random", so the wall looks the same every visit */
+   sz.forEach(o=>{const k=Math.min(cols,Math.ceil((o.w+wg)/U)+Math.floor(rnd()*2));const c=[];let lo=1e9;for(let x=0;x+k<=cols;x++){let m=0;for(let t=x;t<x+k;t++)m=Math.max(m,hs[t]);c.push([x,m]);lo=Math.min(lo,m)}const ok=c.filter(q=>q[1]<=lo+o.h*.3),[bx,m]=ok[Math.floor(rnd()*ok.length)],by=m+Math.floor(rnd()*3)*3,sx=Math.floor(rnd()*(k*U-o.w-wg+1));out.push({x:bx*U+Math.max(0,sx),y:by,w:o.w,h:o.h});for(let t=bx;t<bx+k;t++)hs[t]=by+o.h+wg});
+   const W=Math.max(...out.map(b=>b.x+b.w))-Math.min(...out.map(b=>b.x)),H=Math.max(...out.map(b=>b.y+b.h));return {out,r:Math.abs(Math.log(W/H))}};
+  /* the whole wall as square as it gets */
+  let best=null;const c0=Math.max(minC,Math.ceil(Math.sqrt(area)*.7/U));for(let cols=c0;cols<=Math.max(minC,Math.ceil(Math.sqrt(area)*2/U));cols++){const t=pack(cols);if(!best||t.r<best.r)best=t}
+  placed.push(...best.out);
   const x0=Math.min(...placed.map(b=>b.x)),y0=Math.min(...placed.map(b=>b.y));
   tw=Math.max(...placed.map(b=>b.x+b.w))-x0;th=Math.max(...placed.map(b=>b.y+b.h))-y0;
   // zooming all the way out always shows every note
