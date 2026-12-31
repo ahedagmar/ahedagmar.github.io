@@ -179,7 +179,7 @@ function startPlane(box){
  let least=.45,tw=0,th=0,cx=0,cy=0,z=1,goal=1,ax=0,ay=0,vx=0,vy=0,touched=false,moved=false,last=0;
  // the clips are part of the surface, held to the notes, so they move and zoom with the photos
  // phones: a quiet sign that the surface moves with the fingers, gone at the first touch that moves it
- if(matchMedia('(pointer:coarse)').matches&&!box.querySelector('.plane-hint')){const h=document.createElement('div');h.className='plane-hint';h.setAttribute('aria-hidden','true');h.innerHTML='<svg viewBox="0 0 120 30" width="120" height="30"><circle class="hint-f1" cx="47" cy="15" r="8.5" fill="#4930FF"/><circle class="hint-f2" cx="73" cy="15" r="8.5" fill="#4930FF"/></svg>';box.append(h);h.addEventListener('animationend',e=>{if(e.target.classList.contains('hint-f1'))h.classList.add('gone')});h.addEventListener('transitionend',()=>h.remove())}
+ if(!box.querySelector('.plane-hint')){const h=document.createElement('div');h.className='plane-hint';h.setAttribute('aria-hidden','true');h.innerHTML='<svg viewBox="0 0 120 30" width="120" height="30"><circle class="hint-f1" cx="51.5" cy="15" r="8.5" fill="#4930FF"/><circle class="hint-f2" cx="68.5" cy="15" r="8.5" fill="#4930FF"/></svg>';box.append(h);h.addEventListener('animationend',e=>{if(e.target.classList.contains('hint-f1'))h.classList.add('gone')});h.addEventListener('transitionend',()=>h.remove());box.addEventListener('wheel',()=>h.classList.add('gone'),{passive:true,once:true})}
  const clips=planeClips.map(c=>{const e=document.createElement('img');e.src='images/sitio/clip.svg';e.alt='';e.className='plane-clip';e.style.transform=`translate(-50%,-50%) rotate(${c.turn}deg)`;world.append(e);return e});
  const holdNotes=()=>{
   const pictured=pins.filter(p=>p.querySelector('figure')),from=pictured.length>2?pictured:[...pictured,...pins.filter(p=>!pictured.includes(p))];
@@ -201,9 +201,9 @@ function startPlane(box){
    if(pic&&pic.naturalHeight>pic.naturalWidth)w*=.72;
    p.style.width=media?Math.round(w)+'px':'max-content';
    return {w:p.offsetWidth,h:p.offsetHeight}});
-  const wg=small?8:12,U=10,area=sz.reduce((s,o)=>s+(o.w+wg)*(o.h+wg),0),cols=Math.max(Math.ceil(Math.max(...sz.map(o=>o.w))/U)+1,Math.ceil(Math.sqrt(area)*1.15/U)),hs=Array(cols).fill(0);
+  const wg=small?4:6,U=10,area=sz.reduce((s,o)=>s+(o.w+wg)*(o.h+wg),0),cols=Math.max(Math.ceil(Math.max(...sz.map(o=>o.w))/U)+1,Math.ceil(Math.sqrt(area)*1.15/U)),hs=Array(cols).fill(0);
   let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};/* fixed "random", so the wall looks the same every visit */
-  sz.forEach(o=>{const k=Math.ceil((o.w+wg)/U)+Math.floor(rnd()*3);const c=[];let lo=1e9;for(let x=0;x+k<=cols;x++){let m=0;for(let t=x;t<x+k;t++)m=Math.max(m,hs[t]);c.push([x,m]);lo=Math.min(lo,m)}const ok=c.filter(q=>q[1]<=lo+o.h*.45),[bx,m]=ok[Math.floor(rnd()*ok.length)],by=m+Math.floor(rnd()*4)*U,sx=Math.floor(rnd()*(k*U-o.w-wg+1));placed.push({x:bx*U+Math.max(0,sx),y:by,w:o.w,h:o.h});for(let t=bx;t<bx+k;t++)hs[t]=by+o.h+wg});
+  sz.forEach(o=>{const k=Math.ceil((o.w+wg)/U)+Math.floor(rnd()*2);const c=[];let lo=1e9;for(let x=0;x+k<=cols;x++){let m=0;for(let t=x;t<x+k;t++)m=Math.max(m,hs[t]);c.push([x,m]);lo=Math.min(lo,m)}const ok=c.filter(q=>q[1]<=lo+o.h*.3),[bx,m]=ok[Math.floor(rnd()*ok.length)],by=m+Math.floor(rnd()*3)*3,sx=Math.floor(rnd()*(k*U-o.w-wg+1));placed.push({x:bx*U+Math.max(0,sx),y:by,w:o.w,h:o.h});for(let t=bx;t<bx+k;t++)hs[t]=by+o.h+wg});
   const x0=Math.min(...placed.map(b=>b.x)),y0=Math.min(...placed.map(b=>b.y));
   tw=Math.max(...placed.map(b=>b.x+b.w))-x0;th=Math.max(...placed.map(b=>b.y+b.h))-y0;
   // zooming all the way out always shows every note
