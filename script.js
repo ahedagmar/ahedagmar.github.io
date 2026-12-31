@@ -168,7 +168,7 @@ Promise.all(['site','projects','news','home','about','notebook','settings','anno
 // Drag to move, wheel or pinch to zoom, arrows and + / - on the keyboard.
 function notebook(){
  const ns=(data.notebook||[]).filter(n=>n.published!==false).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
- app.innerHTML=`<section class="notebook plane" tabindex="0" aria-label="Notebook"><div class="plane-world"><div class="plane-tile">${ns.map(n=>{const L=noteLink(n),pics=gallery(n).length,cap=n.title||(L&&L.name)||'';return `<article class="pin${L?' has-link':''}" data-size="${esc(n.size||'')}">${n.title&&!pics?`<h2>${esc(n.title)}</h2>`:''}${n.text?`<p>${esc(n.text)}</p>`:''}${youtube(n.youtube_url)}${gallery(n).map(g=>`<figure>${youtubeId(g.youtube_url)?youtube(g.youtube_url):g.video?video(g.video):`${L?`<a class="pin-link" href="${L.href}"${L.out?' target="_blank" rel="noopener"':''}>`:''}<div class="pin-photo">${image(g.image,n.title||'Drawing')}</div>${L?'</a>':''}`}</figure>`).join('')}${pics&&cap?`<h2 class="pin-hover-title">${esc(cap)}</h2>`:''}${n.show_date&&n.date?`<small>${esc(n.date)}</small>`:''}${projectLinks(n)}</article>`}).join('')}</div></div></section>`.replaceAll('loading="lazy"','');
+ app.innerHTML=`<section class="notebook plane" tabindex="0" aria-label="Notebook"><div class="plane-world"><div class="plane-tile">${ns.map(n=>{const L=noteLink(n),pics=gallery(n).length,cap=n.title||(L&&L.name)||'';return `<article class="pin${L?' has-link':''}" data-size="${esc(n.size||'')}">${n.title&&!pics?`<h2>${esc(n.title)}</h2>`:''}${n.text?`<p>${esc(n.text)}</p>`:''}${youtube(n.youtube_url)}${gallery(n).map(g=>`<figure>${youtubeId(g.youtube_url)?youtube(g.youtube_url):g.video?video(g.video):`${L?`<a class="pin-link" href="${L.href}" target="_blank" rel="noopener">`:''}<div class="pin-photo">${image(g.image,n.title||'Drawing')}</div>${L?'</a>':''}`}</figure>`).join('')}${pics&&cap?`<h2 class="pin-hover-title">${esc(cap)}</h2>`:''}${n.show_date&&n.date?`<small>${esc(n.date)}</small>`:''}${projectLinks(n)}</article>`}).join('')}</div></div></section>`.replaceAll('loading="lazy"','');
  if(ns.length)startPlane(app.querySelector('.plane'));
 }
 // where the notebook's three clips sit: which side of the photo, how far along it, and their turn (kept for the visit)
@@ -202,7 +202,8 @@ function startPlane(box){
    p.style.width=media?Math.round(w)+'px':'max-content';
    return {w:p.offsetWidth,h:p.offsetHeight}});
   const wg=small?8:12,U=10,area=sz.reduce((s,o)=>s+(o.w+wg)*(o.h+wg),0),cols=Math.max(Math.ceil(Math.max(...sz.map(o=>o.w))/U)+1,Math.ceil(Math.sqrt(area)*1.15/U)),hs=Array(cols).fill(0);
-  sz.forEach(o=>{const k=Math.ceil((o.w+wg)/U);let bx=0,by=1e9;for(let x=0;x+k<=cols;x++){let m=0;for(let t=x;t<x+k;t++)m=Math.max(m,hs[t]);if(m<by-1){by=m;bx=x}}placed.push({x:bx*U,y:by,w:o.w,h:o.h});for(let t=bx;t<bx+k;t++)hs[t]=by+o.h+wg});
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};/* fixed "random", so the wall looks the same every visit */
+  sz.forEach(o=>{const k=Math.ceil((o.w+wg)/U)+Math.floor(rnd()*3);const c=[];let lo=1e9;for(let x=0;x+k<=cols;x++){let m=0;for(let t=x;t<x+k;t++)m=Math.max(m,hs[t]);c.push([x,m]);lo=Math.min(lo,m)}const ok=c.filter(q=>q[1]<=lo+o.h*.45),[bx,m]=ok[Math.floor(rnd()*ok.length)],by=m+Math.floor(rnd()*4)*U,sx=Math.floor(rnd()*(k*U-o.w-wg+1));placed.push({x:bx*U+Math.max(0,sx),y:by,w:o.w,h:o.h});for(let t=bx;t<bx+k;t++)hs[t]=by+o.h+wg});
   const x0=Math.min(...placed.map(b=>b.x)),y0=Math.min(...placed.map(b=>b.y));
   tw=Math.max(...placed.map(b=>b.x+b.w))-x0;th=Math.max(...placed.map(b=>b.y+b.h))-y0;
   // zooming all the way out always shows every note
