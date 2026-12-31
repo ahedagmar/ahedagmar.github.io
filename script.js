@@ -112,7 +112,7 @@ function openProject(p){
     positionPhotoCredit(stage);
     setupZoom(stage.querySelector('.stage-photo'),()=>display(active+1));
     panel.querySelectorAll('[data-media]').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===active)));
-    const strip=panel.querySelector('.project-strip'),thumb=strip?.children[active];if(thumb&&strip){const left=thumb.offsetLeft-strip.offsetLeft;if(left<strip.scrollLeft||left+thumb.offsetWidth>strip.scrollLeft+strip.clientWidth)strip.scrollTo({left:Math.max(0,left-strip.clientWidth/2+thumb.offsetWidth/2),behavior:'smooth'});}
+    const strip=panel.querySelector('.project-strip'),thumb=strip?.children[active];if(thumb&&strip)showThumb(strip,thumb);
   }
   panel.querySelectorAll('[data-media]').forEach(b=>b.onclick=()=>display(Number(b.dataset.media)));
   panel.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>display(active+Number(b.dataset.step)));
@@ -364,3 +364,10 @@ document.addEventListener('wheel',e=>{const st=e.target.closest&&e.target.closes
 document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.closest('#project-dialog .project-media,#project-dialog .project-stage'))return;im.classList.remove('tall');im.classList.toggle('wide',im.naturalWidth/im.naturalHeight>4/3+.01&&!im.closest('.media-thumb'))},true);
 // phones, works: mark the project in the middle of the screen (blue title), like the hover on a computer
 (function(){if(matchMedia('(hover:hover)').matches)return;let raf=0;const mark=()=>{raf=0;const g=[...document.querySelectorAll('#app .grid-project')];if(!g.length)return;const mid=innerHeight/2;let best=null,bd=1e9;for(const a of g){const r=a.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=a}}g.forEach(a=>a.classList.toggle('is-current',a===best))};const q=()=>{if(!raf)raf=requestAnimationFrame(mark)};addEventListener('scroll',q,{passive:true,capture:true});addEventListener('hashchange',()=>setTimeout(mark,300));new MutationObserver(q).observe(document.getElementById('app')||document.body,{childList:true});q()})();
+
+// the small photo of the picture you are looking at always stays in view: the row slides to it when it is outside
+function showThumb(strip,thumb){const s=strip.getBoundingClientRect(),t=thumb.getBoundingClientRect();if(!s.width)return;const pad=24;if(t.left<s.left+pad||t.right>s.right-pad){const x=strip.scrollLeft+(t.left-s.left)-(s.width-t.width)/2;if(strip.scrollWidth>strip.clientWidth+1)strip.scrollTo({left:Math.max(0,x),behavior:'smooth'});else if(strip.closest('#project-dialog')&&innerWidth<=700)thumb.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}}
+// also keep it in view after the big gallery view, resizing, or a jump from anywhere else
+setInterval(()=>{const d=document.getElementById('project-dialog');if(!d||!d.open)return;const st=d.querySelector('.project-strip'),t=st&&st.querySelector('.media-thumb[aria-pressed="true"]');if(!t||st.matches(':hover'))return;showThumb(st,t)},600);
+// closing the big gallery view leaves the project on the picture you were looking at (and its small photo in view)
+(function(){const lb=document.getElementById('lightbox');if(!lb)return;lb.addEventListener('close',()=>{const li=document.getElementById('light-image');const d=document.getElementById('project-dialog');if(!li||!d||!d.open)return;const name=s=>decodeURIComponent(String(s||'').split('?')[0].split('/').pop());const want=name(li.currentSrc||li.src);const b=[...d.querySelectorAll('.project-strip .media-thumb')].find(t=>{const im=t.querySelector('img');return im&&name(im.currentSrc||im.src)===want});if(b&&b.getAttribute('aria-pressed')!=='true')b.click()})})();
