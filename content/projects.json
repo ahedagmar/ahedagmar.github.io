@@ -247,11 +247,6 @@
     "category": "Commissions",
     "description": "Painting inspired by the “Barrios bajos” neighborhood in Valdivia, Chile.\nCreated for the album cover of the Chilean blues band Caña Blues.\n\n",
     "cover": "/images/2022_BarriosBajosBluesCoverArt/CanaBlues_2022_1.jpg",
-    "gallery": [
-      {
-        "image": "/images/2022_BarriosBajosBluesCoverArt/CanaBlues_2022_2.jpg"
-      }
-    ],
     "material": "Watercolor and colored pencils",
     "dimensions": "30*60cm"
   },
@@ -265,7 +260,8 @@
     "marca": "..........",
     "published": false,
     "selected": false,
-    "title": "Del amor y del blues/Cover Art "
+    "title": "Del amor y del blues/Cover Art ",
+    "year": "2025"
   },
   {
     "marca": "..........",
