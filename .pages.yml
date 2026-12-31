@@ -13,16 +13,19 @@ content:
   list:
     collapsible:
       collapsed: true
-      summary: '{fields.title} ({fields.year})'
+      summary: '{fields.marca} {fields.title} ({fields.year})'
   fields:
-  - name: published
-    type: boolean
+  - name: marca
+    type: select
     label: Mostrar en la web
-    default: true
-  - name: selected
-    type: boolean
-    label: Seleccionado
-    default: false
+    default: '..........'
+    options:
+      values:
+      - {value: '..........', label: 'No publicado ..........'}
+      - {value: '>', label: 'Publicado >'}
+      - {value: '> (S)', label: 'Publicado y seleccionado > (S)'}
+  - {name: published, type: boolean, hidden: true}
+  - {name: selected, type: boolean, hidden: true}
   - name: title
     type: string
     label: Título
@@ -107,7 +110,6 @@ content:
     type: text
     label: Otros créditos
   - {name: status, type: string, hidden: true}
-  - {name: marca, type: string, hidden: true}
   - {name: estado, type: string, hidden: true}
   - {name: institution, type: string, hidden: true}
   - {name: links, type: object, list: true, hidden: true, fields: [{name: name, type: string}, {name: url, type: string}]}

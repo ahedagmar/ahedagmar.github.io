@@ -5,7 +5,9 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const titleSlug=t=>String(t||'project').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'project';
 const slug=p=>encodeURIComponent(p.slug||p._autoSlug||titleSlug(p.title));
 function image(path,title){return path?`<img src="${esc(path)}" alt="${esc(title)}" loading="lazy" decoding="async">`:'<div class="placeholder" role="img" aria-label="Photograph not yet uploaded"></div>'}
-function projects(){return data.projects.filter(p=>p.published!==false).map(p=>{if(p.cover_youtube&&!p.cover&&!p._ytc){const id=youtubeId(p.cover_youtube);if(id){p.cover=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;p._ytc=1}}return p})}
+// The mark chosen in Pages (.......... / > / > (S)) decides what is shown.
+function applyMark(p){const m={'..........':[false,false],'>':[true,false],'> (S)':[true,true]}[p.marca];if(m)[p.published,p.selected]=m;return p}
+function projects(){return data.projects.map(applyMark).filter(p=>p.published!==false).map(p=>{if(p.cover_youtube&&!p.cover&&!p._ytc){const id=youtubeId(p.cover_youtube);if(id){p.cover=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;p._ytc=1}}return p})}
 function preview(p,i){const box=document.querySelector('.preview');if(box)box.innerHTML=`<div class="frame">${image(p.cover,p.title)}</div><div class="preview-caption"><span>FIG. ${String(i+1).padStart(2,'0')} / ${esc(p.title)}</span><span>${esc(p.year)}</span></div>`}
 // The homepage itself is a randomized exhibition wall.
 let ordered=false, lastTrigger=null;
