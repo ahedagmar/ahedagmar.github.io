@@ -19,6 +19,8 @@
   },
   "Barrios Bajos blues/Cover Art": {
     "cover": "/images/2022_BarriosBajosBluesCoverArt/CanaBlues_2022_1.jpg",
-    "add": []
+    "add": [
+      "/images/2022_BarriosBajosBluesCoverArt/CanaBlues_2022_2.jpg"
+    ]
   }
 }
