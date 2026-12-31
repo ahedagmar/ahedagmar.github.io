@@ -1,15 +1,16 @@
 [
   {
+    "marca": "..........",
     "published": false,
     "selected": false,
     "title": "Waiting ",
     "year": "2026",
     "category": "Installation ",
     "cover": "/images/2026_Waiting/1000233711.png",
-    "marca": "..........",
     "estado": "............"
   },
   {
+    "marca": "> (S)",
     "published": true,
     "selected": true,
     "title": "Ups, alle Wände weg...",
@@ -40,10 +41,10 @@
         "image": "/images/2026_UpsAlleWaendeWeg/Upsallewandeweg_7.jpeg"
       }
     ],
-    "marca": "> (S)",
     "estado": "............"
   },
   {
+    "marca": "..........",
     "published": false,
     "selected": false,
     "title": "Moyland",
@@ -55,10 +56,10 @@
         "layout": "auto"
       }
     ],
-    "marca": "..........",
     "estado": "............"
   },
   {
+    "marca": "> (S)",
     "published": true,
     "selected": true,
     "title": "Röhrenwurm",
@@ -103,10 +104,10 @@
     "exhibition_name": "Mr. Watson, come here. I want to see you.",
     "credits": "Exhibition with the Baukunst Students: Suna Ozankan, Benita Thisbe Tauer, Jan Ribbers and Dagmar von der Ahe.\nAudio design: Kyrill Ninov",
     "status": "realized",
-    "marca": "> (S)",
     "estado": ">"
   },
   {
+    "marca": "> (S)",
     "published": true,
     "selected": true,
     "title": "Oper am Hofgarten",
@@ -161,20 +162,20 @@
     ],
     "exhibition_name": "Rundgang WiSe 2023/2024",
     "status": "academic project",
-    "marca": "> (S)",
     "estado": ">"
   },
   {
+    "marca": "..........",
     "published": false,
     "selected": false,
     "title": "Humedales ",
     "year": "2024",
     "category": "Urbanism",
     "cover": "/images/2024_Humedales/1000233718.png",
-    "marca": "..........",
     "estado": "............"
   },
   {
+    "marca": "> (S)",
     "published": true,
     "selected": true,
     "title": "Casa Pelchuquín",
@@ -219,20 +220,20 @@
       }
     ],
     "dimensions": "240 m²",
-    "marca": "> (S)",
     "estado": "............"
   },
   {
+    "marca": "..........",
     "published": false,
     "selected": false,
     "title": "El emerger de los vestigios ",
     "year": "2022",
     "category": "Architecture ",
-    "cover": "/images/2022_ElEmergerDeLosVestigios/1000233716.png",
-    "marca": "..........",
+    "cover": "/images/Emergervestigios_01.jpg",
     "estado": "............"
   },
   {
+    "marca": "..........",
     "published": false,
     "selected": false,
     "title": "Barrios Bajos blues/Cover Art",
@@ -242,37 +243,36 @@
     "category": "Commissions",
     "description": "Painting inspired by the “Barrios bajos” neighborhood in Valdivia, Chile.\nCreated for the album cover of the Chilean blues band Caña Blues.\n\n",
     "material": "Watercolor and colored pencils",
-    "dimensions": "30*60cm",
-    "marca": ".........."
+    "dimensions": "30*60cm"
   },
   {
+    "marca": "..........",
     "published": false,
     "selected": false,
-    "title": "Vondannen/Cover Art",
-    "marca": ".........."
+    "title": "Vondannen/Cover Art"
   },
   {
+    "marca": "..........",
     "published": false,
     "selected": false,
-    "title": "Del amor y del blues/Cover Art ",
-    "marca": ".........."
+    "title": "Del amor y del blues/Cover Art "
   },
   {
+    "marca": "..........",
     "published": false,
     "selected": false,
-    "title": "Cataloge/Cover Art",
-    "marca": ".........."
+    "title": "Cataloge/Cover Art"
   },
   {
+    "marca": "..........",
     "published": false,
     "selected": false,
-    "title": "Concert poster design",
-    "marca": ".........."
+    "title": "Concert poster design"
   },
   {
+    "marca": "..........",
     "published": false,
     "selected": false,
-    "title": "Positionen",
-    "marca": ".........."
+    "title": "Positionen"
   }
 ]
