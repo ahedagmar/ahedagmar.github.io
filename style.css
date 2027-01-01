@@ -768,4 +768,4 @@ body.modal-open .legal-links{display:none}
 
 /* ¿?: hover name in the bottom left corner of the screen (mouse only) */
 .plane-caption{display:none}
-@media(hover:hover){.plane .pin h2.pin-hover-title{display:none}.plane-caption{display:block;position:fixed;left:24px;bottom:10px;z-index:30;font-size:12px;line-height:1.2;color:#4930FF;pointer-events:none;opacity:0;transition:opacity .2s}.plane-caption.on{opacity:1}}
+@media(hover:hover){.plane .pin h2.pin-hover-title{display:none}.plane-caption{display:block;position:fixed;left:41px;bottom:10px;z-index:30;font-size:12px;line-height:1.2;color:#4930FF;pointer-events:none;opacity:0;transition:opacity .2s}.plane-caption.on{opacity:1}}
