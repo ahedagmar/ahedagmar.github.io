@@ -179,7 +179,7 @@ function startPlane(box){
  let least=.45,tw=0,th=0,cx=0,cy=0,z=1,goal=1,ax=0,ay=0,vx=0,vy=0,touched=false,moved=false,last=0;
  // the clips are part of the surface, held to the notes, so they move and zoom with the photos
  // phones: a quiet sign that the surface moves with the fingers, gone at the first touch that moves it
- if(!box.querySelector('.plane-hint')){const h=document.createElement('div');h.className='plane-hint';h.setAttribute('aria-hidden','true');h.innerHTML='<svg viewBox="0 0 120 30" width="120" height="30"><circle class="hint-f1" cx="51.5" cy="15" r="8.5" fill="#4930FF"/><circle class="hint-f2" cx="68.5" cy="15" r="8.5" fill="#4930FF"/></svg>';box.append(h);h.addEventListener('animationend',e=>{if(e.target.classList.contains('hint-f1'))h.classList.add('gone')});h.addEventListener('transitionend',()=>h.remove());box.addEventListener('wheel',()=>h.classList.add('gone'),{passive:true,once:true})}
+ if(!box.querySelector('.plane-hint')){const h=document.createElement('div');h.className='plane-hint';h.setAttribute('aria-hidden','true');h.innerHTML='<svg viewBox="0 0 60 60" width="64" height="64"><g class="hint-f1"><circle cx="25" cy="25" r="15" fill="none" stroke="#4930FF" stroke-width="3.2"/><path d="M36 36 52 52M19 25H31M25 19V31" stroke="#4930FF" stroke-width="3.2" stroke-linecap="round"/></g></svg>';box.append(h);h.addEventListener('animationend',e=>{if(e.target.classList.contains('hint-f1'))h.classList.add('gone')});h.addEventListener('transitionend',()=>h.remove());box.addEventListener('wheel',()=>h.classList.add('gone'),{passive:true,once:true})}
  silverfish(box,world,pins);const clips=planeClips.map(c=>{const e=document.createElement('img');e.src='images/sitio/clip.svg';e.alt='';e.className='plane-clip';e.style.transform=`translate(-50%,-50%) rotate(${c.turn}deg)`;world.append(e);return e});
  const holdNotes=()=>{
   const pictured=pins.filter(p=>p.querySelector('figure')),from=pictured.length>2?pictured:[...pictured,...pins.filter(p=>!pictured.includes(p))];
@@ -219,7 +219,7 @@ function startPlane(box){
  const draw=()=>{
   // the middle of the screen stays over the notes, so nobody gets lost in the white
   cx=Math.max(0,Math.min(tw,cx));cy=Math.max(0,Math.min(th,cy));/* fully zoomed out: everything centred */if(tw&&z<=least*1.03){const k=Math.min(1,(z-least)/(least*.03));cx=tw/2+(cx-tw/2)*k;cy=th/2+(cy-th/2)*k}
-  world.style.transform=`translate(${box.clientWidth/2-cx*z}px,${box.clientHeight/2-cy*z}px) scale(${z})`;};
+  world.style.transform=`translate(${box.clientWidth/2-cx*z}px,${box.clientHeight/2-cy*z}px) scale(${z})`;world.style.setProperty('--iz',(1/z).toFixed(4));/* the words keep one size on screen at any zoom */};
  const zoomTo=(next,x,y)=>{const r=box.getBoundingClientRect(),dx=x-r.left-r.width/2,dy=y-r.top-r.height/2;next=clampZoom(next);cx+=dx/z-dx/next;cy+=dy/z-dy/next;z=next};
  const aim=(factor,x,y)=>{touched=true;vx=vy=0;goal=clampZoom(goal*factor);ax=x;ay=y;if(calm)zoomTo(goal,x,y)};
  const middle=()=>{const r=box.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
@@ -391,12 +391,11 @@ function legalPage(which){const L=legalData||{};const br=v=>esc(String(v||'').tr
 function silverfish(box,world,pins){
  const NS='http://www.w3.org/2000/svg',small=innerWidth<700,L=small?8:10;
  const trail=document.createElementNS(NS,'svg');trail.setAttribute('class','plane-eaten');trail.setAttribute('aria-hidden','true');
- const bug=document.createElement('div');bug.className='plane-bug';bug.setAttribute('aria-hidden','true');
- bug.innerHTML='<svg viewBox="0 0 40 14" width="'+L+'" height="'+(L*.35)+'"><path d="M38.5 5.4C40 3.2 40.2 1.4 39.8 .2M38.5 8.6C40 10.8 40.2 12.6 39.8 13.8M8 6.2C5 5.6 2.5 4 .3 1.6M8 7C5 7 2.5 7 0 7M8 7.8C5 8.4 2.5 10 .3 12.4" fill="none" stroke="#3a3f44" stroke-width=".7" stroke-linecap="round"/><path d="M38 7C37.6 4.6 35.6 3.6 32.5 3.6 25 3.6 15 4.7 8 6.3V7.7C15 9.3 25 10.4 32.5 10.4 35.6 10.4 37.6 9.4 38 7Z" fill="#4b5157"/><path d="M30 4V10M26 4.2V9.8M22 4.6V9.4M18 5V9M14 5.5V8.5" stroke="#7d848b" stroke-width=".6"/><path d="M27 5.2 24 3.6M27 8.8 24 10.4M22 5.4 19.5 3.9M22 8.6 19.5 10.1M33 5 31 3.2M33 9 31 10.8" stroke="#3a3f44" stroke-width=".5" stroke-linecap="round"/></svg>';
+ const bug=document.createElementNS(NS,'svg');bug.setAttribute('class','plane-bug');bug.setAttribute('aria-hidden','true');bug.innerHTML='<path class="bug-legs"/><path class="bug-body"/>';const bodyP=bug.lastChild,legsP=bug.firstChild;
  world.append(trail,bug);
  const area=p=>{const f=p.querySelector('.pin-photo img,figure img')||p.querySelector('figure')||p;let x=p.offsetLeft,y=p.offsetTop,e=f;while(e&&e!==p){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return {x,y,w:f.offsetWidth||p.offsetWidth,h:f.offsetHeight||p.offsetHeight}};
  const pictured=()=>pins.filter(p=>p.querySelector('figure img'));
- let pin=null,r=null,x=0,y=0,a=Math.random()*6.28,line=null,pts=[],total=0,stay=0,walk=true,left=1.2,loop=0,loopDir=1,phase=Math.random()*9,t0=0,last=0,trip=null;
+ let hist=[],pin=null,r=null,x=0,y=0,a=Math.random()*6.28,line=null,pts=[],total=0,stay=0,walk=true,left=1.2,loop=0,loopDir=1,phase=Math.random()*9,t0=0,last=0,trip=null;
  let bites='',nb=0;const newLine=()=>{line=document.createElementNS(NS,'path');trail.append(line);bites='';nb=0;pts=[]};
  const bite=(bx,by,br)=>{bites+=`M${(bx-br).toFixed(2)} ${by.toFixed(2)}a${br.toFixed(2)} ${br.toFixed(2)} 0 1 0 ${(2*br).toFixed(2)} 0a${br.toFixed(2)} ${br.toFixed(2)} 0 1 0 ${(-2*br).toFixed(2)} 0`;nb++};
  const put=()=>{pts.push(x.toFixed(1)+','+y.toFixed(1));/* nibbled: bites of different sizes, a bit off the path, now and then a bigger one */const W=small?.85:1,n=1+(Math.random()<.5);for(let i=0;i<n;i++){const s=Math.random();bite(x+(Math.random()-.5)*1.6*W,y+(Math.random()-.5)*1.6*W,(s<.06?1.9+Math.random()*.9:.55+Math.random()*1.05)*W)}line.setAttribute('d',bites);if(nb>260){const k=pts[pts.length-1];newLine();pts.push(k)}};
@@ -414,5 +413,19 @@ function silverfish(box,world,pins){
   const nx=x+Math.cos(a)*sp*dt,ny=y+Math.sin(a)*sp*dt,onPhoto=!trip||(nx>r.x&&nx<r.x+r.w&&ny>r.y&&ny<r.y+r.h);
   x=nx;y=ny;total+=sp*dt;
   if(onPhoto){if(Math.hypot(x-+pts[pts.length-1].split(',')[0],y-+pts[pts.length-1].split(',')[1])>.9)put()}else if(pts.length>1){newLine();put()}else{pts=[];put()}
-  bug.style.transform=`translate(${x}px,${y}px) rotate(${a}rad)`};
+  drawBug(t)};
+ /* a soft, bending body: it follows its own path like a little snake and wiggles while it walks */
+ const HW=[.5,.92,1.05,1,.9,.76,.6,.45,.3],N=HW.length-1;
+ const drawBug=t=>{const lh=hist[hist.length-1];if(!lh||Math.hypot(x-lh[0],y-lh[1])>.12)hist.push([x,y]);
+  const sp=[[x,y]];let need=L/N,k=hist.length-1,px=x,py=y,acc=0;
+  while(sp.length<=N){if(k<=0){sp.push([px-Math.cos(a)*need,py-Math.sin(a)*need]);px=sp[sp.length-1][0];py=sp[sp.length-1][1];continue}const q=hist[k-1],d=Math.hypot(q[0]-px,q[1]-py);if(acc+d>=need){const f=(need-acc)/d;px+= (q[0]-px)*f;py+=(q[1]-py)*f;sp.push([px,py]);acc=0}else{acc+=d;px=q[0];py=q[1];k--}}
+  if(k>2)hist.splice(0,k-2);
+  const wig=walk?Math.sin(t/1000*16):0,L2=[],R2=[];
+  for(let i=0;i<=N;i++){const p=sp[i],q=sp[Math.min(N,i+1)],o=sp[Math.max(0,i-1)],dx=(o[0]-q[0])||Math.cos(a),dy=(o[1]-q[1])||Math.sin(a),dl=Math.hypot(dx,dy)||1,nx=-dy/dl,ny=dx/dl,w=HW[i]*L/10,sway=wig*Math.sin(i*.8)*.045*L*(i/N);
+   L2.push([p[0]+nx*(w+sway),p[1]+ny*(w+sway)]);R2.push([p[0]-nx*(w-sway),p[1]-ny*(w-sway)])}
+  const f=v=>v.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' L');
+  bodyP.setAttribute('d','M'+f(L2)+' L'+f(R2.reverse())+'Z');
+  const ang=(p,q)=>Math.atan2(p[1]-q[1],p[0]-q[0]),ha=ang(sp[0],sp[1]),ta=ang(sp[N],sp[N-1]),ln=(px,py,an,len,bend)=>`M${px.toFixed(2)} ${py.toFixed(2)}Q${(px+Math.cos(an)*len*.55).toFixed(2)} ${(py+Math.sin(an)*len*.55).toFixed(2)} ${(px+Math.cos(an+bend)*len).toFixed(2)} ${(py+Math.sin(an+bend)*len).toFixed(2)}`;
+  const tw=Math.sin(t/1000*7)*.25;
+  legsP.setAttribute('d',ln(x,y,ha+.42,L*.42,.35+tw)+ln(x,y,ha-.42,L*.42,-.35-tw)+ln(sp[N][0],sp[N][1],ta+.55,L*.34,.2)+ln(sp[N][0],sp[N][1],ta,L*.38,tw*.5)+ln(sp[N][0],sp[N][1],ta-.55,L*.34,-.2))};
  requestAnimationFrame(step)}

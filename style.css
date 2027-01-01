@@ -716,9 +716,9 @@ body:has(.plane) header::before,body:has(.plane) header::after{display:none!impo
 /* phones: smaller margins (same 12px side margin as the home page), less space above */
 @media(max-width:700px){#project-dialog{padding-left:0!important;padding-right:0!important}#project-content{padding-left:12px!important;padding-right:12px!important}#project-dialog .project-info h1,#project-dialog .project-info h2{margin-top:0}}
 /* ¿? on phones: drag sign, centred, never blocks touches, fades away once the surface is moved */
-.plane-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:60;opacity:.9;transition:opacity .6s}.plane-hint .hint-f1{animation:plane-hint-pinch1 1.15s ease-in-out 3}.plane-hint .hint-f2{animation:plane-hint-pinch2 1.15s ease-in-out 3}.plane-hint.gone{opacity:0}
-@keyframes plane-hint-pinch1{0%,100%{transform:translateX(0)}50%{transform:translateX(-30px)}}@keyframes plane-hint-pinch2{0%,100%{transform:translateX(0)}50%{transform:translateX(30px)}}
-@media(prefers-reduced-motion:reduce){.plane-hint .hint-f1,.plane-hint .hint-f2{animation-duration:1.6s}}
+.plane-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:60;opacity:.9;transition:opacity .6s}.plane-hint .hint-f1{transform-origin:25px 25px;transform-box:view-box;animation:plane-hint-zoom 1.1s ease-in-out 3}.plane-hint.gone{opacity:0}
+@keyframes plane-hint-zoom{0%,100%{transform:scale(.8)}50%{transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.plane-hint .hint-f1{animation-duration:1.6s}}
 /* YouTube Shorts: YouTube's preview picture is the vertical video inside a wide frame (black bands + grey sides).
    Show only the vertical video part, filling the frame, in the big view and in the small thumbnail */
 .youtube.youtube-vertical .youtube-play img,#project-dialog .youtube.youtube-vertical .youtube-play img,#project-dialog .project-stage .youtube.youtube-vertical .youtube-play img{position:absolute;left:50%;top:50%;width:322%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:fill!important;transform:translate(-50%,-50%)}
@@ -760,6 +760,8 @@ body.modal-open .legal-links{display:none}
 /* ¿?: silverfish and the white trails it eats */
 .plane-eaten{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:2;pointer-events:none}
 .plane-eaten path{fill:#fff;stroke:none}
-.plane-bug{position:absolute;left:0;top:0;z-index:3;pointer-events:none;line-height:0;margin:-1.75px 0 0 -5px}
-.plane-bug svg{display:block;overflow:visible}
-@media(max-width:700px){.plane-bug{margin:-1.4px 0 0 -4px}}
+.plane-bug{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:3;pointer-events:none}
+.plane-bug .bug-body{fill:#4b5157}
+.plane-bug .bug-legs{fill:none;stroke:#3a3f44;stroke-width:.22;stroke-linecap:round}
+
+.plane .pin>h2,.plane .pin>p,.plane .pin h2.pin-hover-title{transform:scale(var(--iz,1));transform-origin:0 0}
