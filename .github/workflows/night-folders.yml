@@ -4,6 +4,9 @@ name: Night photo folders
 on:
   schedule:
     - cron: '7 2 * * *'
+    # GitHub sometimes skips a scheduled run, so two more tries (they do nothing if all is tidy)
+    - cron: '23 3 * * *'
+    - cron: '41 4 * * *'
   workflow_dispatch:
 permissions:
   contents: write
