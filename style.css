@@ -716,9 +716,9 @@ body:has(.plane) header::before,body:has(.plane) header::after{display:none!impo
 /* phones: smaller margins (same 12px side margin as the home page), less space above */
 @media(max-width:700px){#project-dialog{padding-left:0!important;padding-right:0!important}#project-content{padding-left:12px!important;padding-right:12px!important}#project-dialog .project-info h1,#project-dialog .project-info h2{margin-top:0}}
 /* ¿? on phones: drag sign, centred, never blocks touches, fades away once the surface is moved */
-.plane-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:60;opacity:.9;transition:opacity .6s}.plane-hint .hint-f1{animation:plane-hint-pinch1 1.15s ease-in-out 3}.plane-hint .hint-f2{animation:plane-hint-pinch2 1.15s ease-in-out 3}.plane-hint.gone{opacity:0}
-@keyframes plane-hint-pinch1{0%,100%{transform:translateX(0)}50%{transform:translateX(-30px)}}@keyframes plane-hint-pinch2{0%,100%{transform:translateX(0)}50%{transform:translateX(30px)}}
-@media(prefers-reduced-motion:reduce){.plane-hint .hint-f1,.plane-hint .hint-f2{animation-duration:1.6s}}
+.plane-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:60;opacity:.9;transition:opacity .6s}.plane-hint .hint-f1{transform-origin:30px 30px;transform-box:view-box;animation:plane-hint-frame .55s ease-in-out 2}.plane-hint.gone{opacity:0}
+@keyframes plane-hint-frame{0%,100%{transform:scale(.6)}50%{transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.plane-hint .hint-f1{animation-duration:.8s}}
 /* YouTube Shorts: YouTube's preview picture is the vertical video inside a wide frame (black bands + grey sides).
    Show only the vertical video part, filling the frame, in the big view and in the small thumbnail */
 .youtube.youtube-vertical .youtube-play img,#project-dialog .youtube.youtube-vertical .youtube-play img,#project-dialog .project-stage .youtube.youtube-vertical .youtube-play img{position:absolute;left:50%;top:50%;width:322%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:fill!important;transform:translate(-50%,-50%)}
