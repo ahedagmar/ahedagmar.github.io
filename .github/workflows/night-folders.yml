@@ -3,10 +3,10 @@ name: Night photo folders
 # Skipped if content was saved in Pages in the last hour, so it never clashes with editing.
 on:
   schedule:
-    - cron: '7 2 * * *'
-    # GitHub sometimes skips a scheduled run, so two more tries (they do nothing if all is tidy)
-    - cron: '23 3 * * *'
-    - cron: '41 4 * * *'
+    # GitHub starts scheduled runs hours late or skips some, so it tries every hour;
+    # the step below only works between 00:00 and 07:59 in Germany.
+    - cron: '17 20-23 * * *'
+    - cron: '17 0-6 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,6 +23,7 @@ jobs:
           fetch-depth: 0
       - name: Tidy loose photos
         run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Europe/Berlin date +%-H)" -ge 8 ]; then echo "Daytime, Dagi may be editing: waiting for the night"; exit 0; fi
           last=$(git log -1 --format=%ct -- content images)
           if [ $(( $(date +%s) - last )) -lt 3600 ]; then echo "Saved less than an hour ago, waiting for tomorrow"; exit 0; fi
           python3 .github/scripts/night_folders.py
